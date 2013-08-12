@@ -1,3 +1,21 @@
+# Getting Started
+
+Github's own instructions for setting up git are here:
+https://help.github.com/articles/set-up-git
+
+Especially if you don't have a new enough git to have "credential helper", you may want to set up an SSH keypair (and maybe let ssh-agent save you from retyping the password)
+https://help.github.com/articles/generating-ssh-keys
+
+Check out the repository with one of the listed URIs, either
+
+git clone git@github.com:kframework/k.git
+
+for SSH or
+
+git clone https://github.com/kframework/k
+
+# Workflow
+
 As we've just migrated from subversion, we're going to try to keep a subversion-style workflow on master.
 This means project members can all commit directly onto master, and we keep a linear history unless we actually mean to merge a branch.
 
