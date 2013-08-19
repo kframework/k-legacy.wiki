@@ -16,33 +16,31 @@ Whatever I say next can and will be obviously changed/improved, so feel free to 
 
 Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles":
 
-{{{
-syntax String ::= usual double-quoted strings
-syntax NAME ::= any sequences of characters; each context may further restrict them (e.g., variables and sorts start with capital letter, etc.)
-syntax Comment ::= usual comments (/* multiline */ and // one line)
+    syntax String ::= usual double-quoted strings
+    syntax NAME ::= any sequences of characters; each context may further restrict them (e.g., variables and sorts start with capital letter, etc.)
+    syntax Comment ::= usual comments (/* multiline */ and // one line)
 
-syntax K   // GeneriK does not care about the concrete or abstract syntax; all syntactic terms are parsed as K "bubbles" at this stage
+    syntax K   // GeneriK does not care about the concrete or abstract syntax; all syntactic terms are parsed as K "bubbles" at this stage
 
-syntax Definition ::= List{Module | Comment}{""}   // maybe this notation should be used for non-empty lists?
-syntax Module ::= "module" NAME ModuleBody "endmodule"
-syntax ModuleBody ::= List{Sentence | Comment}{""}{""}
-syntax Sentence ::= Import | Configuration | Syntax | Context | Rule
+    syntax Definition ::= List{Module | Comment}{""}   // maybe this notation should be used for non-empty lists?
+    syntax Module ::= "module" NAME ModuleBody "endmodule"
+    syntax ModuleBody ::= List{Sentence | Comment}{""}{""}
+    syntax Sentence ::= Import | Configuration | Syntax | Context | Rule
 
-syntax Import ::= "import" NAME
-syntax Configuration ::= "configuration" K OptionalAttributes   // cells and configurations are represented as K terms, too
-syntax Syntax ::= "syntax" Sort OptionalAttributes   // sort declarations, possibly with attributes
-                | "syntax" Sort "::=" List{Production}{"|"}
-syntax Sort ::= NAME
-syntax Production ::= List{String | Sort}{""} OptionalAttributes
-syntax Context ::= "context" K OptionalAttributes
-syntax Rule ::= "rule" K OptionalAttributes
+    syntax Import ::= "import" NAME
+    syntax Configuration ::= "configuration" K OptionalAttributes   // cells and configurations are represented as K terms, too
+    syntax Syntax ::= "syntax" Sort OptionalAttributes   // sort declarations, possibly with attributes
+                    | "syntax" Sort "::=" List{Production}{"|"}
+    syntax Sort ::= NAME
+    syntax Production ::= List{String | Sort}{""} OptionalAttributes
+    syntax Context ::= "context" K OptionalAttributes
+    syntax Rule ::= "rule" K OptionalAttributes
 
-syntax OptionalAttributes ::= "" | "[" Attributes "]"
-syntax Attributes ::=  List{Attribute}{","}{""}
-syntax Attribute ::= NAME OptionalNAMES
-syntax OptionalNAMES ::= "" | "(" NAMES ")"
-syntax NAMES ::= List{NAME}{","}
-}}}
+    syntax OptionalAttributes ::= "" | "[" Attributes "]"
+    syntax Attributes ::=  List{Attribute}{","}{""}
+    syntax Attribute ::= NAME OptionalNAMES
+    syntax OptionalNAMES ::= "" | "(" NAMES ")"
+    syntax NAMES ::= List{NAME}{","}
 
 The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the Kore parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble above appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
