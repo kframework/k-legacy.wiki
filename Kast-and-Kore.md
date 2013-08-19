@@ -100,126 +100,120 @@ We can define the syntax either using sorts and productions, which are easier to
 
 Here is the syntax using sorts and productions.  This is almost identical to the IMP syntax in full K, except for purely parsing-related features, such as bracket productions, operation priorities, prefer and avoid attributes, etc.:
 
-{{{
-module BUILTINS
-  sort "Int"   [builtin(Integer)]
-  sort "Bool"  [builtin(Boolean)]
-  sort "Id"    [builtin(Identifier)]
-  syntax Int  ::= Int "/Int" Int       [builtin(IntegerDivision)]
-                | Int "+Int" Int       [builtin(IntegerAddition)]
-  syntax Bool ::= Int "<=Int" Int      [builtin(IntegerLeq)]
-                | Int "=/=Int" Int     [builtin(IntegerNeq)]
-                | "notBool" Bool       [builtin(BoolNot)]
-  syntax Map  ::= ".Map"               [builtin(MapEmpty)]
-                | lookup(Map)          [builtin(MapLookup)]
-                | update(Map,K,K)      [builtin(MapUpdate)]
-                | addBinding(Map,K,K)  [builtin(MapAddBinding)]
-  syntax Bool ::= K "in" Map           [builtin(MapMembership)]
-  syntax K    ::= keys(Map)            [builtin(MapGetKeys)]
-endmodule
-
-module IMP-SYNTAX
-  imports BUILTINS
-  syntax AExp  ::= Int | Id
-                 | AExp "/" AExp                         [strict]
-                 | AExp "+" AExp                         [strict]
-  syntax BExp  ::= Bool
-                 | AExp "<=" AExp                        [seqstrict]
-                 | "!" BExp                              [strict]
-                 | BExp "&&" BExp                        [strict(1)]
-  syntax Block ::= "{" "}"
-                 | "{" Stmt "}"
-  syntax Stmt  ::= Block
-                 | Id "=" AExp ";"                       [strict(2)]
-                 | "if" "(" BExp ")" Block "else" Block  [strict(1)]
-                 | "while" "(" BExp ")" Block
-                 | Stmt Stmt
-  syntax Pgm ::= "int" Ids ";" Stmt
-  syntax Ids ::= List{Id}{","}{".Ids"}
-endmodule
-}}}
+    module BUILTINS
+      sort "Int"   [builtin(Integer)]
+      sort "Bool"  [builtin(Boolean)]
+      sort "Id"    [builtin(Identifier)]
+      syntax Int  ::= Int "/Int" Int       [builtin(IntegerDivision)]
+                    | Int "+Int" Int       [builtin(IntegerAddition)]
+      syntax Bool ::= Int "<=Int" Int      [builtin(IntegerLeq)]
+                    | Int "=/=Int" Int     [builtin(IntegerNeq)]
+                    | "notBool" Bool       [builtin(BoolNot)]
+      syntax Map  ::= ".Map"               [builtin(MapEmpty)]
+                    | lookup(Map)          [builtin(MapLookup)]
+                    | update(Map,K,K)      [builtin(MapUpdate)]
+                    | addBinding(Map,K,K)  [builtin(MapAddBinding)]
+      syntax Bool ::= K "in" Map           [builtin(MapMembership)]
+      syntax K    ::= keys(Map)            [builtin(MapGetKeys)]
+    endmodule
+    
+    module IMP-SYNTAX
+      imports BUILTINS
+      syntax AExp  ::= Int | Id
+                     | AExp "/" AExp                         [strict]
+                     | AExp "+" AExp                         [strict]
+      syntax BExp  ::= Bool
+                     | AExp "<=" AExp                        [seqstrict]
+                     | "!" BExp                              [strict]
+                     | BExp "&&" BExp                        [strict(1)]
+      syntax Block ::= "{" "}"
+                     | "{" Stmt "}"
+      syntax Stmt  ::= Block
+                     | Id "=" AExp ";"                       [strict(2)]
+                     | "if" "(" BExp ")" Block "else" Block  [strict(1)]
+                     | "while" "(" BExp ")" Block
+                     | Stmt Stmt
+      syntax Pgm ::= "int" Ids ";" Stmt
+      syntax Ids ::= List{Id}{","}{".Ids"}
+    endmodule
 
 Here is the KLabel alternative of the syntax above, which may be prefered in some cases:
 
-{{{
-module BUILTINS
-  syntax KLabel ::= "Int"            [builtin(Integer)]   // can be added automatically, from 'sort "Int" [builtin(Integer)]'
-  syntax KLabel ::= "Bool"           [builtin(Boolean)]
-  syntax KLabel ::= "Id"             [builtin(Identifier)]
-  syntax KLabel ::= "'_/Int_"        [builtin(IntegerDivision)]
-                  | "'_+Int_"        [builtin(IntegerAddition)]
-                  | "'_<=Int_"       [builtin(IntegerLeq)]
-                  | "'_=/=Int_"      [builtin(IntegerNeq)]
-                  | "'notBool_"      [builtin(BoolNot)]
-                  | "'.Map"          [builtin(MapEmpty)]
-                  | "'lookup_"       [builtin(MapLookup)]
-                  | "'update_"       [builtin(MapUpdate)]
-                  | "'addBinding_"   [builtin(MapAddBinding)]
-                  | "'_in_"          [builtin(MapMembership)]
-                  | "'keys_"         [builtin(MapGetKeys)]
-endmodule
-
-module IMP-SYNTAX
-  imports BUILTINS
-  syntax KLabel ::= "'_/_"           [strict]
-                  | "'_+_"           [strict]
-                  | "'_<=_"          [seqstrict]
-                  | "'!_"            [strict]
-                  | "'_&&_"          [strict(1)]
-                  | "'{}"
-                  | "'{_}"
-                  | "'_=_;"          [strict(2)]
-                  | "'if`(_`)then_"  [strict(1)]
-                  | "'while`(_`)_"
-                  | "'__"
-                  | "'int_;_"
-                  | "'_,_"
-                  | "'.Ids"
-endmodule
-}}}
+    module BUILTINS
+      syntax KLabel ::= "Int"            [builtin(Integer)]   // can be added automatically, from 'sort "Int" [builtin(Integer)]'
+      syntax KLabel ::= "Bool"           [builtin(Boolean)]
+      syntax KLabel ::= "Id"             [builtin(Identifier)]
+      syntax KLabel ::= "'_/Int_"        [builtin(IntegerDivision)]
+                      | "'_+Int_"        [builtin(IntegerAddition)]
+                      | "'_<=Int_"       [builtin(IntegerLeq)]
+                      | "'_=/=Int_"      [builtin(IntegerNeq)]
+                      | "'notBool_"      [builtin(BoolNot)]
+                      | "'.Map"          [builtin(MapEmpty)]
+                      | "'lookup_"       [builtin(MapLookup)]
+                      | "'update_"       [builtin(MapUpdate)]
+                      | "'addBinding_"   [builtin(MapAddBinding)]
+                      | "'_in_"          [builtin(MapMembership)]
+                      | "'keys_"         [builtin(MapGetKeys)]
+    endmodule
+    
+    module IMP-SYNTAX
+      imports BUILTINS
+      syntax KLabel ::= "'_/_"           [strict]
+                      | "'_+_"           [strict]
+                      | "'_<=_"          [seqstrict]
+                      | "'!_"            [strict]
+                      | "'_&&_"          [strict(1)]
+                      | "'{}"
+                      | "'{_}"
+                      | "'_=_;"          [strict(2)]
+                      | "'if`(_`)then_"  [strict(1)]
+                      | "'while`(_`)_"
+                      | "'__"
+                      | "'int_;_"
+                      | "'_,_"
+                      | "'.Ids"
+    endmodule
 
 ###IMP Semantics
 
 Below I'm allowing unsorted variables, with the simple and locally resolved semantics that they have the sort K.
 
-{{{
-module IMP
-  imports IMP-SYNTAX
-  rule isKResult(I:Int) => Bool(#"true")
-  rule isKResult(B:Bool) => Bool(#"true")
-
-  configuration <T>
-                  <k> $PGM:K </k>
-                  <state> '.Map(.KList) </state>
-                </T>
-
-  rule <k> X:Id => 'lookup(Sigma,X:Id) ...</k> <state> Sigma </state>
-  rule '_/_(I1:Int,I2:Int) => '_/Int_(I1:Int,I2:Int)  when '_=/=Int_(I2:Int,Int(#"0"))
-  rule '_+_(I1:Int,I2:Int) => '_+_(I1:Int,I2:Int)
-  rule '_<=_(I1:Int,I2:Int) => '_<=_(I1:Int,I2:Int)
-  rule '!_(T:Bool) => 'notBool_(T:Bool)
-  rule '_&&_(Bool(#"true"),B) => B
-  rule '_&&_(Bool(#"false"),_) => Bool(#"false")
-  rule '{}(.KList) => .K   [structural]
-  rule '{_}(S) => S   [structural]
-  rule <k> '_=_;(X:Id,I:Int) => .K ...</k> <state> Sigma => 'update(Sigma,X:Id,I:Int) </state>
-  rule '__(S1,S2) => S1 ~> S2   [structural]
-  rule 'if`(_`)_else_(Bool(#"true"),S,_) => S
-  rule 'if`(_`)_else_(Bool(#"false"),Bool),_,S) => S
-  rule 'while`(_`)_(B,S) => 'if`(_`)_else_(B, '{_}('__(S, 'while`(_`)_(B,S))), '{}(.KList))   [structural]
-  rule <k> 'int_;_(('_,_(X:Id, Xs) => Xs), _) </k>
-       <state> Sigma => 'addBinding(Sigma, X:Id, Int(#"0")) </state>
-    when 'notBool('_in_(X:Id, 'keys(Sigma)))
-  rule 'int_;_('.Ids(.KList),S) => S   [structural]
-endmodule
-}}}
+    module IMP
+      imports IMP-SYNTAX
+      rule isKResult(I:Int) => Bool(#"true")
+      rule isKResult(B:Bool) => Bool(#"true")
+    
+      configuration <T>
+                      <k> $PGM:K </k>
+                      <state> '.Map(.KList) </state>
+                    </T>
+    
+      rule <k> X:Id => 'lookup(Sigma,X:Id) ...</k> <state> Sigma </state>
+      rule '_/_(I1:Int,I2:Int) => '_/Int_(I1:Int,I2:Int)  when '_=/=Int_(I2:Int,Int(#"0"))
+      rule '_+_(I1:Int,I2:Int) => '_+_(I1:Int,I2:Int)
+      rule '_<=_(I1:Int,I2:Int) => '_<=_(I1:Int,I2:Int)
+      rule '!_(T:Bool) => 'notBool_(T:Bool)
+      rule '_&&_(Bool(#"true"),B) => B
+      rule '_&&_(Bool(#"false"),_) => Bool(#"false")
+      rule '{}(.KList) => .K   [structural]
+      rule '{_}(S) => S   [structural]
+      rule <k> '_=_;(X:Id,I:Int) => .K ...</k> <state> Sigma => 'update(Sigma,X:Id,I:Int) </state>
+      rule '__(S1,S2) => S1 ~> S2   [structural]
+      rule 'if`(_`)_else_(Bool(#"true"),S,_) => S
+      rule 'if`(_`)_else_(Bool(#"false"),Bool),_,S) => S
+      rule 'while`(_`)_(B,S) => 'if`(_`)_else_(B, '{_}('__(S, 'while`(_`)_(B,S))), '{}(.KList))   [structural]
+      rule <k> 'int_;_(('_,_(X:Id, Xs) => Xs), _) </k>
+           <state> Sigma => 'addBinding(Sigma, X:Id, Int(#"0")) </state>
+        when 'notBool('_in_(X:Id, 'keys(Sigma)))
+      rule 'int_;_('.Ids(.KList),S) => S   [structural]
+    endmodule
 
 ##Kuestions
 
 *Q1:* Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
-{{{syntax KToken ::= #token(String,String)}}}
+    syntax KToken ::= #token(String,String)
 with 
-{{{syntax KToken ::= #token(NAME,NAME)}}}
+    syntax KToken ::= #token(NAME,NAME)
 ?
 
   A1: Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
