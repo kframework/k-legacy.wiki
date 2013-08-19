@@ -54,48 +54,40 @@ Kore adds to GeneriK a more specific syntax for K terms, but one which is still 
 
 KAST is meant to represent any ground K terms (including ones corresponding to programs in AST format, obtained by removing the ~> construct):
 
-{{{
-syntax K ::= List{KItem}{"~>"}{".K"}                            // generic
-syntax KItem ::= KToken  |  KLabel "(" KList ")"                // generic
-syntax KList ::= List{K}{","}{".KList"}                         // generic
+    syntax K ::= List{KItem}{"~>"}{".K"}                            // generic
+    syntax KItem ::= KToken  |  KLabel "(" KList ")"                // generic
+    syntax KList ::= List{K}{","}{".KList"}                         // generic
 
-syntax KToken ::= "#" String   // tokens start with # and are immediately (no space) followed by a string; e.g., #"abc", #"735", etc.
-syntax KLabel ::= NAME   // ones starting with single-quote are generated automatically from productions
-}}}
+    syntax KToken ::= "#" String   // tokens start with # and are immediately (no space) followed by a  string; e.g., #"abc", #"735", etc.
+    syntax KLabel ::= NAME   // ones starting with single-quote are generated automatically from productions
 
-== Variables and Sort Memberships ==
+##Variables and Sort Memberships
 
 Adding support for sorting/casting and variables:
 
-{{{
-syntax Variable ::= NAME                  // possibly restricted to start with capital letter
-
-syntax K      ::= Variable
-                | K ":" Sort              // sorting arbitrary K terms
-                | "(" K ")"   [bracket]
-syntax KItem  ::= Variable ":" "KItem"    // should have priority over the above
-syntax KList  ::= Variable ":" "KList"
-syntax KToken ::= Variable ":" "KToken"
-syntax KLabel ::= Variable ":" "KLabel"
-}}}
+    syntax Variable ::= NAME                  // possibly restricted to start with capital letter
+    
+    syntax K      ::= Variable
+                    | K ":" Sort              // sorting arbitrary K terms
+                    | "(" K ")"   [bracket]
+    syntax KItem  ::= Variable ":" "KItem"    // should have priority over the above
+    syntax KList  ::= Variable ":" "KList"
+    syntax KToken ::= Variable ":" "KToken"
+    syntax KLabel ::= Variable ":" "KLabel"
 
 ##Cells and Configurations
 
 In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `'<k>_</k>`(T).  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in Kore (this is orthogonal to how cells are represented in KIL):
 
-{{{
-syntax K ::= Cells
-syntax Cells ::= List{Cell}{""}
-syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAME should be the same
-syntax OptionalTags ::= List{NAME "=" String}{""}{""}
-}}}
+    syntax K ::= Cells
+    syntax Cells ::= List{Cell}{""}
+    syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAME should be the same
+    syntax OptionalTags ::= List{NAME "=" String}{""}{""}
 
 ##Rewriting and HOLE
 
-{{{
-syntax K ::= KList "=>" KList   // should be greedy
-syntax K ::= "HOLE"   // further restricted to only appear in certain contexts
-}}}
+    syntax K ::= KList "=>" KList   // should be greedy
+    syntax K ::= "HOLE"   // further restricted to only appear in certain contexts
 
 
 #Example: IMP in Kore
