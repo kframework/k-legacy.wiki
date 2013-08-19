@@ -211,9 +211,13 @@ Below I'm allowing unsorted variables, with the simple and locally resolved sema
 ##Kuestions
 
 *Q1:* Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
+
     syntax KToken ::= #token(String,String)
+
 with 
+
     syntax KToken ::= #token(NAME,NAME)
+
 ?
 
   A1: Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
