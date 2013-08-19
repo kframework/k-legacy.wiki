@@ -1,0 +1,17 @@
+#summary For users: common error messages reported by K compilation / runtime environment, and suggested solutions
+
+= Introduction =
+
+This page aggregates common error messages reported by K compilation / runtime environment, and suggested solutions.
+
+
+= Compilation errors =
+
+= Runtime errors =
+*Error:* Advisory: ... : collapse at top of ... ~> #freezer ... may cause it to match more than you expect.
+
+*Cause:* This error appears for the cooling rule of a construct annotated with both `[strict`] and `[function`]. These two annotations cannot work together.
+
+*Solution:* Rethink the need of each annotation.
+The K developers decided to statically disallow that a function would be annotated with strict or a context contain a function symbol.  
+Therefore constructs which currently  follow this pattern should be split in two: one handling the non-functional aspect (which can be strict, but is not annotated with function), and the other annotated with function to which the first one rewrites when appropriate.
