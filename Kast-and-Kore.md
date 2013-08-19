@@ -1,6 +1,6 @@
 Design proposal for standardizing the basic representation of KIL for programs and definitions
 
-= Introduction =
+#Introduction
 
 The objective of this design proposal is to separate concerns even further in the design and implementation of the K tool.
 
