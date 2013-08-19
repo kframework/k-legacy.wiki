@@ -12,7 +12,7 @@ There are LOTS of advantages for doing this.  I'll only mention the beautiful se
 
 Whatever I say next can and will be obviously changed/improved, so feel free to comment or fight for your point.  Actually, I really hope that this message will start you on to say all the things that you wanted to say about this topic.  Keep in mind, though, that we want a fragment of K here, which should be trivial to parse.
 
-= GeneriK =
+#GeneriK
 
 Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles":
 
@@ -48,11 +48,11 @@ The K terms marked as "bubbles" by the GeneriK parser need to be further parsed 
 
 *Important note:* The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempts to parse any K terms at all and it should give very nice error messages.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
 
-= Kore =
+#Kore
 
 Kore adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; and the rewrite relation => and the HOLE.
 
-== KAST ==
+##KAST
 
 KAST is meant to represent any ground K terms (including ones corresponding to programs in AST format, obtained by removing the ~> construct):
 
@@ -81,7 +81,7 @@ syntax KToken ::= Variable ":" "KToken"
 syntax KLabel ::= Variable ":" "KLabel"
 }}}
 
-== Cells and Configurations ==
+##Cells and Configurations
 
 In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `'<k>_</k>`(T).  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in Kore (this is orthogonal to how cells are represented in KIL):
 
@@ -92,7 +92,7 @@ syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAME shou
 syntax OptionalTags ::= List{NAME "=" String}{""}{""}
 }}}
 
-== Rewriting and HOLE ==
+##Rewriting and HOLE
 
 {{{
 syntax K ::= KList "=>" KList   // should be greedy
@@ -100,11 +100,11 @@ syntax K ::= "HOLE"   // further restricted to only appear in certain contexts
 }}}
 
 
-= Example: IMP in Kore =
+#Example: IMP in Kore
 
 Below is IMP defined in the Kore language above, including all the builtins that it needs.
 
-=== IMP Syntax and Builtins ===
+###IMP Syntax and Builtins
 
 We can define the syntax either using sorts and productions, which are easier to read and hold more information that may be useful in some backends, or using only KLabels, which is more minimal but also loses sort information.
 
@@ -188,7 +188,7 @@ module IMP-SYNTAX
 endmodule
 }}}
 
-=== IMP Semantics ===
+###IMP Semantics
 
 Below I'm allowing unsorted variables, with the simple and locally resolved semantics that they have the sort K.
 
@@ -224,7 +224,7 @@ module IMP
 endmodule
 }}}
 
-== Kuestions ==
+##Kuestions
 
 *Q1:* Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
 {{{syntax KToken ::= #token(String,String)}}}
