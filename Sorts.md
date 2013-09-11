@@ -1,6 +1,6 @@
 Most sorts in a K definition are defined by the user.  However, K recognizes certain sorts as special.  They are as follows.
 
-Can any of these be extended by the user (e.g. using a "syntax" declaration)?
+Can any of these be extended by the user (e.g. using a "syntax" declaration)?  (Other than to add a [function])
 
 ## K
 * K
