@@ -107,10 +107,10 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
   * Map
   * Set
 
-* `DataStructureBuiltin`
-  * MapBuiltin (why not under CollectionBuiltin?)
-  * CollectionBuiltin
-    * ListBuiltin
+* `DataStructureBuiltin`: How does this differ from `Collection`?
+  * MapBuiltin: why not under CollectionBuiltin? How are baseTerms and elements different?  Why does it not inherit from CollectionBuiltin?
+  * CollectionBuiltin: How are elements different from baseTerms?
+    * ListBuiltin: How are elementsRight different from elements?
     * SetBuiltin
 
 * CollectionItem
@@ -119,13 +119,13 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
   * MapItem
   * SetItem
 
-* ListUpdate
+* ListUpdate: What is this? What are remove left and remove right (constructor args)?
 * MapUpdate
-* SetUpdate
+* SetUpdate: What is this?  What are removeEntries?  Where is addEntries? (constructor args)
 
-* BuiltinLookup
-  * ListLookup
-  * MapLookup
+* BuiltinLookup: Contains a `Term` key and `Variable` base.  What is base?  What is being looked up in?
+  * ListLookup: What is the extra `Term` value?
+  * MapLookup: What is the extra `Term` value?
   * SetLookup
 
 #### Other
@@ -136,22 +136,22 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * Builtin: What is this?  With only one inheritee, it seems useless.
   * FloatBuiltin.java (Why not under Token like the other "*Builtin"?)
 * Cell
-* Constant
+* Constant: not KLabel or Bool or Int or Float or String
 * Empty
-  * ListTerminator.java
+  * ListTerminator: how is different from empty w/ null separator?
 * FreezerHole
-* Freezer
+* Freezer: does the term contain a single FreezerHole?
 * Hole
-* KApp
-* KInjectedLabel
-  * FreezerLabel.java
+* KApp: Contains two Terms.  Why not KLabel and KList? b/c it needs ambig?
+* KInjectedLabel: What is this?
+  * FreezerLabel: What is this?
 * KLabel
-  * KLabelConstant.java
+  * KLabelConstant: What is the list of Productions that the constructor takes as argument?
   * Token
     * BoolBuiltin
     * GenericToken.java
     * IntBuiltin.java
     * StringBuiltin.java
-* Rewrite
-* TermComment
-* TermCons
+* Rewrite: Could we parameterize this?  Where is this legal?
+* TermComment: A line break tag.
+* TermCons: What is this? What are these fields?
