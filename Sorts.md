@@ -4,10 +4,10 @@ Can any of these be extended by the user (e.g. using a "syntax" declaration)?  (
 
 ## K
 * K
-* KItem
-* KList
 * KResult
-* KLabel
+* KLabel: User may extend with labels (only?)
+* KList: Not user extendable
+* KItem
 * CellLabel
 
 ## Containers
