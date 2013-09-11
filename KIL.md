@@ -143,7 +143,7 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * Freezer: does the term contain a single FreezerHole?
 * Hole
 * KApp: Contains two Terms.  Why not KLabel and KList? b/c it needs ambig?
-* KInjectedLabel: What is this?
+* KInjectedLabel: What is this? Should this be a subclass of KLabel?  This turns a Term into a KLabel?
   * FreezerLabel: What is this?
 * KLabel
   * KLabelConstant: What is the list of Productions that the constructor takes as argument?
