@@ -148,10 +148,10 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * KLabel
   * KLabelConstant: What is the list of Productions that the constructor takes as argument?
   * Token
-    * BoolBuiltin
-    * GenericToken.java
-    * IntBuiltin.java
-    * StringBuiltin.java
+     * BoolBuiltin
+     * GenericToken.java
+     * IntBuiltin.java
+     * StringBuiltin.java
 * Rewrite: Could we parameterize this?  Where is this legal?
 * TermComment: A line break tag.
 * TermCons: What is this? What are these fields?
