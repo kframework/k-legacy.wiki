@@ -136,7 +136,7 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * Builtin: What is this?  With only one inheritee, it seems useless.
   * FloatBuiltin.java (Why not under Token like the other "*Builtin"?)
 * Cell
-* Constant: not KLabel or Bool or Int or Float or String
+* Constant: not KLabel or Bool or Int or Float or String.  This class is deprecated (in favor of GenericToken?) and should be removed.
 * Empty
   * ListTerminator: how is different from empty w/ null separator?
 * FreezerHole
