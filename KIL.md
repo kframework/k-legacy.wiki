@@ -134,10 +134,7 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * `BackendTerm`: An uninterpreted (Maude) backend term represented as a String.  Is this still used?  Is this used for anything other than Maude?
 * `Bracket`: What is this?
 * `Cast`: What is this?  Is it a cast in the Java sense or something else? What is the `boolean syntactic` field?  Is this any different from `Bracket`?  Where is the sort being cast to?
-* Builtin: What is this?  With only one inheritee, it seems useless.
-  * FloatBuiltin.java (Why not under Token like the other "*Builtin"?)
 * Cell
-* Constant: not KLabel or Bool or Int or Float or String.  This class is deprecated (in favor of GenericToken?) and should be removed.
 * Empty
   * ListTerminator: how is different from empty w/ null separator?
 * FreezerHole
