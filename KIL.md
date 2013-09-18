@@ -96,6 +96,10 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * `Variable`
 * `Ambiguity`
 * `Rewrite`: Could we parameterize this?  Where is this legal?
+* `Bracket`
+* `Cast`
+* `Hole`
+* `FrezerHole`
 
 #### Collections
 
