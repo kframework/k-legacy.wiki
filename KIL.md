@@ -108,17 +108,18 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
   * `KList`: Argument to a KApp?  Are these first class?  Why not just embed them in KApp?
   * `KSequence`: "~>" List.  How is different from `List{KItem, "~>"}`?
   * Bag
-  * List
+  * List: Elements are all ListItems (except variables, etc.)
   * Map
   * Set
 
-* `DataStructureBuiltin`: How does this differ from `Collection`?
-  * MapBuiltin: why not under CollectionBuiltin? How are baseTerms and elements different?  Why does it not inherit from CollectionBuiltin?
-  * CollectionBuiltin: How are elements different from baseTerms?
-    * ListBuiltin: How are elementsRight different from elements?
-    * SetBuiltin
+* `DataStructureBuiltin`: How does this differ from `Collection`?  Newer than Collections but not fully implemented
+  * MapBuiltin: why not under CollectionBuiltin? How are baseTerms and elements different?  Why does it not inherit from CollectionBuiltin? Sort = MyMap
+  * CollectionBuiltin: How are elements different from baseTerms?  Thing were elements are a single things rather than "Map" where elements are pairs
+     * ListBuiltin: How are elementsRight different from elements? Sort = MyList
+         Only one variable (of sort MyList) in this list
+     * SetBuiltin: Sort = MySet
 
-* CollectionItem
+* CollectionItem: Just for Collection
   * BagItem
   * ListItem
   * MapItem
