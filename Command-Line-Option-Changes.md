@@ -1,3 +1,5 @@
+The command line options for kompile, krun, kast and ktest have significantly changed from the version 'jenkins-k-framework-git-359'. A list of changes is as follows:
+
 ### kompile
 
 | Old options                       | New options                   |
