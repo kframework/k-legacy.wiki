@@ -21,10 +21,10 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `-m,--maudify`                    | Removed                       |
 | `-ml,--matching-logic`            | `--backend java`              |
 | `-nofile,--nofilename`            | Removed                       |
-| `-nosmt`                          | `--no-smt`                    |
+| `-nosmt`                          | Removed                    |
 | `-o,--output <arg>`               | `-d,--directory <dir>`        |
 | `-pdf`                            | `--backend pdf`               |
-| `-smt`                            | Removed                       |
+| `-smt`                            | `--smt <[on off]>`            |
 | `-sortCells`                      | `--sort-cells`                |
 | `-step,--step <arg>`              | `--step <string>`             |
 | `-style <arg>`                    | `--doc-style <string/file>`   |
@@ -54,13 +54,13 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--main-module <STRING>`         | Same                          |
 | `--syntax-module <STRING>`       | Same                          |
 | `--parser <STRING>`              | Same                          |
-| `--cfg-parser <STRING>`          | Same                          |
-| `--io`                           | Same                          |
-| `--no-io`                        | Same                          |
-| `--statistics`                   | Same                          |
-| `--no-statistics`                | Same                          |
-| `--color`                        | Same                          |
-| `--no-color`                     | Same                          |
+| `--cfg-parser <STRING>`          | `--config-var-parser <string>`                          |
+| `--io`                           | `--io <[on off]>`                          |
+| `--no-io`                        | Removed                          |
+| `--statistics`                   | `--statistics <[on off]>`                          |
+| `--no-statistics`                | Removed                          |
+| `--color`                        | `--color <[on off]>`                          |
+| `--no-color`                     | Removed                          |
 | `--parens`                       | `--parens <[greedy smart]>`   |
 | `--no-parens`                    | Removed                       |
 | `--term <STRING>`                | Same                          |
@@ -73,8 +73,8 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--depth <STRING>`               | Same                          |
 | `--graph`                        | Same                          |
 | `--output-mode <STRING>`         | Same                          |
-| `--log-io`                       | Same                          |
-| `--no-log-io`                    | Same                          |
+| `--log-io`                       | `--log-io <[on off]>`                          |
+| `--no-log-io`                    | Removed                          |
 | `--output <FILE>`                | Same                          |
 | `--search`                       | Same                          |
 | `--search-final`                 | Same                          |
@@ -90,7 +90,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--debug`                        | Same                          |
 | `--debug-gui`                    | Same                          |
 | `--ltlmc <FILE/STRING>`          | Same                          |
-| `-c <name=value>`                | `-c,--config <name=value>`    |
+| `-c <name=value>`                | `-c,--config-var <name=value>`    |
 | `--backend <STRING>`             | Same                          |
 | `--prove <FILE>`                 | Same                          |
 | `--smt <arg>`                    | Same                          |
