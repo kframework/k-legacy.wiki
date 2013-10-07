@@ -72,7 +72,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--bound <STRING>`               | Same                          |
 | `--depth <STRING>`               | Same                          |
 | `--graph`                        | Same                          |
-| `--output-mode <STRING>`         | Same                          |
+| `--output-mode <STRING>`         | Same   _(To be changed)_                       |
 | `--log-io`                       | `--log-io <[on off]>`                          |
 | `--no-log-io`                    | _Removed_                          |
 | `--output <FILE>`                | Same   _(To be changed)_                       |
