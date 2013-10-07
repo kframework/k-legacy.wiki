@@ -8,7 +8,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `-c,--compile`                    | Removed                       |
 | `-check <arg>`                    | Removed                       |
 | `-def,--definition <arg>`         | Removed                       |
-| `-doc,--documentation`            | `--doc`                       |
+| `-doc,--documentation`            | Removed                       |
 | `-fastKast`                       | `--fast-kast`                 |
 | `-h,--help`                       | Same                          |
 | `-html`                           | `--backend html`              |
