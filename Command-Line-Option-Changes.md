@@ -17,7 +17,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `-l,--lang <arg>`                 | `--main-module <string>`      |
 | `-latex`                          | `--backend latex`             |
 | `-lib <arg>`                      | Same                          |
-| `-loud`                           | Same                          |
+| `-loud`                           | Same (To be removed)                         |
 | `-m,--maudify`                    | Removed                       |
 | `-ml,--matching-logic`            | `--backend java`              |
 | `-nofile,--nofilename`            | Removed                       |
@@ -67,7 +67,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--compiled-def <FILE>`          | `-d,--directory <dir>`        |
 | `--do-search`                    | Removed                       |
 | `--no-do-search`                 | Removed                       |
-| `--maude-cmd <STRING>`           | Same                          |
+| `--maude-cmd <STRING>`           | Same     (To be changed)                       |
 | `--pattern <STRING>`             | Same                          |
 | `--bound <STRING>`               | Same                          |
 | `--depth <STRING>`               | Same                          |
@@ -75,7 +75,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--output-mode <STRING>`         | Same                          |
 | `--log-io`                       | `--log-io <[on off]>`                          |
 | `--no-log-io`                    | Removed                          |
-| `--output <FILE>`                | Same                          |
+| `--output <FILE>`                | Same   (To be changed)                       |
 | `--search`                       | Same                          |
 | `--search-final`                 | Same                          |
 | `--search-all`                   | Same                          |
@@ -91,7 +91,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `--debug-gui`                    | Same                          |
 | `--ltlmc <FILE/STRING>`          | Same                          |
 | `-c <name=value>`                | `-c,--config-var <name=value>`    |
-| `--backend <STRING>`             | Same                          |
+| `--backend <STRING>`             | Same  (To be removed)                        |
 | `--prove <FILE>`                 | Same                          |
 | `--smt <arg>`                    | Same                          |
 | `--generate-tests`               | Same                          |
@@ -101,7 +101,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | Old options                       | New options                   |
 | --------------------------------- | ----------------------------- |
 | `-auxtabsize <arg>`               | `--aux-tabsize <num>`         |
-| `-binaryParser <arg>`             | `--parser binary`             |
+| `-binaryParser <arg>`             | `--parser binary`  (To be changed)            |
 | `--compiled-def <arg>`            | `-d,--directory <dir>`        |
 | `-e,--expression <arg>`           | Same                          |
 | `-fastKast`                       | `--fast-kast`                 |
