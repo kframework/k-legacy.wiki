@@ -24,7 +24,7 @@ The command line options for kompile, krun, kast and ktest have significantly ch
 | `-nosmt`                          | _Removed_                    |
 | `-o,--output <arg>`               | `-d,--directory <dir>`        |
 | `-pdf`                            | `--backend pdf`               |
-| `-smt`                            | `--smt <[on off]>`            |
+| `-smt`                            | `--smt <[z3 none]>`            |
 | `-sortCells`                      | `--sort-cells`                |
 | `-step,--step <arg>`              | `--step <string>`             |
 | `-style <arg>`                    | `--doc-style <string/file>`   |
