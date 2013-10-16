@@ -143,7 +143,7 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * Empty: (depricated?)
   * ListTerminator: how is different from empty w/ null separator? unused?
 * FreezerHole: unused?
-* Freezer: does the term contain a single FreezerHole?
+* Freezer: does the term contain a single FreezerHole? something that you do not rewrite under.
 * Hole: What sorts of terms is the allowed to occur in?
 * KApp: Contains two Terms.  Why not KLabel and KList? b/c it needs ambig?
 * KInjectedLabel: What is this? Should this be a subclass of KLabel?  This turns a Term into a KLabel?
@@ -156,4 +156,4 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
      * IntBuiltin.java
      * StringBuiltin.java
 * TermComment: A line break tag.
-* TermCons: What is this? What are these fields?  (Used during parsing and then converted to the "real" KIL class? Also hangs around for non K-sorted functions?  TODO: eliminate SDF name in favor of Klabel (then remove SDF to K label mapping from context))
+* TermCons: What is this? What are these fields?  (Used during parsing and then converted to the "real" KIL class? Also hangs around for non K-sorted functions?  TODO: eliminate SDF name in favor of Klabel (then remove SDF to K label mapping from context)) precursor to KApp that names a production instead of a Klabel
