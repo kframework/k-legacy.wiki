@@ -142,9 +142,9 @@ These can appear anywhere.  But as a consequence, they also cause problems.  Can
 * Cell
 * Empty: (depricated?)
   * ListTerminator: how is different from empty w/ null separator? unused?
-* FreezerHole: unused?
+* FreezerHole: A hole in a freezer?
 * Freezer: does the term contain a single FreezerHole? something that you do not rewrite under.
-* Hole: What sorts of terms is the allowed to occur in?
+* Hole: What sorts of terms is the allowed to occur in? A hole in a context?
 * KApp: Contains two Terms.  Why not KLabel and KList? b/c it needs ambig?
 * KInjectedLabel: What is this? Should this be a subclass of KLabel?  This turns a Term into a KLabel?
   * FreezerLabel: What is this? (used to avoid generic recursion into Freezers?, produced only late in Maude backend?)
