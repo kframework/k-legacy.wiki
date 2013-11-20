@@ -8,7 +8,7 @@
 
 * [ ] --ignore-white-spaces, --ignore-parentheses, --ignore-colors
 
-* [ ] experimental options group
+* [ ] experimental options group: --help-experimental
 
 * [ ] junit-report
 
