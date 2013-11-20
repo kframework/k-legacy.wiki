@@ -8,6 +8,8 @@
 
 * [ ] --ignore-white-spaces, --ignore-parentheses, --ignore-colors
 
+* [ ] experimental options group
+
 * [ ] junit-report
 
 * [ ] timeouts
