@@ -16,6 +16,7 @@
 Is the function asynchronous? It has to be a non-blocking IO.
 https://github.com/kframework/k/commit/f1ec99424e75711b368ba51e65e90367867583d0
 
+* [ ] relative paths in stderr (i.e., *.err files)
 
 
 ### Optional
