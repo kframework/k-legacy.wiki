@@ -18,6 +18,8 @@ https://github.com/kframework/k/commit/f1ec99424e75711b368ba51e65e90367867583d0
 
 * [ ] relative paths in stderr (i.e., *.err files)
 
+* [ ] Consistent type of CmdArg's fields
+
 
 ### Optional
 
