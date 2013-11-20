@@ -1,6 +1,5 @@
 
 
-
 BASIC FUNCTIONALITIES:
 
 * [x] include feature
@@ -8,6 +7,12 @@ BASIC FUNCTIONALITIES:
 * [ ] default value of --programs and --results options should be the directory where config.xml file resides
 
 * [ ] directory attributes
+
+* [ ] --ignore-white-spaces, --ignore-parentheses, --ignore-colors
+
+* [ ] junit-report
+
+* [ ] timeouts
 
 
 IMPLEMENTATION DETAILS:
