@@ -39,3 +39,5 @@ Although, of course, it has hugely improved than the current ktest, I think we c
 * [ ] generate results: https://github.com/kframework/k/issues/133
 
 * [ ] option names without dashes: https://github.com/kframework/k/issues/132
+
+* [ ] print failure summary at the end: https://github.com/kframework/k/issues/161
