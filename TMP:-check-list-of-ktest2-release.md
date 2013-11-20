@@ -33,3 +33,5 @@ Actually, I hoped that the all-new ktest operates in the generalized tasks basis
 
 * [ ] make a single job mode share more stuff with a batch mode: generating dom or xml for a single job mode
 Although, of course, it has hugely improved than the current ktest, I think we can make them share more stuffs. For example, we can generate a dom data or even an xml file from a single job mode arguments, and then just pass it to the batch mode processor.
+
+* [ ] specific programs: https://github.com/kframework/k/issues/140
