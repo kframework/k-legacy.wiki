@@ -37,3 +37,5 @@ Although, of course, it has hugely improved than the current ktest, I think we c
 * [ ] specific programs: https://github.com/kframework/k/issues/140
 
 * [ ] generate results: https://github.com/kframework/k/issues/133
+
+* [ ] option names without dashes: https://github.com/kframework/k/issues/132
