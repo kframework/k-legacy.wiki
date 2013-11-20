@@ -1,6 +1,5 @@
 
-
-BASIC FUNCTIONALITIES:
+### Requirements
 
 * [x] include feature
 
@@ -14,18 +13,16 @@ BASIC FUNCTIONALITIES:
 
 * [ ] timeouts
 
-
-IMPLEMENTATION DETAILS:
-
 * [ ] thread safe? asynchronous? IOUtils.toString?
 Is the function asynchronous? It has to be a non-blocking IO.
 https://github.com/kframework/k/commit/f1ec99424e75711b368ba51e65e90367867583d0
 
+
+
+### Optional
+
 * [ ] make a single job mode share more stuff with a batch mode: generating dom or xml for a single job mode
 Although, of course, it has hugely improved than the current ktest, I think we can make them share more stuffs. For example, we can generate a dom data or even an xml file from a single job mode arguments, and then just pass it to the batch mode processor.
-
-
-ENHANCEMENTS:
 
 * [ ] central controls of error messages
 Although it was not discussed before, as you can see the issue #138, we need to centralize the error messages in order for the English to be polished by native speakers.
