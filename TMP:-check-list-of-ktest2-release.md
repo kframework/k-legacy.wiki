@@ -1,6 +1,6 @@
 ### Requirements
 
-* [ ] include feature
+* [ ] include feature.
 especially, kompile-options/krun-options of include elements
 
 * [ ] default value of --programs and --results options should be the directory where config.xml file resides
