@@ -1,17 +1,17 @@
 ### Requirements
 
-* [ ] include feature.
+* [x] include feature.
 especially, kompile-options/krun-options of include elements
 
-* [ ] default value of --programs and --results options should be the directory where config.xml file resides
+* [x] default value of --programs and --results options should be the directory where config.xml file resides
 
-* [ ] directory attributes
+* [x] directory attributes
 
 * [ ] --ignore-white-spaces, --ignore-parentheses, --ignore-colors
 
 * [ ] experimental options group: --help-experimental
 
-* [ ] junit-report
+* [x] junit-report
 
 * [ ] timeouts
 
