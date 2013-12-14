@@ -3,7 +3,7 @@
 
 =Idea=
  
-Just use the "builtin" attribute to KTokenSorts/sorts and to KLabels/productions, telling what builtin types or operationa these are linked to.  When kompiling things to backends, these tokens and labels are statically replaced by their corresponding builtin values and operations called on corresponding arguments.  If that is not possible to be done statically, then at this stage we can simply reject the K definition.  Later we will improve on this by providing constructors and destructors for builtin datatypes.
+Just use the "builtin" attribute to KTokenSorts/sorts and to KLabels/productions, telling what builtin types or operations these are linked to.  When kompiling things to backends, these tokens and labels are statically replaced by their corresponding builtin values and operations called on corresponding arguments.  If that is not possible to be done statically, then at this stage we can simply reject the K definition.  Later we will improve on this by providing constructors and destructors for builtin datatypes.
 
 To make the transition to different backends simple and uniform, the K tool will probably export an "interface for builtins", consisting of builtin type names and builtin operation names.  The user of K will only refer to these names provided by the interface when hooking elements to builtins, but each backend added to the tool will need its own mechanism to implement the interface in its own way.  From now on, when I say "builtin" type or operation I mean its name provided by the interface, not its implementation in the backend.  The linking of the backend to the interface can be designed when we are done with the user interface.
 
@@ -42,7 +42,7 @@ syntax KLabel ::= "myKLabel1" [builtin(BuiltinOperation1)]
 syntax KLabel ::= "myKLabelN" [builtin(BuiltinOperationN)]
 }}}
 
-where BuiltinOperationI are builtin operation names (as given by the interface to the builtins).  The particular way builtin element names are linked to backend-specific elements is irrelvant here (and will be designed later).  However, one thing to keep in mind is that that it is user's responsibility to only pass "expected" K terms to the KLabel constants that are linked to library operations, because the backend is free to "pass" K1 and K2 that appear in a term '_+MyInt_(K1,K2) immediately to the library; if the library crushes then so does krun.
+where BuiltinOperationI are builtin operation names (as given by the interface to the builtins).  The particular way builtin element names are linked to backend-specific elements is irrelevant here (and will be designed later).  However, one thing to keep in mind is that it is the user's responsibility to only pass "expected" K terms to the KLabel constants that are linked to library operations, because the backend is free to "pass" K1 and K2 that appear in a term '_+MyInt_(K1,K2) immediately to the library; if the library crashes then so does krun.
 
  
 =How it works:=
@@ -53,7 +53,7 @@ Each backend should provide support for two operations:
 
 2) The reverse, that is, to take internal values into KToken terms.
 
-The backend is free to choose whatever semantics it wants for the builtins.  We are not going to check any semantic consistency for the bultins (at least not at this stage).
+The backend is free to choose whatever semantics it wants for the builtins.  We are not going to check any semantic consistency for the builtins (at least not at this stage).
 
 For example we could have:
 
@@ -75,18 +75,18 @@ BigInteger KItem2ArbitraryPrecisionInteger(Term k)
 KToken ArbitraryPrecisionInteger2KItem(BigInteger b)
 }}}
 
-and in coq might create something having to do with sort Z.
+and in Coq might create something having to do with sort Z.
 
 The exact way we map the builtin sort in the interface (Int here) to the backend type (#Int in Maude, BigInteger in Java here) is something we still need to design.
 
 The two operations above will need to be called by krun when going from KAST/KIL to corresponding structures in the backend when generating tasks for the backend, and respectively when taking the results produced by the backend and putting them back into KAST/KIL for further uses (debugging, search, displaying, etc.).
 
-As an optimization, to avoid converting values back-and-forth to tokens when checking sort memberhsip side-conditions to rules, the builtins' interface will probably also include builtin membership functions/predicates of the form isBuiltinSortI, which will be implemented by each backend appropriately.  Then the membership predicates isSortI can be kompiled to make internal use of isBuiltinSortI in the backend.
+As an optimization, to avoid converting values back-and-forth to tokens when checking sort membership side-conditions to rules, the builtins' interface will probably also include builtin membership functions/predicates of the form isBuiltinSortI, which will be implemented by each backend appropriately.  Then the membership predicates isSortI can be kompiled to make internal use of isBuiltinSortI in the backend.
 
 =A bit of theory=
 
-To see why the above works, let me dwell a bit into the theory of builtins.  Until now, we tended to assume that a "builtin domain" is an algebra that comes with a sort, values of that sort, and operations on those values.  While this is OK for starters, the situation is more complex.  For example, we want maps, sets, lists, etc., all over any domains, to also be builtins.  Thus, we need to take a broader view of builtins.  First, we should regard all builtins together, not separately, because they are inter-related; for example, "_ >Int _" takes integer values and returns Boolean values, or maps may be defined from Int to Strings, or multissets can contain maps, etc.
-Here is a simple and uniform way to look at builtins: as an unsorted algebra over K terms.  That is, a set of specific values (possibly grouped in different "sorts" and injected into K by means of the #token constuct), plus a set of operations over K terms that return K terms.  Note the generic "K terms" above, as opposed to "its specific values"!  It is the user's full responsibility to make sure that appropriate K terms are being passed to the K labels that are linked to library operations.
+To see why the above works, let me dwell a bit into the theory of builtins.  Until now, we tended to assume that a "builtin domain" is an algebra that comes with a sort, values of that sort, and operations on those values.  While this is OK for starters, the situation is more complex.  For example, we want maps, sets, lists, etc., all over any domains, to also be builtins.  Thus, we need to take a broader view of builtins.  First, we should regard all builtins together, not separately, because they are inter-related; for example, "_ >Int _" takes integer values and returns Boolean values, or maps may be defined from Int to Strings, or multisets can contain maps, etc.
+Here is a simple and uniform way to look at builtins: as an unsorted algebra over K terms.  That is, a set of specific values (possibly grouped in different "sorts" and injected into K by means of the #token construct), plus a set of operations over K terms that return K terms.  Note the generic "K terms" above, as opposed to "its specific values"!  It is the user's full responsibility to make sure that appropriate K terms are being passed to the K labels that are linked to library operations.
 
  
 =Example: Integers=
@@ -111,7 +111,7 @@ by K1 and K2 here I assume the internal representation of K1 and K2, which I ass
   MyBuiltinInteger getMyBuiltinInteger(BackendInternalKterm K)
 }}}
  
-But then we may also need reverse functions, which wrap builtin values into the internal representation of K terms.  Anyway, this is the sort of thing which gets clearer as you do it, so I do not dwell into it.
+But then we may also need reverse functions, which wrap builtin values into the internal representation of K terms.  Anyway, this is the sort of thing which gets clearer as you do it, so I will not dwell on it.
  
 =Example: Sets=
 
