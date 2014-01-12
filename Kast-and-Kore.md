@@ -1,4 +1,4 @@
-'NOTE: see at the bottom for dated updates or additional comments'
+`NOTE: see at the bottom for dated updates or additional comments'
 
 Design proposal for standardizing the basic representation of KIL for programs and definitions
 
