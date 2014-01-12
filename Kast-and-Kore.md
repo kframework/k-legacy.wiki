@@ -1,5 +1,3 @@
-* NOTE: see at the bottom for dated updates or additional comments
-
 Design proposal for standardizing the basic representation of KIL for programs and definitions
 
 #Introduction
@@ -212,7 +210,8 @@ Below I'm allowing unsorted variables, with the simple and locally resolved sema
 
 ##Kuestions
 
-*Q1:* Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
+###Q1
+Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
 
     syntax KToken ::= #token(String,String)
 
@@ -222,10 +221,12 @@ with
 
 ?
 
-  A1: Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
+*A1:* Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
 
-*Q2:* Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to KItems?  How about modularity, where we want to name and reuse configuration fragments?
+###Q2:
+Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to KItems?  How about modularity, where we want to name and reuse configuration fragments?
 
-  A2: Partially solved.  I only added support for monolithic configurations.  We still have to discuss and design the modular configurations.
+*A2:* Partially solved.  I only added support for monolithic configurations.  We still have to discuss and design the modular configurations.
 
-*Q3:* Should we keep all the syntax declarations in Kore like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
+###Q3:
+Should we keep all the syntax declarations in Kore like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
