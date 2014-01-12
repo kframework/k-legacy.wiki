@@ -221,12 +221,57 @@ with
 
 ?
 
-*A1:* Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
+*Answer:* Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
 
 ###Q2:
 Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to KItems?  How about modularity, where we want to name and reuse configuration fragments?
 
-*A2:* Partially solved.  I only added support for monolithic configurations.  We still have to discuss and design the modular configurations.
+*Answer:* Partially solved.  I only added support for monolithic configurations.  We still have to discuss and design the modular configurations.
 
 ###Q3:
 Should we keep all the syntax declarations in Kore like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
+
+###Q4:
+How about rules between KLabels, for example:
+```
+syntax KLabel ::= "foo" | "bar" | "baz"
+rule foo => bar
+rule Context[(bar => baz)(kl)]  // kl is some KList term, and Context some K holed context
+```
+
+*Answer:* Complete/cChange the rules to apply between K terms:
+```
+rule foo(KL:KList) => bar(KL)
+rule Context[bar(kl) => baz(kl)]
+```
+
+###Q5:
+KORE should support anything we want to do in Full K, such as, for example, operations of the form
+```
+syntax KLabel ::= foo(KLabel)
+rule Context[foo(L:KLabel)(KL:KList)]  // Context is any context with hole of sort K
+
+syntax KLabel ::= bar(KList)
+rule Context[bar(KL1:KList)(KL2:KList)]
+
+syntax KList ::= rev(KList)
+rule rev(K,KL) => rev(KL),K
+rule rev(.KList) => .KList
+```
+How can we encode these in KORE?
+
+*Answer:* The same basic principle: we add the various operations as KLabels, and then we add corresponding rules between corresponding KList terms.  For some of them we also need to get some special/additional labels involved.  For the first two, see also the previous question.
+```
+syntax KLabel ::= "foo"
+rule Context[foo(L:KLabel(KL:KList))]
+
+syntax KLabel ::= "bar"
+rule Context[bar($klist(KL1:KList),KL2:KList)]
+
+syntax KLabel ::= "rev"
+rule rev($klist(K,KL)) => $klist(KL',K) requires $klist(KL') =K rev(KL)
+rule rev($klist(.KList)) => $klist(.KList)
+```
+where `$klist` is a special KLabel (Andrei A suggests that users should not even be allowed to match against it with `L(KL) := $klist(KL')`).
+
+For the reverse example, note that we cannot simply make `rev` a KLabel and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `$klist` achieves the desired innermost evaluation strategy.
