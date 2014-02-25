@@ -38,6 +38,25 @@ Users who commit violations purposely or who do not self-correct their violation
 
 Loss of commit access to the repository will not significantly impact your productivity. Continue to make changes on your own fork of the repository and submit pull requests. If they are approved, the senior engineer with commit access will complete the pull for you.
 
+
+# Example commands
+
+## Create a fork (do this once)
+
+1. Go to: https://github.com/kframework/k
+2. Click the "Fork" button in the upper right, then select your personal account.
+3. In your git console, run `git clone` with the argument in the right sidebar on github. For example, Dwight runs `git clone https://github.com/dwightguth/k.git`.
+
+## Make your change
+
+4. Once you have a working copy, make your changes, committing as necessary. Then push to your fork. Make sure if you merge changes from another branch that you rebase in order to keep the history clean.
+
+## Create the pull request
+
+5. Log into github and click "Pull request" next to the line that says "This branch is <X> commits ahead and <Y> commits behind master".
+6. Make sure you are s submitting the correct change, type up a description for it, then submit it.
+
+
 # Summary and conclusions
 
 This policy is intended to improve the code quality of all code in the master K framework repository. By doing this, we increase efficiency in the long run by preventing long delays that arise from having to clean up, refactor, and fix bugs in code. Consistently industry case studies show that productivity is increased when the code base is in a clean state all the time, and evolves by moving incrementally from clean state to clean state. By causing each commit to be reviewed by someone familiar with the component that is changed, we also ensure any one team member may leave the team without impacting the overall understanding of the code base.
