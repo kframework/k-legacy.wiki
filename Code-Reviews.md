@@ -42,4 +42,4 @@ Loss of commit access to the repository will not significantly impact your produ
 
 This policy is intended to improve the code quality of all code in the master K framework repository. By doing this, we increase efficiency in the long run by preventing long delays that arise from having to clean up, refactor, and fix bugs in code. Consistently industry case studies show that productivity is increased when the code base is in a clean state all the time, and evolves by moving incrementally from clean state to clean state. By causing each commit to be reviewed by someone familiar with the component that is changed, we also ensure any one team member may leave the team without impacting the overall understanding of the code base.
 
-I understand that this transition is complex and requires a lot of details to work correctly. So if you have questions, please email me at dwight.guth@runtimeverification.com. I will attempt to respond promptly.
+We understand that this transition is complex and requires a lot of details to work correctly. So if you have questions, please email us at dwight.guth@runtimeverification.com and grosu@illinois.edu.
