@@ -54,8 +54,21 @@ Loss of commit access to the repository will not significantly impact your produ
 ## Create the pull request
 
 5. Log into github and click "Pull request" next to the line that says "This branch is <X> commits ahead and <Y> commits behind master".
-6. Make sure you are s submitting the correct change, type up a description for it, then submit it.
+6. Make sure you are submitting the correct change, type up a description for it, then submit it. This automatically emails everyone watching the K framework repository except yourself.
+7. At this point it becomes the responsibility of reviewers to comment on your change and either approve it or request modifications. If they do the latter, you can update the pull request simply by pushing further changes on the same branch to your fork. If they do the latter, you are free to click the "Merge pull request" button on the bottom of the pull request screen to automatically merge and close the pull request.
 
+## Continuing to work after submitting the pull request
+
+8. Note that any push made to the same branch after the pull request is opened but before it is closed will add that commit to the pull request. To continue working on a different change during that time period, you must work on a _branch_.
+9. Create a short-term feature branch in your fork by running the command `git branch <branch_name> <commit_id_to_branch_from>`. For example to create a branch named "foo" from the commit immediately prior to the most recent, you might run `git branch foo HEAD^`.
+10. Switch to the new branch by running `git checkout <branch_name>`.
+11. Start making your new change. When it comes time to perform a pull request, push the changes upstream to the branch you created by running `git push origin <branch_name>`.
+12. Proceed from section "Create the pull request"
+
+## Syncing your fork with the upstream repository
+
+13. (do this once) run `git remote add upstream <github_url_for_main_repo>`. This adds a remote repository to your local repository for the kframework/k repository.
+14. Run `git pull --rebase upstream <branch_name>` to sync a particular branch with the main repository. Do this if you are creating a new pull request and see that it contains commits that are not yours.
 
 # Summary and conclusions
 
