@@ -26,10 +26,11 @@ In my experience this is generally because your commit history is not what you e
 2. From your clean new branch, cherry-pick the changes you want. If you have only one change, you can do this by running `git cherry-pick <branch_name>`. Otherwise, collect the hashes of all the commits you want to cherry pick and run `git cherry-pick <hash1> <hash2> ...`.
 
 To create a clean branch without a clean master to begin with:
+
 1. If your remote repository is kframework/k, simply run `git checkout -b <branch_name> origin/master`, and you're done. Otherwise, proceed to step 2.
 2. Make sure you have the kframework/k repository added as a remote repository named `upstream`.
-3. Run the following commands:
-   `git checkout -b <branch_name> upstream/master`
-   `git branch <branch_name> --set-upstream-to origin/master`
+3. Run the following commands: 
+`git checkout -b <branch_name> upstream/master`
+`git branch <branch_name> --set-upstream-to origin/master`
 
 The result of these commands is that you have a branch that branches off of the latest commit to the main kframework repository, but pushes to whichever repository you normally push upstream to.
