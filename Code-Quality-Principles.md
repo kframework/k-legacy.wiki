@@ -107,3 +107,14 @@ This final piece is an addendum which explains some priorities that are importan
 More significantly, do it even if it requires making a modification to someone else's code. Code review exists in order to help us in this case. Make the change to the other person's code, and submit it for code review. Make sure to tag the owner of the code so they know to review it (for example @dwightguth). But don't be afraid to make changes outside the immediate scope of your change if it's needed for your code to be clean. If there's a problem with the change and its larger implications, that's what the code review process is for. A good owner of code accepts patches to their code by others when it is clearly needful.
 
 One final note here as a warning, however: making a change to someone else's code to generalize or add a feature that is needed by your own code makes sense however. Making changes to someone else's code that introduce elements of your own domain into code properly treating another domain does not. This is a violation of principle #2: **Good code is modular**. Ultimately you need to work with the owner of the code you depend on to figure out the right general way to provide the functionality you need to make your own code work, without bogging other parts of the codebase down in details they should not be privy to. But as long as the changes you make to core libraries are general and reusable, go for it!
+
+# References
+
+* Code Complete:
+http://www.amazon.com/Code-Complete-Practical-Handbook-Construction/dp/0735619670/ref=sr_1_4?ie=UTF8&qid=1394702114&sr=8-4&keywords=clean+code
+* Clean Code: (I didn't read this one)
+http://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882/ref=sr_1_1?ie=UTF8&qid=1394702114&sr=8-1&keywords=clean+code
+* Effective Java: (Java specific things)
+http://www.amazon.com/Effective-Java-Edition-Joshua-Bloch/dp/0321356683/ref=sr_1_1?ie=UTF8&qid=1394702125&sr=8-1&keywords=effective+java
+
+Please note I have not had the opportunity to read or look over these texts. I reserve the right to disagree with the principles therein if I am able to construct a meaningful example which demonstrates the reason why I believe my own approach is superior. However, if you want to read these books and follow their principles, I am perfectly willing to engage in discussions about specific portions of these books as part of a disagreement about design in a code review.
