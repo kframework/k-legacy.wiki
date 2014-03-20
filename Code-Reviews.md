@@ -10,6 +10,13 @@ All code committed to the "master" branch of the K framework repository must be 
 * Commits to a short-running feature branch that you will merge quickly
 * Commits to a fork of the k framework repository that you would like to pull into the main repository
 
+## Expectations for changes
+
+* Commits to be code reviewed should be [tested](Testing).
+* Commits to be code reviewed which leave some specific piece of functionality undone for later should have that functionality labelled with a TODO.
+* The reviewer can reserve the right to **categorically reject** a change if they believe it is too hard to understand because of the way it intermixes multiple conceptually unique modifications to the code.
+* Commits to be code reviewed should do their best to strive to be clean according to the [Code Quality Principles](Code-Quality-Principles).
+
 # Code Review process
 
 In order to commit your code to master, you must get it reviewed first. To do this, commit it to someplace that is not subject to code reviews (i.e. either a short-term feature branch or a fork of the main repository). Then log in to github and create a pull request. 
