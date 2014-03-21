@@ -21,6 +21,12 @@ https://github.com/kframework/k/tree/master/tests/regression/java-rewrite-engine
 
 It is your responsibility as a developer to make sure the test suite is run and all tests pass prior to a commit. Jenkins will facilitate this, however it is ultimately your responsibility. If you commit a change that breaks the build without code reviewing it first, you will be asked to provide a very clear explanation for why it happened, because code review is a simple expectation on all commits. If you do it a second time, your commit access will be revoked.
 
+## Jenkins use case
+
+Suppose you are creating a pull request and you want to test your changes. This should happen automatically if you are a member of the kframework organization and you submit a pull request. Jenkins will then update the status of the pull request to tell you whether the tests pass or fail. It will also automatically retest if you push new commits into the pull request. However, imagine that for some reason Jenkins has a bug, and you need to rerun the tests. To do this, comment on the pull request in github with a single-line comment containing the string "test this please" somewhere in it. So for example "test this please", "retest this please", "Jenkins, test this please", etc. This will automatically kick off a new build.
+
+**WARNING**: It came to my attention today that the Jenkins Github Pull Request plugin is not quite perfect in kicking off builds. It might not successfully kick off a build in all cases if several other builds are already queued up. In this case, wait until the queue has quieted down and then tell Jenkins to test it again.
+
 ## Solving failed tests
 
 Sometimes tests will fail when you merge into master. Assuming you have taken appropriate steps to test your change (i.e. run all tests before committing, and merging changes with the upstream if you expect conflicts), and assuming it has been code reviewed and I signed off on it having passed tests, you will not be blamed for this. However, regardless of whether blame falls on you for causing tests to fail in master, there are certain expectations you must perform if that occurs.
