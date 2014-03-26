@@ -22,7 +22,7 @@ If matching on `#label` turns out to be a problem, we could add a construct `KLa
 
 To continue supporting `KList` arguments and results in K definitions, we could either have Kore translation assume the existence of additional functions for operating on wrapped `KList`s, like an `#append`, or perhaps extend the grammar with an operation for splicing a wrapped list into the surrounding list.
 
-# Replacing `KList` and `KLabel` functions
+# Translating `KList` and `KLabel` functions into the new Kore
 
 This new design doesn't directly support functions returning KLabel or KList as we currently allow in the K frontend, but these can translated into the new design by wrapping a KLabel or KList into a KItem.
 
