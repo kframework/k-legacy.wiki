@@ -16,6 +16,20 @@ To support user code that uses a `KLabel` function in the argument position, we'
 
 `KList`s will be made into `KItem` by putting them under the label `#klist`. Anything that passes or returns `KList`s can be written in `K` in terms of that wrapping, so we think we might remove support for `KList`s entirely.
 
+## Kore for Rules
+
+To represent everything we need in rules, Kore must also support variables, rewrite arrows, and type annotations. Cells can probably be handled with a distinguished labels. These productions support variables:
+
+    Sort ::= <sorts>
+    KLabel ::= Variable
+    KItem ::= Variable | KItem ":" Sort | KItem "::" Sort
+
+Note that the `Variable` production in `KItem` also supports `KList` and `K` variables, because both of those sorts include `K` (A program manipulating Kore may of course internally use an AST that has variable constructors in KList and K if it likes).
+
+For now, we believe that allowing rewrites only at sort K should be sufficient. We also add parentheses at sort `K` to allow delimiting the extend of the rewrite. A rewrite arrow is not allowed to appear as a descendant of another rewrite arrow.
+
+K ::= "(" K ")" | K "=>" K
+
 ## Two design options
 
 If matching on `#label` turns out to be a problem, we could add a construct `KLabel ::= #fromKToken(KToken)` which is a right inverse of `#label`.
