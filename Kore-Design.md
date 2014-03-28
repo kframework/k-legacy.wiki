@@ -28,7 +28,7 @@ Note that the `Variable` production in `KItem` also supports `KList` and `K` var
 
 For now, we believe that allowing rewrites only at sort K should be sufficient. We also add parentheses at sort `K` to allow delimiting the extend of the rewrite. A rewrite arrow is not allowed to appear as a descendant of another rewrite arrow.
 
-K ::= "(" K ")" | K "=>" K
+    K ::= "(" K ")" | K "=>" K
 
 ## Two design options
 
