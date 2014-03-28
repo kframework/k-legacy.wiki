@@ -10,8 +10,6 @@ The idea is that Kore should be nothing but a textual reflection of the KIL of a
 
 There are LOTS of advantages for doing this.  I'll only mention the beautiful separation of concerns that we will achieve, where the complex K parser is completely separated out from the kompile tool, so both of them can then be designed and improved in isolation.  Further, I hope that the syntax of KORE will be simple enough that we will not need to change it as we change the support for parsing in K, so middle-end and back-end developers will not depend on other crazy syntactic tricks that we may apply to the front-end (e.g., sort inferencers, syntactic conventions for builtins like using `X |-> I` in cells, etc.).
 
-Whatever I say next can and will be obviously changed/improved, so feel free to comment or fight for your point.  Actually, I really hope that this message will start you on to say all the things that you wanted to say about this topic.  Keep in mind, though, that we want a fragment of K here, which should be trivial to parse.
-
 #GeneriK
 
 Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles":
