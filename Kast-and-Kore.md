@@ -1,10 +1,10 @@
-Design proposal for standardizing the basic representation of KIL for programs and definitions
+Design proposal for standardizing the basic representation of KIL for programs and definitions.
 
 #Introduction
 
 The objective of this design proposal is to separate concerns even further in the design and implementation of the K tool.
 
-This proposal is about the syntax of core K, which for simplicity I'm going to call Kore.  Recall that K in its full generality requires a two-phase parser: one parsing the syntax declarations and generating a parser for the rules (or contexts, macros, etc.), and the other parsing the rules using the parser generated in phase one.  Kore is a fragment of K meant to be very easy to parse, eliminating the need for a two-phase parser.  From a user perspective, the difference between K and Kore is that instead of writing terms which need a concrete-syntax parser to parse, such as A + B, one writes terms using the KAST syntax, such as `'_+_`(A,B).
+This proposal is about the syntax of core K, which for simplicity we are going to call KORE.  Recall that K in its full generality requires a two-phase parser: one parsing the syntax declarations and generating a parser for the rules (or contexts, macros, etc.), and the other parsing the rules using the parser generated in phase one.  KORE is a fragment of K meant to be very easy to parse, eliminating the need for a two-phase parser.  From a user perspective, the difference between K and KORE is that instead of writing terms which need a concrete-syntax parser to parse, such as `A + B`, one writes terms using the KAST syntax, such as `'_+_(A,B)`.
 
 The idea is that Kore should be nothing but a textual reflection of the KIL of a K definition, the same way the KAST of a program is nothing but a textual reflection of the KIL of that program.  We are going to have a trivial "loader" of a K definition in Kore format into KIL data-structures, which in principle is a parser, but a very simple one, infinitely simpler than the current K parser that Radu is working on.
 
