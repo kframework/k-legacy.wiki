@@ -37,8 +37,8 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax Symbol ::= String | Sort
     syntax SpecialProduction ::= ListProduction | TokenProduction
     syntax ListProduction ::= "List" "{" Sort "}" "{" String "}" "{" String "}"
-    syntax TokenProduction ::= "Token" "{" String "}"  \\ without default follows restrictions
-                             | "Token" "{" String "}" "{" String "}"  \\ with custom follows restrictions
+    syntax TokenProduction ::= "Token" "{" String "}"  // without default follows restrictions
+                             | "Token" "{" String "}" "{" String "}"  // with custom follows restrictions
 
     syntax Context ::= "context" K OptionalAttributes
     syntax Rule ::= "rule" K OptionalAttributes
