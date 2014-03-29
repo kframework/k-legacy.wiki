@@ -1,12 +1,8 @@
-Design proposal for standardizing the basic representation of KIL for programs and definitions.
-
 #Introduction
-
-The objective of this design proposal is to separate concerns even further in the design and implementation of the K tool.
 
 This proposal is about the syntax of core K, which for simplicity we are going to call KORE.  Recall that K in its full generality requires a two-phase parser: one parsing the syntax declarations and generating a parser for the rules (or contexts, macros, etc.), and the other parsing the rules using the parser generated in phase one.  KORE is a fragment of K meant to be very easy to parse, eliminating the need for a two-phase parser.  From a user perspective, the difference between K and KORE is that instead of writing terms which need a concrete-syntax parser to parse, such as `A + B`, one writes terms using the KAST syntax, such as `'_+_(A,B)`.
 
-The idea is that Kore should be nothing but a textual reflection of the KIL of a K definition, the same way the KAST of a program is nothing but a textual reflection of the KIL of that program.  We are going to have a trivial "loader" of a K definition in KORE format into KIL data-structures, which in principle is a parser, but a very simple one, infinitely simpler and faster than the current K parser.
+The idea is that KORE should be nothing but a textual reflection of the KIL of a K definition, the same way the KAST of a program is nothing but a textual reflection of the KIL of that program.  We are going to have a trivial "loader" of a K definition in KORE format into KIL data-structures, which in principle is a parser, but a very simple one, infinitely simpler and faster than the current K parser.
 
 There are LOTS of advantages for doing this.  I'll only mention the beautiful separation of concerns that we will achieve, where the complex K parser is completely separated out from the kompile tool, so both of them can then be designed and improved in isolation.  Further, I hope that the syntax of KORE will be simple enough that we will not need to change it as we change the support for parsing in K, so middle-end and back-end developers will not depend on other crazy syntactic tricks that we may apply to the front-end (e.g., sort inferencers, syntactic conventions for builtins like using `X |-> I` in cells, etc.).
 
@@ -49,13 +45,13 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax OptionalNAMES ::= "" | "(" NAMES ")"
     syntax NAMES ::= List{NAME}{","}
 
-The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the Kore parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble above appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
+The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
-*Important note:* The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempts to parse any K terms at all and it should give very nice error messages.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
+*Important note:* The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all and it should give very nice error messages.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
 
-#Kore
+#KORE
 
-Kore adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; and the rewrite relation => and the HOLE.
+KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; and the rewrite relation => and the HOLE.
 
 ##KAST
 
