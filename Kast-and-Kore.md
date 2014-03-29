@@ -12,7 +12,7 @@ There are LOTS of advantages for doing this.  I'll only mention the beautiful se
 
 #GeneriK
 
-Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `List{Sort}{separator}{unit}` for lists of elements of sort `Sort`, with unit `unit` and separator `separator`, `Sort1 | Sort2` for an on-the-fly disjunction of two sorts:
+Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts:
 
     syntax String ::= usual double-quoted strings
     syntax NAME ::= any sequences of characters; context may further restrict them (e.g., variables/sorts start with capital letter, etc.)
