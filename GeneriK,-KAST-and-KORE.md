@@ -88,14 +88,27 @@ KORE adds to GeneriK a more specific syntax for K terms, but one which is still 
 
 ##KAST
 
-KAST is meant to represent any ground K terms (including ones corresponding to programs in AST format, obtained by removing the ~> construct):
+KAST, which is an abbreviation for K Abstract Syntax Trees, is meant to represent any ground computation (or K) terms, including ones corresponding to programs in AST format.  Here is the syntax of KAST:
 
-    syntax K ::= List{KItem}{"~>"}{".K"}                            // generic
+    syntax KLabel ::= NAME   // only constants; the exact format of KLabels is still open
+    syntax KToken ::= NAME   // basic tokens; the exact format of the basic KTokens still open
+                    | #klabel(KLabel)  // allows to regard a KLabel as a token, to pass around
     syntax KItem ::= KToken  |  KLabel "(" KList ")"                // generic
     syntax KList ::= List{K}{","}{".KList"}                         // generic
+    syntax K ::= List{KItem}{"~>"}{".K"}                            // generic
 
-    syntax KToken ::= "#" String   // tokens start with # and are immediately (no space) followed by a  string; e.g., #"abc", #"735", etc.
-    syntax KLabel ::= NAME   // ones starting with single-quote are generated automatically from productions
+####Notes
+Since the syntax of KAST changed, a few words are in place.
+
+The biggest change is that atomic values like tokens are now directly subsorted into `KItem`, rather than into `KLabel` and then applied to an empty list like it used to be.
+
+There are only constant `KLabel`s and `KToken`s, and there is no other way to add more of these except by adding them as constants.  Some of the `KLabel`s can be tagged with the attribute `function`, but that changes nothing in what regards KORE parsing.  Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms, functions are implicitly only allowed to take `KList`s and return `K` terms.  If some of these functions are meant to take or return `KLabel`s or `KLists`s, then they can do it by encoding these as `KItem`s using the `KToken` construct `#klabel(L)` (note that `L` can only be a constant or a variable of sort `KLabel`), or defining and then using a special label `#klist` thought of as a `KItem` construct holding the desired list; for example, `#klist(K1,K2,K3)` is a `KItem` corresponding to the list `1,2,3`.
+
+To support user code that uses functions that return `KLabel`s, we can define a special function (i.e., a `KLabel`), say `#kapply`, together with a rule
+```
+  rule #kapply(#label(L:KLabel), #klist(Kl:KList)) => L(Kl)
+```
+which can now be used to apply `KLabel`s returned by functions to `KList`s.
 
 ##Variables and Sort Memberships
 
