@@ -64,7 +64,7 @@ as something like
 module TRY
   syntax Sort ::= "rule" | "syntax" | "configuration"
   configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUUBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
   rule GeneriK_BUBBLE(...<k>) [attribute]
 endmodule
 ```
@@ -73,7 +73,7 @@ and a corresponding error message will be then given by the bubble parser (full 
 module TRY
   syntax Sort ::= "rule" | "syntax" | "configuration"
   configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUUBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
 endmodule
 ```
 end eventually kompiled correctly.  In practice, we will probably put the backtick at the beginning of the token, but it is simpler and more general to allow it anywhere.
