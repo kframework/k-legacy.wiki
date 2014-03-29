@@ -97,32 +97,16 @@ KAST, which is an abbreviation for K Abstract Syntax Tree, is meant to represent
     syntax KList ::= List{K}{","}{".KList"}           // generic
     syntax K ::= List{KItem}{"~>"}{".K"}              // generic
 
-####Notes
-Since the syntax of KAST changed, a few words are in place.
-
-The biggest change is that atomic values like tokens are now directly subsorted into `KItem`, rather than into `KLabel` and then applied to an empty list like it used to be.
-
-There are only constant `KLabel`s and `KToken`s, and there is no other way to add more of these except by adding them as constants.  Some of the `KLabel`s can be tagged with the attribute `function`, but that changes nothing in what regards KORE parsing.  Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms, functions are implicitly only allowed to take `KList`s and return `K` terms.  If some of these functions are meant to take or return `KLabel`s or `KLists`s, then they can do it by encoding these as `KItem`s using the `KToken` construct `#klabel(L)` (note that `L` can only be a constant or a variable of sort `KLabel`), or defining and then using a special label `#klist` thought of as a `KItem` construct holding the desired list; for example, `#klist(K1,K2,K3)` is a `KItem` corresponding to the list `1,2,3`.
-
-To support user code that uses functions that return `KLabel`s, we can define a special function (i.e., a `KLabel`), say `#kapply`, together with a rule
-```
-  rule #kapply(#label(L:KLabel), #klist(Kl:KList)) => L(Kl)
-```
-which can now be used to apply `KLabel`s returned by functions to `KList`s.
-
 ##Variables and Sort Memberships
 
 Adding support for sorting/casting and variables:
 
     syntax Variable ::= NAME                  // possibly restricted to start with capital letter
-    
+
+    syntax KLabel ::= Variable                // no need to sort KLabel variables
     syntax K      ::= Variable
-                    | K ":" Sort              // sorting arbitrary K terms
+                    | K ":" Sort              // sorting arbitrary K terms; Sort can also be K, KItem, KToken
                     | "(" K ")"   [bracket]
-    syntax KItem  ::= Variable ":" "KItem"    // should have priority over the above
-    syntax KList  ::= Variable ":" "KList"
-    syntax KToken ::= Variable ":" "KToken"
-    syntax KLabel ::= Variable ":" "KLabel"
 
 ##Cells and Configurations
 
@@ -137,6 +121,20 @@ In the long run we want cells and configurations to be embedded into K the same 
 
     syntax K ::= KList "=>" KList   // should be greedy
     syntax K ::= "HOLE"   // further restricted to only appear in certain contexts
+
+
+####Notes
+Since the syntax of KAST changed, a few words are in place.
+
+The biggest change is that atomic values like tokens are now directly subsorted into `KItem`, rather than into `KLabel` and then applied to an empty list like it used to be.
+
+There are only constant `KLabel`s and `KToken`s, and there is no other way to add more of these except by adding them as constants.  Some of the `KLabel`s can be tagged with the attribute `function`, but that changes nothing in what regards KORE parsing.  Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms, functions are implicitly only allowed to take `KList`s and return `K` terms.  If some of these functions are meant to take or return `KLabel`s or `KLists`s, then they can do it by encoding these as `KItem`s using the `KToken` construct `#klabel(L)` (note that `L` can only be a constant or a variable of sort `KLabel`), or defining and then using a special label `#klist` thought of as a `KItem` construct holding the desired list; for example, `#klist(K1,K2,K3)` is a `KItem` corresponding to the list `1,2,3`.
+
+To support user code that uses functions that return `KLabel`s, we can define a special function (i.e., a `KLabel`), say `#kapply`, together with a rule
+```
+  rule #kapply(#label(L:KLabel), #klist(Kl:KList)) => L(Kl)
+```
+which can now be used to apply `KLabel`s returned by functions to `KList`s.
 
 
 #Example: IMP in Kore
