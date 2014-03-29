@@ -29,12 +29,14 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
                     | "syntax" Sort "::=" List{Production}{"|"}
                     | "syntax" Sort "::=" SpecialProduction  OptionalAttributes  // at most one allowed for a Sort
     syntax Sort ::= NAME
-    syntax Production ::= List{Symbol}{""} OptionalAttributes
+    syntax Production ::= SymbolsOrToken OptionalAttributes
+    syntax SymbolsOrToken ::= Symbols | Token
+    syntax Symbols ::= List{Symbol}{""}
     syntax Symbol ::= String | Sort
-    syntax SpecialProduction ::= ListProduction | TokenProduction
-    syntax ListProduction ::= "List" "{" Sort "}" "{" String "}" "{" String "}"
-    syntax TokenProduction ::= "Token" "{" String "}"  // without default follows restrictions
-                             | "Token" "{" String "}" "{" String "}"  // with custom follows restrictions
+    syntax Token ::= "Token" "{" String "}"  // without default follows restrictions
+                   | "Token" "{" String "}" "{" String "}"  // with custom follows restrictions
+    syntax SpecialProduction ::= List
+    syntax List ::= "List" "{" Sort "}" "{" String "}" "{" String "}"
 
     syntax Context ::= "context" K OptionalAttributes
     syntax Rule ::= "rule" K OptionalAttributes
