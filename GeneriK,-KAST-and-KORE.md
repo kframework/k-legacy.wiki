@@ -323,3 +323,6 @@ rule rev($klist(.KList)) => $klist(.KList)
 where `$klist` is a special KLabel (Andrei A suggests that users should not even be allowed to match against it with `L(KL) := $klist(KL')`).
 
 For the reverse example, note that we cannot simply make `rev` a KLabel and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `$klist` achieves the desired innermost evaluation strategy.
+
+###Q6:
+Don't we need static cast `KItem "::" Sort` in KORE?
