@@ -88,14 +88,14 @@ KORE adds to GeneriK a more specific syntax for K terms, but one which is still 
 
 ##KAST
 
-KAST, which is an abbreviation for K Abstract Syntax Trees, is meant to represent any ground computation (or K) terms, including ones corresponding to programs in AST format.  Here is the syntax of KAST:
+KAST, which is an abbreviation for K Abstract Syntax Tree, is meant to represent any ground computation (or K) terms, including ones corresponding to programs in AST format.  Here is the syntax of KAST:
 
-    syntax KLabel ::= NAME   // only constants; the exact format of KLabels is still open
-    syntax KToken ::= NAME   // basic tokens; the exact format of the basic KTokens still open
-                    | #klabel(KLabel)  // allows to regard a KLabel as a token, to pass around
-    syntax KItem ::= KToken  |  KLabel "(" KList ")"                // generic
-    syntax KList ::= List{K}{","}{".KList"}                         // generic
-    syntax K ::= List{KItem}{"~>"}{".K"}                            // generic
+    syntax KLabel ::= NAME                            // only constants; the exact format of KLabels is still open
+    syntax KToken ::= NAME                            // basic tokens; the exact format of the basic KTokens still open
+                    | #klabel(KLabel)                 // allows to regard a KLabel as a token, to pass around
+    syntax KItem ::= KToken  |  KLabel "(" KList ")"  // generic
+    syntax KList ::= List{K}{","}{".KList"}           // generic
+    syntax K ::= List{KItem}{"~>"}{".K"}              // generic
 
 ####Notes
 Since the syntax of KAST changed, a few words are in place.
