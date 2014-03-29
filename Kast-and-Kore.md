@@ -12,25 +12,34 @@ There are LOTS of advantages for doing this.  I'll only mention the beautiful se
 
 #GeneriK
 
-Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts:
+Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  We refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  For simplicity, we do not include the syntax for comments or for documentation, because these can be designed separately; in general, we assume usual many-line comments surrounded with `/*` and `*/`, and single-line comments starting with `//`, and allow them to appear anywhere in a definition; also, documentation is added by using `/*@` (for main text) or `/*!` (for preamble) instead of `/*`, and similarly `//@` or `//!` instead of `//`.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts, `List{Sort}{separator}` for non-empty `separator`-separated lists of elements of sort `Sort`, etc.:
 
     syntax String ::= usual double-quoted strings
     syntax NAME ::= any sequences of characters; context may further restrict them (e.g., variables/sorts start with capital letter, etc.)
-    syntax Comment ::= usual comments (/* multiline */ and // one line)
 
     syntax K   // GeneriK does not care about the concrete or abstract syntax; all syntactic terms are parsed as K "bubbles" at this stage
 
-    syntax Definition ::= List{Module | Comment}{""}{""}
-    syntax Module ::= "module" NAME ModuleBody "endmodule"
-    syntax ModuleBody ::= List{Sentence | Comment}{""}{""}
+    syntax Definition ::= Requires Modules
+    syntax Requires ::= List{Require}{""}{""}
+    syntax Require ::= "require" String
+    syntax Modules ::= List{Module}{""}{""}
+    syntax Module ::= "module" NAME Sentences "endmodule"
+    syntax Sentences ::= List{Sentence}{""}{""}
     syntax Sentence ::= Import | Configuration | Syntax | Context | Rule
 
     syntax Import ::= "import" NAME
-    syntax Configuration ::= "configuration" K OptionalAttributes   // cells and configurations are represented as K terms, too
+    syntax Configuration ::= "configuration" K OptionalAttributes   // cells/configurations represented as K terms
     syntax Syntax ::= "syntax" Sort OptionalAttributes   // sort declarations, possibly with attributes
                     | "syntax" Sort "::=" List{Production}{"|"}
+                    | "syntax" Sort "::=" SpecialProduction  OptionalAttributes  // at most one allowed for a Sort
     syntax Sort ::= NAME
-    syntax Production ::= List{String | Sort}{""} OptionalAttributes
+    syntax Production ::= List{Symbol}{""} OptionalAttributes
+    syntax Symbol ::= String | Sort
+    syntax SpecialProduction ::= ListProduction | TokenProduction
+    syntax ListProduction ::= "List" "{" Sort "}" "{" String "}" "{" String "}"
+    syntax TokenProduction ::= "Token" "{" String "}"  \\ without default follows restrictions
+                             | "Token" "{" String "}" "{" String "}"  \\ with custom follows restrictions
+
     syntax Context ::= "context" K OptionalAttributes
     syntax Rule ::= "rule" K OptionalAttributes
 
