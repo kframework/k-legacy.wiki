@@ -104,9 +104,10 @@ Adding support for sorting/casting and variables:
     syntax Variable ::= NAME                  // possibly restricted to start with capital letter
 
     syntax KLabel ::= Variable                // no need to sort KLabel variables
-    syntax K      ::= Variable
-                    | K ":" Sort              // sorting arbitrary K terms; Sort can also be K, KItem, KToken
-                    | "(" K ")"   [bracket]
+    syntax KItem  ::= Variable
+                    | KItem ":" Sort          // sorting arbitrary KItems; Sort can also be K, KItem, KToken, but not KList
+
+Note that the `Variable` production in `KItem` also supports `KList` and `K` variables, because both of those sorts include `KItem`.  A backend may of course internally use an AST that has variable constructors in `KList` and `K` if it likes.
 
 ##Cells and Configurations
 
