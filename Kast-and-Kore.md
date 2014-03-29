@@ -15,12 +15,12 @@ There are LOTS of advantages for doing this.  I'll only mention the beautiful se
 Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  For simplicity, we refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  A parser for GeneriK would put all the K terms into "bubbles":
 
     syntax String ::= usual double-quoted strings
-    syntax NAME ::= any sequences of characters; each context may further restrict them (e.g., variables and sorts start with capital letter, etc.)
+    syntax NAME ::= any sequences of characters; context may further restrict them (e.g., variables/sorts start with capital letter, etc.)
     syntax Comment ::= usual comments (/* multiline */ and // one line)
 
     syntax K   // GeneriK does not care about the concrete or abstract syntax; all syntactic terms are parsed as K "bubbles" at this stage
 
-    syntax Definition ::= List{Module | Comment}{""}   // maybe this notation should be used for non-empty lists?
+    syntax Definition ::= List{Module | Comment}{""}{""}
     syntax Module ::= "module" NAME ModuleBody "endmodule"
     syntax ModuleBody ::= List{Sentence | Comment}{""}{""}
     syntax Sentence ::= Import | Configuration | Syntax | Context | Rule
