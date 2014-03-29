@@ -111,11 +111,11 @@ Note that the `Variable` production in `KItem` also supports `KList` and `K` var
 
 ##Cells and Configurations
 
-In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `'<k>_</k>`(T).  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in Kore (this is orthogonal to how cells are represented in KIL):
+In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `'<k>_</k>(T)`.  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in KORE (this is orthogonal to how cells are represented in KIL):
 
     syntax K ::= Cells
     syntax Cells ::= List{Cell}{""}
-    syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAME should be the same
+    syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAMEs should be the same
     syntax OptionalTags ::= List{NAME "=" String}{""}{""}
 
 ##Rewriting and HOLE
