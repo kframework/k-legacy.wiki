@@ -252,42 +252,47 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
 
 ##Kuestions
 
-###Q1
-Do we really need to keep strings in tokens?  That is, why not just #token(735, Int) instead of #token("735", "Int")?  Of course, the projections will still give us strings.  For example, getSort(#token(735,Int)) will evaluate to "Int".  So should we replace
+###Question
+What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
 
-    syntax KToken ::= #token(String,String)
+*Answer:* 
+Currently, we represent basic tokens using the construct `#token(SortString,ValString)` and labels using the syntax `'productionSignature`, for example, `#token("Int","342")` and `'if_then_else_`.  This is a bit non-uniform, because both tokens ans labels are sequences of characters, and they both have a signature which one may want to extract and do things with it.  A possibility would be to drop the `"` from the strings in tokens, and just write `#token(Int,342)`.  But in that case we may need projections or getters, because it unclear how to use matching to get the strings out from tokens or labels.  Dwight suggested to add a new sort, `KTokenSort`, which eliminates the quotes around the sort name only.  Any other suggestions are welcome.
 
-with 
-
-    syntax KToken ::= #token(NAME,NAME)
-
-?
-
-*Answer:* Problem solved.  I did what Dwight suggested, that is, added KTokenSort, which eliminates the quotes around the sort name only. But that is better actually that what i wanted.  Besides, it also gives a nice way to associate builtins to tokens.
-
-###Q2:
+###Question:
 Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to KItems?  How about modularity, where we want to name and reuse configuration fragments?
 
-*Answer:* Partially solved.  I only added support for monolithic configurations.  We still have to discuss and design the modular configurations.
+*Answer:*  I think this can be addressed separately once we are done with the first version of KORE.  That is, we can keep configurations and cells as are for now, using the XML notation which is easy to parse, and we can worry about the general case later.  The general solution could, indeed, be to turn cell and configuration constructs into special `KLabel`s, say ones with an attribute `configuration`.  For example:
 
-###Q3:
-Should we keep all the syntax declarations in Kore like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
+    syntax KLabel ::= "'<T>_</T>"  [configuration]
+    syntax KLabel ::= "'<k>_</k>"  [configuration]
 
-###Q4:
-How about rules between KLabels, for example:
+Then the rewrite engine / backend should recognize these special labels and interpret them accordingly, for example by applying the configuration concretizers to them.
+
+Anyway, we still have to discuss and design the modular configurations.
+
+###Question:
+If we reduce configurations and cells to ordinary `KLabel`s like above, then don't we need to allow rewrite rules to have the syntax `KList ::= KList "=>" KList` in order to allow rewrites that take sets of cells to sets of cells?
+
+###Question:
+Shouldn't we keep _all_ the syntax declarations in KORE like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
+
+*Answer:* Probably yes.
+
+###Question:
+How about rules between `KLabels`, for example:
 ```
 syntax KLabel ::= "foo" | "bar" | "baz"
 rule foo => bar
 rule Context[(bar => baz)(kl)]  // kl is some KList term, and Context some K holed context
 ```
 
-*Answer:* Complete/cChange the rules to apply between K terms:
+*Answer:* Complete/Change the rules to apply between K terms:
 ```
 rule foo(KL:KList) => bar(KL)
 rule Context[bar(kl) => baz(kl)]
 ```
 
-###Q5:
+###Question:
 KORE should support anything we want to do in Full K, such as, for example, operations of the form
 ```
 syntax KLabel ::= foo(KLabel)
@@ -318,13 +323,15 @@ where `$klist` is a special KLabel (Andrei A suggests that users should not even
 
 For the reverse example, note that we cannot simply make `rev` a KLabel and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `$klist` achieves the desired innermost evaluation strategy.
 
-###Q6:
+###Question
 Don't we need static cast `KItem "::" Sort` in KORE?
 
-###Q7:
+*Answer:* I don't think so.  The syntactic casts are useful in the frontend to tell the concrete syntax parser which `KLabel` to generate for the parsed concrete syntax, but once all the `KLabel`s are in place we don't need the syntactic casts anymore.
+
+###Question:
 `rule k1 => k2[abc]` : we do not want `abc` to be an attribute, but to be part of the language syntax (array index, e.g.)
 
-###Q8:
+###Question:
 Can we define functions taking/returning `KLabel`s and `KList`s?
 
 If some functions are meant to take or return `KLabel`s or `KLists`s, then they can do it by encoding these as `KItem`s using the `KToken` construct `#klabel(L)` (note that `L` can only be a constant or a variable of sort `KLabel`), or defining and then using a special label `#klist` thought of as a `KItem` construct holding the desired list; for example, `#klist(K1,K2,K3)` is a `KItem` corresponding to the list `1,2,3`.
