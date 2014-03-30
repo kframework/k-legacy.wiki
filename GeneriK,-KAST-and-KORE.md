@@ -363,20 +363,14 @@ Note that we cannot simply make `rev` a `KLabel` and nothing else, because then 
 ###Question
 One of the major claims of K is that it offers both the core and the meta-level (in Maude terminology) at the same, core level.  If KORE is powerful enough, then it should be able to define generic up and down functions that take a K term and lifts it to its meta-representation (also a K term), and, respectively, take a meta-representation of a K term down to a K term.
 
-*Answer:* Here it is.
+*Answer:* Here it is.  The code below is manually adapted, to fit the new KORE, from a K working definition (on March 30, 2014), so there could be typos:
 ```
-module BUILTIN_TO_BE
-  syntax KToken ::= #klabel(KLabel)
-  syntax KItem  ::= KToken
-endmodule
-
 module META_K
-  imports BUILTIN_TO_BE
   syntax KLabel ::= "#kapply"  [function]
   rule #kapply(#klabel(L),#klist(Kl)) => L(Kl)
 
   syntax KLabel ::= "#klist.cons"  [function] | "#kseq.cons"  [function]                                                     
-  rule #klist.cons(K:K,#klist(Kl)) => #klist(K,Kl)
+  rule #klist.cons(K:K,#klist(Kl)) => #klist(K,Kl)  // sorting K:K needed, otherwise default sort would be KList
   rule #kseq.cons(K:KItem,#kseq(Kl)) => #kseq(K,Kl)
 
   syntax KLabel ::= "#ktoken" | "#kapp" | "#klist" | "#kseq"      // constructors                                             
@@ -384,27 +378,21 @@ module META_K
   syntax KLabel ::= "#down"  [function]
 
   rule #upKItem(T:KToken) => #ktoken(T)
-  rule #upKItem(L:KLabel(Kl:KList)) => #kapp(#klabel(L),,#upKList(#klist(Kl)))       [anywhere]
+  rule #upKItem(L(Kl)) => #kapp(#klabel(L),#upKList(#klist(Kl)))
 
-  rule #upKList(#klist(K:K,,Kl:KList)) => #klist.cons(#upK(K),,#upKList(#klist(Kl))) [anywhere]
-  rule #upKList(#klist(.KList)) => #klist(.KList)                                    [anywhere]
+  rule #upKList(#klist(K:K,Kl)) => #klist.cons(#upK(K),#upKList(#klist(Kl)))
+  rule #upKList(#klist(.KList)) => #klist(.KList)
 
-  rule #upK(K:KItem ~> K':K) => #kseq.cons(#upKItem(K),,#upK(K'))                    [anywhere]
-  rule #upK(.K) => #kseq(.KList)                                                     [anywhere]
+  rule #upK(K:KItem ~> K') => #kseq.cons(#upKItem(K),#upK(K'))  // K':K not needed, because K' can only have sort K there
+  rule #upK(.K) => #kseq(.KList)
 
-  rule #down(#ktoken(T:KToken)) => T                                                 [anywhere]
-  rule #down(#kapp(#klabel(L:KLabel),,MKl:KItem)) => #kAPP(#klabel(L),, #down(MKl))  [anywhere]
+  rule #down(#ktoken(T:KToken)) => T
+  rule #down(#kapp(#klabel(L),MKl:KItem)) => #kapply(#klabel(L),#down(MKl))
 
-  rule #down(#klist(.KList)) => #klist(.KList)                                       [anywhere]
-  rule #down(#klist(K:K,,Kl:KList)) => #klist.cons(#down(K),,#down(#klist(Kl)))      [anywhere]
+  rule #down(#klist(.KList)) => #klist(.KList)
+  rule #down(#klist(K:K,Kl)) => #klist.cons(#down(K),#down(#klist(Kl)))
 
-  rule #down(#kseq(.KList)) => .K                                                    [anywhere]
-  rule #down(#kseq(Ki:KItem,,Kl:KList)) => #down(Ki) ~> #down(#kseq(Kl))             [anywhere]
-
-
+  rule #down(#kseq(.KList)) => .K
+  rule #down(#kseq(Ki:KItem,Kl)) => #down(Ki) ~> #down(#kseq(Kl))
 endmodule
-```
-Now we can define the `#up` and `#down` "functions" as follows:
-```
-
 ```
