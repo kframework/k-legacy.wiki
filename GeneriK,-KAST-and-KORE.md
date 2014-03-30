@@ -11,41 +11,47 @@ There are LOTS of advantages for doing this.  I'll only mention the beautiful se
 Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  We refer to this syntax as GeneriK.  At this level there is only one generic sort for all syntax, K, which has no constructs.  For simplicity, we do not include the syntax for comments or for documentation, because these can be designed separately; in general, we assume usual many-line comments surrounded with `/*` and `*/`, and single-line comments starting with `//`, and allow them to appear anywhere in a definition; also, documentation is added by using `/*@` (for main text) or `/*!` (for preamble) instead of `/*`, and similarly `//@` or `//!` instead of `//`.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts, `List{Sort}{separator}` for non-empty `separator`-separated lists of elements of sort `Sort`, etc.:
 
     syntax String ::= usual double-quoted strings
-    syntax NAME ::= any sequences of characters; context may further restrict them (e.g., variables/sorts start with capital letter, etc.)
+    syntax NAME ::= any sequences of characters; context may further restrict them
+                    (e.g., variables/sorts start with capital letter, etc.)
 
-    syntax K   // GeneriK does not care about the concrete or abstract syntax; all syntactic terms are parsed as K "bubbles" at this stage
+    syntax K   // GeneriK does not care about the concrete or abstract syntax;
+               // all syntactic terms are parsed as K "bubbles" at this stage
 
     syntax Definition ::= Requires Modules
     syntax Requires ::= List{Require}{""}{""}
     syntax Require ::= "require" String
     syntax Modules ::= List{Module}{""}{""}
-    syntax Module ::= "module" NAME Sentences "endmodule"
-    syntax Sentences ::= List{Sentence}{""}{""}
-    syntax Sentence ::= Import | Configuration | Syntax | Context | Rule
-
+    syntax Module ::= "module" NAME Imports Sentences "endmodule"
+    syntax Imports ::= List{Import}{""}{""}
     syntax Import ::= "import" NAME
-    syntax Configuration ::= "configuration" K OptionalAttributes   // cells/configurations represented as K terms
+    syntax Sentences ::= List{Sentence}{""}{""}
+    syntax Sentence ::= Configuration | Syntax | Context | Rule
+
+    syntax Configuration ::= "configuration" K OptionalAttributes 
+                             // cells/configurations represented as K terms
     syntax Syntax ::= "syntax" Sort OptionalAttributes   // sort declarations, possibly with attributes
                     | "syntax" Sort "::=" List{Production}{"|"}
-                    | "syntax" Sort "::=" SpecialProduction  OptionalAttributes  // at most one allowed for a Sort
+                    | "syntax" Sort "::=" SpecialProduction  OptionalAttributes
+                                          // at most one allowed for a Sort
     syntax Sort ::= NAME
     syntax Production ::= SymbolsOrToken OptionalAttributes
     syntax SymbolsOrToken ::= Symbols | Token
     syntax Symbols ::= List{Symbol}{""}
     syntax Symbol ::= String | Sort
-    syntax Token ::= "Token" "{" String "}"  // without default follows restrictions
+    syntax Token ::= "Token" "{" String "}"  // with default follows restrictions
                    | "Token" "{" String "}" "{" String "}"  // with custom follows restrictions
     syntax SpecialProduction ::= List
     syntax List ::= "List" "{" Sort "}" "{" String "}" "{" String "}"
+                    // like for Token, we may add shortcuts for lists with default unit (.Sorts)
+                    // and/or default separator ('_,_); but this is not urgent, it can wait.
 
     syntax Context ::= "context" K OptionalAttributes
     syntax Rule ::= "rule" K OptionalAttributes
 
     syntax OptionalAttributes ::= "" | "[" Attributes "]"
-    syntax Attributes ::=  List{Attribute}{","}{""}
-    syntax Attribute ::= NAME OptionalNAMES
-    syntax OptionalNAMES ::= "" | "(" NAMES ")"
-    syntax NAMES ::= List{NAME}{","}
+    syntax Attributes ::=  List{Attribute}{","}
+    syntax Attribute ::= NAME AttributesOrNot
+    syntax AttributesOrNot ::= "" | "(" Attributes ")"
 
 The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
