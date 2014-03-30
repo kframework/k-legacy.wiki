@@ -113,9 +113,10 @@ Adding support for sorting/casting and variables:
 
     syntax KLabel ::= Variable                // no need to sort KLabel variables
     syntax KItem  ::= Variable
-                    | KItem ":" Sort          // sorting arbitrary KItems; Sort can also be K, KItem, KToken, but not KList
+                    | KItem ":" Sort          // sorting arbitrary KItems; Sort can also be
+                                              // K, KItem, KToken, but not KList
 
-Note that the `Variable` production in `KItem` also supports `KList` and `K` variables, because both of those sorts include `KItem`.  A backend may of course internally use an AST that has variable constructors in `KList` and `K` if it likes.
+Note that the `Variable` production in `KItem` suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, but it is true; that's because both of those sorts include `KItem`.  For example, the term `L(KL1,K:KItem,Kl2)` is a well-formed `KItem` term, where `L` parses as a `KLabel` variable, `K:KItem` as a `KItem` sorted variable, and `KL1` and `KL2` as just `Variable`, so as `KItem`, which is good enough to allow the entire term to parse as `KItem`.  A backend may of course internally use an AST that has variable constructors in `KList` and `K` if it likes; for example, most likely a backend would want to store `KL1` and `KL2` above as variables of sort `KList`, in spite of the fact that the KORE parser parsed them as variables of sort `KItem`.
 
 ##Cells and Configurations
 
