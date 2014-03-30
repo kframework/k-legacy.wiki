@@ -273,55 +273,12 @@ Anyway, we still have to discuss and design the modular configurations.
 ###Question:
 If we reduce configurations and cells to ordinary `KLabel`s like above, then don't we need to allow rewrite rules to have the syntax `KList ::= KList "=>" KList` in order to allow rewrites that take sets of cells to sets of cells?
 
+*Answer:* Hm, maybe.  We have to think about this some more.
+
 ###Question:
 Shouldn't we keep _all_ the syntax declarations in KORE like in K, so that we can use the priority, prefer, bracket, etc., information for unparsing?
 
 *Answer:* Probably yes.
-
-###Question:
-How about rules between `KLabels`, for example:
-```
-syntax KLabel ::= "foo" | "bar" | "baz"
-rule foo => bar
-rule Context[(bar => baz)(kl)]  // kl is some KList term, and Context some K holed context
-```
-
-*Answer:* Complete/Change the rules to apply between K terms:
-```
-rule foo(KL:KList) => bar(KL)
-rule Context[bar(kl) => baz(kl)]
-```
-
-###Question:
-KORE should support anything we want to do in Full K, such as, for example, operations of the form
-```
-syntax KLabel ::= foo(KLabel)
-rule Context[foo(L:KLabel)(KL:KList)]  // Context is any context with hole of sort K
-
-syntax KLabel ::= bar(KList)
-rule Context[bar(KL1:KList)(KL2:KList)]
-
-syntax KList ::= rev(KList)
-rule rev(K,KL) => rev(KL),K
-rule rev(.KList) => .KList
-```
-How can we encode these in KORE?
-
-*Answer:* The same basic principle: we add the various operations as KLabels, and then we add corresponding rules between corresponding KList terms.  For some of them we also need to get some special/additional labels involved.  For the first two, see also the previous question.
-```
-syntax KLabel ::= "foo"
-rule Context[foo(L:KLabel(KL:KList))]
-
-syntax KLabel ::= "bar"
-rule Context[bar($klist(KL1:KList),KL2:KList)]
-
-syntax KLabel ::= "rev"
-rule rev($klist(K,KL)) => $klist(KL',K) requires $klist(KL') =K rev(KL)
-rule rev($klist(.KList)) => $klist(.KList)
-```
-where `$klist` is a special KLabel (Andrei A suggests that users should not even be allowed to match against it with `L(KL) := $klist(KL')`).
-
-For the reverse example, note that we cannot simply make `rev` a KLabel and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `$klist` achieves the desired innermost evaluation strategy.
 
 ###Question
 Don't we need static cast `KItem "::" Sort` in KORE?
@@ -329,15 +286,76 @@ Don't we need static cast `KItem "::" Sort` in KORE?
 *Answer:* I don't think so.  The syntactic casts are useful in the frontend to tell the concrete syntax parser which `KLabel` to generate for the parsed concrete syntax, but once all the `KLabel`s are in place we don't need the syntactic casts anymore.
 
 ###Question:
-`rule k1 => k2[abc]` : we do not want `abc` to be an attribute, but to be part of the language syntax (array index, e.g.)
+Rules of the form `rule k1 => k2[X]` turned out to be a source of problems until now, because `[X]` is interpreted as the optional attribute of the rule and sometimes you want it to be interpreted as concrete language syntax, for example and array index.
+
+*Answer:* Yes, that is a problem, but a problem of the frontend and not of KORE.  The current solution in the front end is to use parentheses: `rule (k1 => k2[X])`.  But we should at the same time improve the frontend to give good error messages.  And we should allow the GeneriK parser to show its output to the user, so one would immediately know when `[X]` is parsed as an attribute.
 
 ###Question:
-Can we define functions taking/returning `KLabel`s and `KList`s?
-
-If some functions are meant to take or return `KLabel`s or `KLists`s, then they can do it by encoding these as `KItem`s using the `KToken` construct `#klabel(L)` (note that `L` can only be a constant or a variable of sort `KLabel`), or defining and then using a special label `#klist` thought of as a `KItem` construct holding the desired list; for example, `#klist(K1,K2,K3)` is a `KItem` corresponding to the list `1,2,3`.
-
-To support user code that uses functions that return `KLabel`s, we can define a special function (i.e., a `KLabel`), say `#kapply`, together with a rule
+How about rules between `KLabel` terms, as we can do with our current concrete parser, for example:
 ```
-  rule #kapply(#label(L:KLabel), #klist(Kl:KList)) => L(Kl)
+syntax KLabel ::= "foo" | "bar" | "baz"
+rule foo => bar
+rule Context[(bar => baz)(kl)]  // kl is some KList term, and Context some K holed context
 ```
-which can now be used to apply `KLabel`s returned by functions to `KList`s.
+
+*Answer:* We found that in all cases we looked at we can complete/change the rules to apply between K terms:
+```
+rule foo(KL:KList) => bar(KL)
+rule Context[bar(kl) => baz(kl)]
+```
+We need to develop such automatic translators as part of the frontend.
+
+###Question:
+So now we can wrap a `KLabel` as a `KToken` and then pass it around like any `KItem`.  But the whole point of `KLabel`s is that they can be applied to `KList`s.  How can you apply a wrapped `KLabel`, say `#klabel('_+_)`, to a `KList`?
+
+*Answer:*
+We can easily define a `KLabel`, say `#kapply`, together with a rule
+```
+  rule #kapply(#klabel(L), Kl) => L(Kl)
+```
+which can now be used to apply `KLabel`s represented as `KToken`s to `KList`s.  For example, if you want to apply the wrapped label `'_+_` to the list `1,2`, then you can write `#kapply(#klabel('_+_),1,2)`.  However, as explained below in answers to other questions, you may want to also wrap the `KList`s that you want to pass around with a `KLabel`, say `#klist`.  In that case, you would write the rule above as
+```
+  rule #kapply(#klabel(L), #klist(Kl)) => L(Kl)
+```
+and the particular example as `#kapply(#klabel('_+_),#klist(1,2))`
+
+###Question:
+Can we support complex constructors for `KLabel`s in KORE, like we can do in Full K?  For example:
+```
+syntax KLabel ::= foo(KLabel)
+rule Context[foo(L:KLabel)(KL:KList)]
+
+syntax KLabel ::= bar(KList)
+rule Context[bar(KL1:KList)(KL2:KList)]
+```
+
+*Answer:* No problem.  One way to do it is to regard them as ordinary `KLabel`s that yield `KItem`s meant to be (wrapped) `KLabel`s, and then use `#kapply` (and `#klist`) as we did above.  For example:
+```
+syntax KLabel ::= "foo"
+rule Context[#kapply(foo(#klabel(L)), #klist(KL))]
+
+syntax KLabel ::= bar(KList)
+rule Context[#kapply(bar(#klist(KL1)), #klist(KL2))]
+```
+So `#kapply` needs not always be used as a "function"; it can also be used as a "constructor".  I quote these words because KORE does not provide any specific support for them; they are so only in our mind, from a KORE perspective they are just `KLabel`s which are matched and rewritten.
+
+###Question:
+KORE should support anything we want to do in Full K, such as, for example, "functions" of the form
+```
+syntax KList ::= rev(KList)
+rule rev(K,KL) => rev(KL),K
+rule rev(.KList) => .KList
+```
+How can we encode this in KORE?
+
+*Answer:*  Again, same basic principle like above: we add the various operations as `KLabel`s, and then we add corresponding rules between corresponding `KItem` terms.  For some of them we also need to get some special/additional labels involved, like `#klist`, `#kapply`, etc.  For example:
+```
+syntax KLabel ::= "rev"
+rule rev(#klist(K,KL)) => #klist.snoc(#rev(KL'),K)
+rule rev(#klist(.KList)) => #klist(.KList)
+```
+where `#klist.snoc` (`snoc` is the reverse of `cons`) is a special `KLabel` "function" defined as follows:
+```
+rule #klist.snoc(#klist(Kl),K) => #klist(Kl,K)
+```
+Note that we cannot simply make `rev` a `KLabel` and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `#klist` achieves the desired innermost evaluation strategy.  We will have to find smart ways to automatically generate such KORE rules from the original Full K rules as part of the frontend.
