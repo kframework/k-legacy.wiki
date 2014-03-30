@@ -86,7 +86,7 @@ end eventually kompiled correctly.  In practice, we will probably put the backti
 
 ####Important note
 
-The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all (except for tacking into account the backtick rule above) and it should give very nice error messages.  The error messages will be, of course, language generic; that's because the syntax of the defined language will not be known to the GeneriK parser.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
+The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all (except for taking into account the backtick rule above) and it should give very nice error messages.  The error messages will be, of course, language generic; that's because the syntax of the defined language will not be known to the GeneriK parser.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
 
 #KORE
 
