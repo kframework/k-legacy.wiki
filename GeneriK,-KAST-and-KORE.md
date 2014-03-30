@@ -139,7 +139,7 @@ Note that we do not want to add parentheses as a bracket in KORE, because that c
 
 #Example: IMP in Kore
 
-Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses some adhoc syntax for `KLabel`s and `KToken`s, namely `'_+_` for the `KLabel` corresponding to addition (without any sort information), and `Int(#"76")` for the token `76` of sort `Int`. The syntax of `KLabel`s and `KToken`s is open and subject to change.  I personally find this as well as our current convention non-uniform and rather adhoc.  But the point here is that the definition below uses KORE.
+Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses some adhoc syntax for `KLabel`s and `KToken`s, namely `'_+_` for the `KLabel` corresponding to addition (without any sort and any arity information, which can both be used for more specialized and thus possibly better generation of the rules corresponding to the strictness attributes), and `Int(#"76")` for the token `76` of sort `Int`. The syntax of `KLabel`s and `KToken`s is open and subject to change.  I personally find this as well as our current convention non-uniform and rather adhoc.  But the point here is that the definition below uses KORE.
 
 ###IMP Syntax and Builtins
 
