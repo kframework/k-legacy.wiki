@@ -132,7 +132,7 @@ Note that we do not want to add parentheses as a bracket in KORE, because that c
 
 #Example: IMP in Kore
 
-Below is IMP defined in the Kore language above, including all the builtins that it needs.
+Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses some adhoc syntax for `KLabel`s and `KToken`s, namely `'_+_` for the `KLabel` corresponding to addition (without any sort information), and `Int(#"76")` for the token `76` of sort `Int`. The syntax of `KLabel`s and `KToken`s is open and subject to change.  I personally find this as well as our current convention non-uniform and rather adhoc.  But the point here is that the definition below uses KORE.
 
 ###IMP Syntax and Builtins
 
@@ -141,9 +141,9 @@ We can define the syntax either using sorts and productions, which are easier to
 Here is the syntax using sorts and productions.  This is almost identical to the IMP syntax in full K, except for purely parsing-related features, such as bracket productions, operation priorities, prefer and avoid attributes, etc.:
 
     module BUILTINS
-      sort "Int"   [builtin(Integer)]
-      sort "Bool"  [builtin(Boolean)]
-      sort "Id"    [builtin(Identifier)]
+      syntax Int                           [builtin(Integer)]
+      syntax Bool                          [builtin(Boolean)]
+      syntax Id                            [builtin(Identifier)]
       syntax Int  ::= Int "/Int" Int       [builtin(IntegerDivision)]
                     | Int "+Int" Int       [builtin(IntegerAddition)]
       syntax Bool ::= Int "<=Int" Int      [builtin(IntegerLeq)]
@@ -177,25 +177,27 @@ Here is the syntax using sorts and productions.  This is almost identical to the
       syntax Ids ::= List{Id}{","}{".Ids"}
     endmodule
 
-Here is the KLabel alternative of the syntax above, which may be prefered in some cases:
+Here is the `KLabel` alternative of the syntax above, which may be preferred in some cases:
 
     module BUILTINS
-      syntax KLabel ::= "Int"            [builtin(Integer)]   // can be added automatically, from 'sort "Int" [builtin(Integer)]'
-      syntax KLabel ::= "Bool"           [builtin(Boolean)]
-      syntax KLabel ::= "Id"             [builtin(Identifier)]
+      // not sure whether we should leave the three sorts below unchanged or not ...
+      syntax Int                         [builtin(Integer)]
+      syntax Bool                        [builtin(Boolean)]
+      syntax Id                          [builtin(Identifier)]
+
       syntax KLabel ::= "'_/Int_"        [builtin(IntegerDivision)]
                       | "'_+Int_"        [builtin(IntegerAddition)]
                       | "'_<=Int_"       [builtin(IntegerLeq)]
                       | "'_=/=Int_"      [builtin(IntegerNeq)]
                       | "'notBool_"      [builtin(BoolNot)]
-                      | "'.Map"          [builtin(MapEmpty)]
+                      | "'.Map"          [builtin(MapEmpty)]   // we may want to make this a token
                       | "'lookup_"       [builtin(MapLookup)]
                       | "'update_"       [builtin(MapUpdate)]
                       | "'addBinding_"   [builtin(MapAddBinding)]
                       | "'_in_"          [builtin(MapMembership)]
                       | "'keys_"         [builtin(MapGetKeys)]
     endmodule
-    
+
     module IMP-SYNTAX
       imports BUILTINS
       syntax KLabel ::= "'_/_"           [strict]
@@ -210,22 +212,22 @@ Here is the KLabel alternative of the syntax above, which may be prefered in som
                       | "'while`(_`)_"
                       | "'__"
                       | "'int_;_"
-                      | "'_,_"
-                      | "'.Ids"
+                      | "'_,_"           [assoc]     // not sure: we may want an attribute to allow label take arbitrarily many arguments
+                      | "'.Ids"                      // we may want to make this a token
     endmodule
 
 ###IMP Semantics
 
-Below I'm allowing unsorted variables, with the simple and locally resolved semantics that they have the sort K.
+Recall that sorted variables belong to the syntactic category `KItem`, which only means that they can appear anywhere a `KItem` variable can appear, that is, anywhere except as a `KLabel`, and that unsorted variables belong to either the `KLabel` or the `KItem` syntactic categories; this yields no ambiguity, because the context quickly tells which is which.  The internal representation of the K definition can and probably should, of course, change the sort of each variable to whatever it wants.  Our objective here was to have a very simple and efficient KORE syntax and parser.
 
     module IMP
       imports IMP-SYNTAX
       rule isKResult(I:Int) => Bool(#"true")
       rule isKResult(B:Bool) => Bool(#"true")
-    
+
       configuration <T>
                       <k> $PGM:K </k>
-                      <state> '.Map(.KList) </state>
+                      <state> '.Map(.KList) </state>   // or a token, if we decide to make .Map a token
                     </T>
     
       rule <k> X:Id => 'lookup(Sigma,X:Id) ...</k> <state> Sigma </state>
@@ -332,4 +334,3 @@ To support user code that uses functions that return `KLabel`s, we can define a 
   rule #kapply(#label(L:KLabel), #klist(Kl:KList)) => L(Kl)
 ```
 which can now be used to apply `KLabel`s returned by functions to `KList`s.
-
