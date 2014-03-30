@@ -351,7 +351,7 @@ How can we encode this in KORE?
 *Answer:*  Again, same basic principle like above: we add the various operations as `KLabel`s, and then we add corresponding rules between corresponding `KItem` terms.  For some of them we also need to get some special/additional labels involved, like `#klist`, `#kapply`, etc.  For example:
 ```
 syntax KLabel ::= "rev"
-rule rev(#klist(K,KL)) => #klist.snoc(#rev(KL'),K)
+rule rev(#klist(K,KL)) => #klist.snoc(rev(KL'),K)
 rule rev(#klist(.KList)) => #klist(.KList)
 ```
 where `#klist.snoc` (`snoc` is the reverse of `cons`) is a special `KLabel` "function" defined as follows:
