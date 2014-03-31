@@ -107,16 +107,18 @@ The biggest change is that atomic values like tokens are now directly subsorted 
 
 ##Variables and Sort Memberships
 
-Adding support for dynamic sorting/casting and variables (i.e., runtime checks for the corresponding term memberships to the specified sorts are generated):
+Adding support for dynamic sorting/casting and variables:
 
     syntax Variable ::= NAME                  // possibly restricted to start with capital letter
 
-    syntax KLabel ::= Variable                // no need to sort KLabel variables
+    syntax KLabel ::= Variable ":" KLabel
     syntax KItem  ::= Variable
                     | KItem ":" Sort          // sorting arbitrary KItems; Sort can also be
                                               // K, KItem, KToken, but not KList
 
-Note that the `Variable` production in `KItem` suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, but it is true; that's because both of those sorts include `KItem`.  For example, the term `L(KL1,K:KItem,Kl2)` is a well-formed `KItem` term, where `L` parses as a `KLabel` variable, `K:KItem` as a `KItem` sorted variable, and `KL1` and `KL2` as just `Variable`, so as `KItem`, which is good enough to allow the entire term to parse as `KItem`.  A backend may of course internally use an AST that has variable constructors in `KList` and `K` if it likes; for example, most likely a backend would want to store `KL1` and `KL2` above as variables of sort `KList`, in spite of the fact that the KORE parser parsed them as variables of sort `KItem`.
+In KORE, we want all the variable occurrences to be sorted.  Although our syntax above allows for unsorted variables to keep the number of productions small, the KORE parser will reject definitions where variables appear unsorted.  Also, the same variable should have the same sort in all occurrences in the same sentence.
+
+Note that the syntax above suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, because one would expect a term/variable sorted as a `KList` to be a `KList` term and not a `KItem`, but it is in fact correct; that's because all those sorts include `KItem`.  For example, the term `L:KLabel(KL1:KList,K:KItem,Kl2:KList)` is a well-formed `KItem` term.
 
 ##Cells and Configurations
 
@@ -250,19 +252,19 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
       rule '_+_(I1:Int,I2:Int) => '_+_(I1:Int,I2:Int)
       rule '_<=_(I1:Int,I2:Int) => '_<=_(I1:Int,I2:Int)
       rule '!_(T:Bool) => 'notBool_(T:Bool)
-      rule '_&&_(Bool(#"true"),B) => B
+      rule '_&&_(Bool(#"true"),B:BExp) => B:BExp
       rule '_&&_(Bool(#"false"),_) => Bool(#"false")
       rule '{}(.KList) => .K   [structural]
-      rule '{_}(S) => S   [structural]
+      rule '{_}(S:Stmt) => S:Stmt   [structural]
       rule <k> '_=_;(X:Id,I:Int) => .K ...</k> <state> Sigma => 'update(Sigma,X:Id,I:Int) </state>
-      rule '__(S1,S2) => S1 ~> S2   [structural]
-      rule 'if`(_`)_else_(Bool(#"true"),S,_) => S
-      rule 'if`(_`)_else_(Bool(#"false"),Bool),_,S) => S
-      rule 'while`(_`)_(B,S) => 'if`(_`)_else_(B, '{_}('__(S, 'while`(_`)_(B,S))), '{}(.KList))   [structural]
-      rule <k> 'int_;_(('_,_(X:Id, Xs) => Xs), _) </k>
-           <state> Sigma => 'addBinding(Sigma, X:Id, Int(#"0")) </state>
-        when 'notBool('_in_(X:Id, 'keys(Sigma)))
-      rule 'int_;_('.Ids(.KList),S) => S   [structural]
+      rule '__(S1:K,S2:K) => S1:K ~> S2:K   [structural]
+      rule 'if`(_`)_else_(Bool(#"true"),S:Stmt,_) => S:Stmt
+      rule 'if`(_`)_else_(Bool(#"false"),Bool),_,S:Stmt) => S:Stmt
+      rule 'while`(_`)_(B:BExp,S:Stmt) => 'if`(_`)_else_(B:BExp, '{_}('__(S:Stmt, 'while`(_`)_(B:BExp,S:Stmt))), '{}(.KList))   [structural]
+      rule <k> 'int_;_(('_,_(X:Id, Xs:Ids) => Xs:Ids), _) </k>
+           <state> Sigma:Map => 'addBinding(Sigma:Map, X:Id, Int(#"0")) </state>
+        when 'notBool('_in_(X:Id, 'keys(Sigma:Map)))
+      rule 'int_;_('.Ids(.KList),S:Stmt) => S:Stmt   [structural]
     endmodule
 
 ##Kuestions
@@ -315,7 +317,7 @@ rule Context[(bar => baz)(kl)]  // kl is some KList term, and Context some K hol
 
 *Answer:* We found that in all cases we looked at we can complete/change the rules to apply between K terms:
 ```
-rule foo(KL:KList) => bar(KL)
+rule foo(KL:KList) => bar(KL:KList)
 rule Context[bar(kl) => baz(kl)]
 ```
 We need to develop such automatic translators as part of the frontend.
@@ -326,11 +328,11 @@ So now we can wrap a `KLabel` as a `KToken` and then pass it around like any `KI
 *Answer:*
 We can easily define a `KLabel`, say `#kapply`, together with a rule
 ```
-  rule #kapply(#klabel(L), Kl) => L(Kl)
+  rule #kapply(#klabel(L:KLabel), Kl:KList) => L:KLabel(Kl:KList)
 ```
 which can now be used to apply `KLabel`s represented as `KToken`s to `KList`s.  For example, if you want to apply the wrapped label `'_+_` to the list `1,2`, then you can write `#kapply(#klabel('_+_),1,2)`.  However, as explained below in answers to other questions, you may want to also wrap the `KList`s that you want to pass around with a `KLabel`, say `#klist`.  In that case, you would write the rule above as
 ```
-  rule #kapply(#klabel(L), #klist(Kl)) => L(Kl)
+  rule #kapply(#klabel(L:KLabel), #klist(Kl:KList)) => L:KLabel(Kl:KList)
 ```
 and the particular example as `#kapply(#klabel('_+_),#klist(1,2))`
 
@@ -347,10 +349,10 @@ rule Context[bar(KL1:KList)(KL2:KList)]
 *Answer:* No problem.  One way to do it is to regard them as ordinary `KLabel`s that yield `KItem`s meant to be (wrapped) `KLabel`s, and then use `#kapply` (and `#klist`) as we did above.  For example:
 ```
 syntax KLabel ::= "foo"
-rule Context[#kapply(foo(#klabel(L)), #klist(KL))]
+rule Context[#kapply(foo(#klabel(L:KLabel)), #klist(KL:KList))]
 
 syntax KLabel ::= bar(KList)
-rule Context[#kapply(bar(#klist(KL1)), #klist(KL2))]
+rule Context[#kapply(bar(#klist(KL1:KList)), #klist(KL2:KList))]
 ```
 So `#kapply` needs not always be used as a "function"; it can also be used as a "constructor".  I quote these words because KORE does not provide any specific support for them; they are so only in our mind, from a KORE perspective they are just `KLabel`s which are matched and rewritten.
 
@@ -366,12 +368,12 @@ How can we encode this in KORE?
 *Answer:*  Again, same basic principle like above: we add the various operations as `KLabel`s, and then we add corresponding rules between corresponding `KItem` terms.  For some of them we also need to get some special/additional labels involved, like `#klist`, `#kapply`, etc.  For example:
 ```
 syntax KLabel ::= "rev"
-rule rev(#klist(K,KL)) => #klist.snoc(rev(KL'),K)
+rule rev(#klist(K:K,KL:KList)) => #klist.snoc(rev(KL:KList),K:K)
 rule rev(#klist(.KList)) => #klist(.KList)
 ```
 where `#klist.snoc` (`snoc` is the reverse of `cons`) is a special `KLabel` "function" defined as follows:
 ```
-rule #klist.snoc(#klist(Kl),K) => #klist(Kl,K)
+rule #klist.snoc(#klist(Kl:KList),K:K) => #klist(Kl:KList,K:K)
 ```
 Note that we cannot simply make `rev` a `KLabel` and nothing else, because then we have strange situations like this one that Traian noticed: `rev(rev(1,2)) => rev(1,2) => 2,1`.  The trick with `#klist` achieves the desired innermost evaluation strategy.  We will have to find smart ways to automatically generate such KORE rules from the original Full K rules as part of the frontend.
 
@@ -382,32 +384,32 @@ One of the major claims of K is that it offers both the core and the meta-level 
 ```
 module META_K
   syntax KLabel ::= "#kapply"  [function]
-  rule #kapply(#klabel(L),#klist(Kl)) => L(Kl)
+  rule #kapply(#klabel(L:KLabel),#klist(Kl:KList)) => L:KLabel(Kl:KList)
 
   syntax KLabel ::= "#klist.cons"  [function] | "#kseq.cons"  [function]                                                     
-  rule #klist.cons(K:K,#klist(Kl)) => #klist(K,Kl)  // sorting K:K needed, otherwise default sort would be KList
-  rule #kseq.cons(K:KItem,#kseq(Kl)) => #kseq(K,Kl)
+  rule #klist.cons(K:K,#klist(Kl:KList)) => #klist(K,Kl:Klist)  // sorting K:K needed, otherwise default sort would be KList
+  rule #kseq.cons(K:KItem,#kseq(Kl:KList)) => #kseq(K:KItem,Kl:KList)
 
   syntax KLabel ::= "#ktoken" | "#kapp" | "#klist" | "#kseq"      // constructors                                             
   syntax KLabel ::= "#upKItem"  [function] | "#upK" [function] | "#upKList" [function]
   syntax KLabel ::= "#down"  [function]
 
-  rule #upKItem(T:KToken) => #ktoken(T)
-  rule #upKItem(L(Kl)) => #kapp(#klabel(L),#upKList(#klist(Kl)))
+  rule #upKItem(T:KToken) => #ktoken(T:KToken)
+  rule #upKItem(L:KLabel(Kl:KList)) => #kapp(#klabel(L:KLabel),#upKList(#klist(Kl:KList)))
 
-  rule #upKList(#klist(K:K,Kl)) => #klist.cons(#upK(K),#upKList(#klist(Kl)))
+  rule #upKList(#klist(K:K,Kl:KList)) => #klist.cons(#upK(K:K),#upKList(#klist(Kl:KList)))
   rule #upKList(#klist(.KList)) => #klist(.KList)
 
-  rule #upK(K:KItem ~> K') => #kseq.cons(#upKItem(K),#upK(K'))  // K':K not needed, because K' can only have sort K there
+  rule #upK(K:KItem ~> K':K) => #kseq.cons(#upKItem(K:KItem),#upK(K':K))
   rule #upK(.K) => #kseq(.KList)
 
-  rule #down(#ktoken(T:KToken)) => T
-  rule #down(#kapp(#klabel(L),MKl:KItem)) => #kapply(#klabel(L),#down(MKl))
+  rule #down(#ktoken(T:KToken)) => T:KToken
+  rule #down(#kapp(#klabel(L:KLabel),MKl:KItem)) => #kapply(#klabel(L:KLabel),#down(MKl))
 
   rule #down(#klist(.KList)) => #klist(.KList)
-  rule #down(#klist(K:K,Kl)) => #klist.cons(#down(K),#down(#klist(Kl)))
+  rule #down(#klist(K:K,Kl:KLabel)) => #klist.cons(#down(K:K),#down(#klist(Kl:KList)))
 
   rule #down(#kseq(.KList)) => .K
-  rule #down(#kseq(Ki:KItem,Kl)) => #down(Ki) ~> #down(#kseq(Kl))
+  rule #down(#kseq(Ki:KItem,Kl:KList)) => #down(Ki:KItem) ~> #down(#kseq(Kl:KList))
 endmodule
 ```
