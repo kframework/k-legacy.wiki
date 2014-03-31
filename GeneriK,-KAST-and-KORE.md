@@ -129,11 +129,19 @@ In the long run we want cells and configurations to be embedded into K the same 
 
 ##Rewriting and HOLE
 
-For now, we believe that allowing rewrites only at sort K should be sufficient.  A rewrite arrow is not allowed to appear as a descendant of another rewrite arrow.
+For now, we believe that allowing rewrites only at sort K should be sufficient:
 
     syntax K ::= K "=>" K         // should be greedy
                | "(" K => K ")"   // delimit the application of the rewrite
                | "HOLE"           // further restricted to only appear in certain contexts
+               | K "requires" K
+               | K 'ensures" K
+
+A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed to appear as a descendant of any other rewrite arrow, or `requires` or `ensures` construct.  Any rule must one or more rewrite arrow constructs `=>`, and the `requires` or `ensures` constructs can only appear at the top of the K term in the rule (in any order and with any multiplicities).  For example, the following is a correct rule at this stage (additional checks may reject it for other reasons):
+
+    rule L1(KL1,(K1 => K1'), KL2, L2(K2 => K2')) requires K3 ensures K4 requires K5 ensures K6 
+
+The `ensures` construct is typically useful to state constraints over fresh variables introduced by the right-hand-side of the rule.
 
 Note that we do not want to add parentheses as a bracket in KORE, because that can be in conflict with parentheses as bracket in the user defined syntax.
 
