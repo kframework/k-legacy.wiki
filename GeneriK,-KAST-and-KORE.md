@@ -107,6 +107,56 @@ The biggest change is that atomic values like tokens are now directly subsorted 
 
 ### Special `KLabel`s and `KToken`s Corresponding to Concrete Syntax
 
+Recall that KORE allows concrete syntax productions and rules of the form:
+
+    syntax Int ::= Token{"[1-9][0-9]*"}
+    syntax Exp ::= Int
+                 | Exp "+" Exp
+    syntax Ints ::= List{Int}{","}{".Ints"}
+    syntax Exps ::= List{Exp}{","}{".Exps"}
+    rule 0 + E => E
+
+but that all of these eventually yield `KLabel`s, which then can be used to write semantic rules.  What are the names of these special `KLabel`s?  Any names would work, provided that they contain the sequence of characters that the `KToken` or the `KLabel` comprises, as well as the sort/type information.  For uniformity and for conceptual back-compatibility with the Full K concrete parser, we propose the following syntax for *both* `KLabel`s and `KToken`s:
+
+    "'" NAME "::" Type
+
+Additionally, for `KLabel`s we also allow the syntax
+
+    "'" NAME
+
+where `NAME` is any sequence of characters (escape mechanisms will be needed to deal with whitespaces, double colons, etc.) and where `Type` is either `Sort` (for tokens) or `Sort1*Sort2*....*Sortn->Sort` (with no spaces) for labels.  For each label `label::Sort1*...Sortn->Sort` we also automatically add its "root" label `label` to `KLabel`s, which for all rewriting purposes can be regarded as top-lattice variant of the corresponding operation, that is, `label:K*K*...*K->KItem`.  For example, the above would generate the following `KLabel`s and rule:
+
+    syntax KLabel ::= "'_+_::Exps*Exps->Exps"
+                    | "'_+_"
+                    | "'_,_::Ints*Ints->Ints"
+                    | "'_,_"
+                    | "'.Ints::->Ints"
+                    | ".Ints"
+                    | "'_,_::Exps*Exps->Exps"
+                    | "'.Exps::->Exps"
+                    | "'.Exps"
+    rule '_+_::Exps*Exps->Exps('0::Int,E:K) => E:K
+
+The last rule can also be written as (see the discussion below):
+
+    rule '_+_('0::Int,E:K) => E:K
+
+The "::" notation is consistent with the "static cast" convention in Full K.
+
+There is subtlety regarding overloaded `KLabel`s, which in fact determined the decision to add the "root" labels as well, but that is more a concern of the backend rewrite engines.  Suppose that you want to define a function `length` for lists of expressions, here using concrete syntax:
+    
+    syntax Int ::= length(Exps)  [function]
+    rule length(.Exps) => 0
+    rule length(E:Exp,Es:Exps) => 1 + length(Es)
+
+The frontend will need to be smart enough to add a common `KLabel` for the unit of the overloaded list, say `._,_`, and add the `klabel(._,_)` attribute to both `.Exps` and `.Ints`, and then translate the above into the following KORE (provided that we continue to work with cons-lists; things would be different with associative lists):
+
+    syntax Int ::= length(Exps)  [function]
+    rule 'length('._,_(.KList)) => '0::Int
+    rule 'length('_,_(E:Exp,Es:Exps)) => '_+_('1::Int,'length(Es))
+
+Since the rewrite engine calculates the least sort of a term anyway, the above rules would safely work, because `'_,_` without sorting information is the same as `'_,_::K*K->K`.
+
 ##Variables and Sort Memberships
 
 Adding support for dynamic sorting/casting and variables:
