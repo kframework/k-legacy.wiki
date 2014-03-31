@@ -107,7 +107,7 @@ The biggest change is that atomic values like tokens are now directly subsorted 
 
 ##Variables and Sort Memberships
 
-Adding support for sorting/casting and variables:
+Adding support for dynamic sorting/casting and variables (i.e., runtime checks for the corresponding term memberships to the specified sorts are generated):
 
     syntax Variable ::= NAME                  // possibly restricted to start with capital letter
 
