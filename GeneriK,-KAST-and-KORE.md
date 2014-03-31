@@ -96,14 +96,16 @@ KORE adds to GeneriK a more specific syntax for K terms, but one which is still 
 
 KAST, which is an abbreviation for K Abstract Syntax Tree, is meant to represent any ground computation (or K) terms, including ones corresponding to programs in AST format.  Here is the syntax of KAST:
 
-    syntax KLabel ::= NAME                            // only constants; the exact format of KLabels is still open
-    syntax KToken ::= NAME                            // basic tokens; the exact format of the basic KTokens still open
+    syntax KLabel ::= String                          // only constants; see below for KLabels corresponding to concrete syntax
+    syntax KToken ::= String                          // basic tokens; see below for KTokens corresponding to concrete syntax
                     | #klabel(KLabel)                 // allows to regard a KLabel as a token, to pass around
     syntax KItem ::= KToken  |  KLabel "(" KList ")"  // generic
     syntax KList ::= List{K}{","}{".KList"}           // generic
     syntax K ::= List{KItem}{"~>"}{".K"}              // generic
 
 The biggest change is that atomic values like tokens are now directly subsorted into `KItem`, rather than into `KLabel` and then applied to an empty list like it used to be.  There are only constant `KLabel`s and `KToken`s, and there is no other way to add more of these except by adding them as constants.  Some of the `KLabel`s can be tagged with the attribute `function`, but that changes nothing in what regards KORE parsing.  Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms (see below), functions are implicitly only allowed to take `KList`s and return `K` terms.
+
+### Special `KLabel`s and `KToken`s Corresponding to Concrete Syntax
 
 ##Variables and Sort Memberships
 
