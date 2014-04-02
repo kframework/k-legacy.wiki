@@ -56,9 +56,21 @@ Loss of commit access to the repository will not significantly impact your produ
 2. Click the "Fork" button in the upper right, then select your personal account.
 3. In your git console, run `git clone` with the argument in the right sidebar on github. For example, Dwight runs `git clone https://github.com/dwightguth/k.git`.
 
+## Create a new clean branch to contain your change
+
+In order to simplify the process of manipulating changes, it is often very convenient to have a local branch named "master" which tracks "origin" and contains no local changes. This allows you to easily create new clean branches by running the command `git checkout -b <branch_name> master`. These branches then contain your changes so that the "master" branch remains unmodified and in sync with the main kframework repository.
+
+To create a new feature branch to commit your changes to, run the above command. However, if you already have made changes to your local "master" branch, it is advisable to move these changes onto a feature branch. To do this:
+
+    git checkout -b <branch_name> master # this creates a branch containing your changes so they are not lost when you rebase master
+    git checkout master # move back to master branch so that the following command works correctly
+    git reset --hard upstream/master # reset working copy and all local commits to the upstream/master which is clean
+
+By making your changes only on branches of your local "master" branch, you simplify the process of merging, rebasing, moving changes between branches, etc.
+
 ## Make your change
 
-4. Once you have a working copy, make your changes, committing as necessary. Then push to your fork. Make sure if you merge changes from another branch that you rebase in order to keep the history clean.
+4. Once you have a working copy, make your changes, committing as necessary. Then push to your fork. Make sure if you merge changes from another branch that you rebase in order to keep the history clean, unless you have already made your commits public (e.g. for code review), in which case you should merge (and not rebase) in order to preserve history for others to view.
 
 ## Create the pull request
 
@@ -70,7 +82,7 @@ Loss of commit access to the repository will not significantly impact your produ
 ## Continuing to work after submitting the pull request
 
 8. Note that any push made to the same branch after the pull request is opened but before it is closed will add that commit to the pull request. To continue working on a different change during that time period, you must work on a _branch_.
-9. Create a short-term feature branch in your fork by running the command `git branch <branch_name> <commit_id_to_branch_from>`. For example to create a branch named "foo" from the commit immediately prior to the most recent, you might run `git branch foo HEAD^`.
+9. Create a short-term feature branch in your fork by running the command `git branch <branch_name> <commit_id_to_branch_from>`. For example to create a branch named "foo" from the commit immediately prior to the most recent, you might run `git branch foo HEAD^`. For information on how to specify commits, see `git help revisions`
 10. Switch to the new branch by running `git checkout <branch_name>`.
 11. Start making your new change. When it comes time to perform a pull request, push the changes upstream to the branch you created by running `git push origin <branch_name>`.
 12. Proceed from section "Create the pull request"
