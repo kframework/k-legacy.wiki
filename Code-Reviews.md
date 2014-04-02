@@ -25,7 +25,11 @@ In order to commit your code to master, you must get it reviewed first. To do th
 
 All code must be reviewed by two people. An approved "senior engineer", and another team member who is expected to own responsibility for that section of the code base. For example, if someone were to commit to the Java Rewrite Engine, it is expected that they get both a senior engineer and someone else familiar with the Java Rewrite Engine to review the change.
 
-## Expectations on reviewers
+## Expectations on reviewers regarding timeline
+
+In order to ensure that lack of developer interaction does not bottleneck the productivity of developers, we are instituting a policy that all code reviews in which you are explicitly asked to review should either be reviewed within 2 business days, or else you should explain in a comment on the pull request why you are not able to complete the pull request right away and give a date you plan to get to it. If you are unable to get to it at that date, you must continue to provide updates until you are able to complete the review. Failure to abide by these simple rules will mean that your own changes that you want others to review will not be eligible to be merged until you complete the pending reviews.
+
+## Expectations on reviewers regarding review content
 
 The senior engineer reviewing the code ultimately has final veto regarding whether the code goes out. If they say it's fine, it's fine. If they say it's not fine, it's not fine. If they tell you to change something, you either change it or attempt to persuade them it should not be changed, and if you can't persuade them, you need to bring it up in a larger design review and reach group consensus before you can check the code in.
 
