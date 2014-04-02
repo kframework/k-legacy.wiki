@@ -27,6 +27,17 @@ Suppose you are creating a pull request and you want to test your changes. This 
 
 **WARNING**: It came to my attention today that the Jenkins Github Pull Request plugin is not quite perfect in kicking off builds. It might not successfully kick off a build in all cases if several other builds are already queued up. In this case, wait until the queue has quieted down and then tell Jenkins to test it again.
 
+### Checkstyle
+
+Normally you can detect all checkstyle errors that the Jenkins build will generate by running `ant checkstyle`. However, because of the domain requirements, the checkstyle policy on copyright notices is such that it only checks the files modified in the current commit. Thus, in order to get the list of such changes from your local copy, you need to obtain a set of files modified by the commits you are pushing.
+
+If you are in the default case where you are pushing changes on a branch or a fork of a branch to upstream/master, you can obtain a list of files missing correct copyright information with the following commands:
+
+    git diff master --name-only > .checkstyle-files
+    ant checkstyle-copyright
+
+Depending on how you structure your pull request this may not do what you desire, however. It is your responsibility as a user of git in these cases to determine the correct revisions to diff against in order to generate the correct list of files modified by the pull request. You do not need to worry about any of this when Jenkins is testing; Jenkins will automatically generate the correct list of files by means of the git reflog, which tracks changes to refspecs in the same way that the git log tracks changes to the commit tree. If you don't want to worry about generating the correct list of files to add copyright notice to, you can always just create the pull request and then examine the console output on Jenkins of the build for errors.
+
 ## Solving failed tests
 
 Sometimes tests will fail when you merge into master. Assuming you have taken appropriate steps to test your change (i.e. run all tests before committing, and merging changes with the upstream if you expect conflicts), and assuming it has been code reviewed and I signed off on it having passed tests, you will not be blamed for this. However, regardless of whether blame falls on you for causing tests to fail in master, there are certain expectations you must perform if that occurs.
