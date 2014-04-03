@@ -86,6 +86,7 @@ Recall that KORE allows concrete syntax productions and rules of the form:
     syntax Ints ::= List{Int}{","}{".Ints"}
     syntax Exps ::= List{Exp}{","}{".Exps"}
     rule 0 + E => E
+    rule E + 0 => E
 
 but that all of these eventually yield `KLabel`s, which then can be used to write semantic rules.  What are the names of these special `KLabel`s?  Any names would work, provided that they contain the sequence of characters that the `KToken` or the `KLabel` comprises, as well as the sort/type information.  For uniformity and for conceptual back-compatibility with the Full K concrete parser, we propose the following syntax for *both* `KLabel`s and `KToken`s: `NAME "::" Type`, where we may refer to `NAME` as the *root* of the label (escape mechanisms will be needed to deal with whitespaces, double colons, etc.) and where `Type` is either `Sort` (for tokens) or `Sort1*Sort2*....*Sortn->Sort` (with no spaces) for labels.  Additionally, for each label `label::Sort1*...Sortn->Sort` we also automatically add its *root* label `label` to `KLabel`s, which for all rewriting purposes can be regarded as top-lattice variant of the corresponding operation, that is, `label:K*K*...*K->KItem`; conceputally, it stands for all the overloaded operations with the same root.  For example, the above would generate the following `KLabel`s and rule:
 
@@ -151,18 +152,18 @@ In the long run we want cells and configurations to be embedded into K the same 
 For now, we believe that allowing rewrites only at sort K should be sufficient:
 
     syntax K ::= K "=>" K         // should be greedy
-               | "(" K => K ")"   // delimit the application of the rewrite
+               | "`" K "`"        // bracket in K, used for grouping; has many uses
                | "HOLE"           // further restricted to only appear in certain contexts
                | K "requires" K
                | K 'ensures" K
 
-A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed to appear as a descendant of any other rewrite arrow, or `requires` or `ensures` construct.  Any rule must one or more rewrite arrow constructs `=>`, and the `requires` or `ensures` constructs can only appear at the top of the K term in the rule (in any order and with any multiplicities).  For example, the following is a correct rule at this stage (additional checks may reject it for other reasons):
+A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed to appear as a descendant of any other rewrite arrow, or `requires` or `ensures` construct.  Any rule must contain one or more rewrite arrow constructs `=>`, and the `requires` or `ensures` constructs can only appear at the top of the K term in the rule (in any order and with any multiplicities).  For example, the following is a correct rule at this stage (additional checks may reject it for other reasons):
 
-    rule L1(KL1,(K1 => K1'), KL2, L2(K2 => K2')) requires K3 ensures K4 requires K5 ensures K6 
+    rule L1(KL1,`K1 => K1'`, KL2, L2(K2 => K2')) requires K3 ensures K4 requires K5 ensures K6
 
 The `ensures` construct is typically useful to state constraints over fresh variables introduced by the right-hand-side of the rule.
 
-Note that we do not want to add parentheses as a bracket in KORE, because that can be in conflict with parentheses as bracket in the user defined syntax.
+Note that we do not want to add parentheses as a bracket in KORE, because that can be in conflict with parentheses as bracket in the user defined syntax; we were not able to define Scheme, for example, before.
 
 # Parsing Considerations
 
