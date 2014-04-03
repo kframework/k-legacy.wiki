@@ -64,7 +64,7 @@ The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should
 
 #KORE
 
-KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; the rewrite relation `_=>_`; support for brackets `` `_` `` (i.e., K's way of grouping); and the HOLE.
+KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; the rewrite relation `_=>_`; support for brackets `` `_` `` (i.e., K's way of grouping); and the HOLE.  We are likely going to use the K brackets (grouping) more than needed in what follows; hopefully the new parser will be smart enough to not need all these explicit grouping, but we prefer to overuse the K brackets here because we want to thoroughly illustrate how they work.
 
 ##KAST
 
