@@ -12,7 +12,10 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
 
     syntax String ::= usual double-quoted strings
     syntax NAME ::= any sequences of characters; context may further restrict them
-                    (e.g., variables/sorts start with capital letter, etc.)
+                    (e.g., variables/sorts start with capital letter, etc.); we are well aware
+                    that is is just too little said to get us any close to an actual parser,
+                    but we prefer to keep it this way for now, so we can focus on naming conventions
+                    (for modules, for files, for labels, etc., later).
 
     syntax K   // GeneriK does not care about the concrete or abstract syntax;
                // all syntactic terms are parsed as K "bubbles" at this stage
