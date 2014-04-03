@@ -55,35 +55,6 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
 
 The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
-#### The Backtick Rule
-
-We allow the text meant to parse as K to use backticks `` ` ``.  A backtick tells the GeneriK parser that the next character is part of the K bubble, so it should not treat it as part of any of its kewords.  This feature is useful when the defined language has syntax that overlaps with that of GeneriK, and thus may confuse the GeneriK parser with regards to where the bubbles start and where they end.  For example, the GeneriK parser should parse the following module
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration <T> <k> $PGM </k> </T>
-  rule <k> (`rule => configu`ration) ~> `syntax ~> rule ...<k> [attribute]
-endmodule
-```
-as something like
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
-  rule GeneriK_BUBBLE(...<k>) [attribute]
-endmodule
-```
-and a corresponding error message will be then given by the bubble parser (full K or the KORE).  Once one adds a backtick before any of the four characters of the last `rule` token, say before the last one, then the module would be parsed by the GeneriK parser as
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
-endmodule
-```
-end eventually kompiled correctly.  In practice, we will probably put the backtick at the beginning of the token, but it is simpler and more general to allow it anywhere.
-
 ####Important note
 
 The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all (except for taking into account the backtick rule above) and it should give very nice error messages.  The error messages will be, of course, language generic; that's because the syntax of the defined language will not be known to the GeneriK parser.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
@@ -198,6 +169,37 @@ A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed 
 The `ensures` construct is typically useful to state constraints over fresh variables introduced by the right-hand-side of the rule.
 
 Note that we do not want to add parentheses as a bracket in KORE, because that can be in conflict with parentheses as bracket in the user defined syntax.
+
+# Parsing Considerations
+
+#### The Backtick Rule
+
+We allow the text meant to parse as K to use backticks `` ` ``.  A backtick tells the GeneriK parser that the next character is part of the K bubble, so it should not treat it as part of any of its kewords.  This feature is useful when the defined language has syntax that overlaps with that of GeneriK, and thus may confuse the GeneriK parser with regards to where the bubbles start and where they end.  For example, the GeneriK parser should parse the following module
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration <T> <k> $PGM </k> </T>
+  rule <k> (`rule => configu`ration) ~> `syntax ~> rule ...<k> [attribute]
+endmodule
+```
+as something like
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
+  rule GeneriK_BUBBLE(...<k>) [attribute]
+endmodule
+```
+and a corresponding error message will be then given by the bubble parser (full K or the KORE).  Once one adds a backtick before any of the four characters of the last `rule` token, say before the last one, then the module would be parsed by the GeneriK parser as
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
+endmodule
+```
+end eventually kompiled correctly.  In practice, we will probably put the backtick at the beginning of the token, but it is simpler and more general to allow it anywhere.
 
 #Example: IMP in Kore
 
