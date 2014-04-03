@@ -118,7 +118,7 @@ There is a subtlety regarding overloaded `KLabel`s, which in fact determined the
 The frontend will need to be smart enough to add a common `KLabel` for the unit of the overloaded list, say `._,_`, and add the `klabel(._,_)` attribute to both `.Exps` and `.Ints`, and then translate the above into the following KORE (provided that we continue to work with cons-lists; things would be different with associative lists):
 
     syntax Int ::= length(Exps)  [function]
-    rule `length`(`._,_`(.KList)) => `0::Int`   // using backticks for clarity
+    rule `length`(`._,_`(.KList)) => `0::Int`   // using K's brackets (backticks) for clarity (explained below)
     rule `length`(`_,_`(E:Exp,Es:Exps)) => `_+_`(`1::Int`, `length`(Es))
 
 Since the rewrite engine calculates the least sort of a term anyway, the above rules would safely work, because `_,_` without sorting information is the same as `_,_::K*K->K`.
