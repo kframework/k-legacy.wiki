@@ -165,44 +165,13 @@ The `ensures` construct is typically useful to state constraints over fresh vari
 
 Note that we do not want to add parentheses as a bracket in KORE, because that can be in conflict with parentheses as bracket in the user defined syntax; we were not able to define Scheme, for example, before.
 
-# Parsing Considerations
-
-#### The Backtick Rule
-
-We allow the text meant to parse as K to use backticks `` ` ``.  A backtick tells the GeneriK parser that the next character is part of the K bubble, so it should not treat it as part of any of its kewords.  This feature is useful when the defined language has syntax that overlaps with that of GeneriK, and thus may confuse the GeneriK parser with regards to where the bubbles start and where they end.  For example, the GeneriK parser should parse the following module
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration <T> <k> $PGM </k> </T>
-  rule <k> (`rule => configu`ration) ~> `syntax ~> rule ...<k> [attribute]
-endmodule
-```
-as something like
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
-  rule GeneriK_BUBBLE(...<k>) [attribute]
-endmodule
-```
-and a corresponding error message will be then given by the bubble parser (full K or the KORE).  Once one adds a backtick before any of the four characters of the last `rule` token, say before the last one, then the module would be parsed by the GeneriK parser as
-```
-module TRY
-  syntax Sort ::= "rule" | "syntax" | "configuration"
-  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
-  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
-endmodule
-```
-end eventually kompiled correctly.  In practice, we will probably put the backtick at the beginning of the token, but it is simpler and more general to allow it anywhere.
-
 #Example: IMP in Kore
 
-Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses the root-only syntax for `KLabel`s and `KToken`s, namely `_+_` for the `KLabel` corresponding to addition and `76::Int` for the token `76` of sort `Int`.
+Below is IMP defined in the Kore language above, including all the builtins that it needs.  For simplicity, it uses the root-only syntax for `KLabel`s, namely `_+_` instead of `_+_:Exp*Exp->Exp`.
 
 ###IMP Syntax and Builtins
 
-We can define the syntax either using sorts and productions, which are easier to read and hold more information that may be useful in some backends, or using only KLabels, which is more minimal but also loses sort information.
+We can define the syntax either using sorts and productions, which are easier to read and hold more information that may be useful in some backends, or using only KLabels, which are more minimal but also lose sort information.
 
 Here is the syntax using sorts and productions.  This is almost identical to the IMP syntax in full K, except for purely parsing-related features, such as bracket productions, operation priorities, prefer and avoid attributes, etc.:
 
@@ -247,9 +216,9 @@ Here is the `KLabel` alternative of the syntax above, which may be preferred in 
 
     module BUILTINS
       // not sure whether we should leave the three sorts below unchanged or not ...
-      syntax Int                         [builtin(Integer)]
-      syntax Bool                        [builtin(Boolean)]
-      syntax Id                          [builtin(Identifier)]
+      syntax Int                        [builtin(Integer)]
+      syntax Bool                       [builtin(Boolean)]
+      syntax Id                         [builtin(Identifier)]
 
       syntax KLabel ::= "_/Int_"        [builtin(IntegerDivision)]
                       | "_+Int_"        [builtin(IntegerAddition)]
@@ -284,7 +253,7 @@ Here is the `KLabel` alternative of the syntax above, which may be preferred in 
 
 ###IMP Semantics
 
-Recall that sorted variables belong to the syntactic category `KItem`, which only means that they can appear anywhere a `KItem` variable can appear, that is, anywhere except as a `KLabel`, and that unsorted variables belong to either the `KLabel` or the `KItem` syntactic categories; this yields no ambiguity, because the context quickly tells which is which.  The internal representation of the K definition can and probably should, of course, change the sort of each variable to whatever it wants.  Our objective here was to have a very simple and efficient KORE syntax and parser.
+Recall that sorted variables belong to the syntactic category `KItem`, which only means that they can appear anywhere a `KItem` variable can appear, that is, anywhere except as a `KLabel`, and that unsorted variables belong to either the `KLabel` or the `KItem` syntactic categories; this yields no ambiguity, because the context quickly tells which is which.  The internal representation of the K definition can and probably should, of course, change the sort of each variable to whatever it wants.  Our objective here was to have a very simple and efficient KORE syntax and parser.  For clarity, we backtick all the `KLabel`s and `KToken`s, although a good parser should probably not need all these K brackets:
 
     module IMP
       imports IMP-SYNTAX
@@ -316,7 +285,7 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
       rule `int_;_`(`.Ids`(.KList),S:Stmt) => S:Stmt   [structural]
     endmodule
 
-##Kuestions
+#Kuestions
 
 ###Question
 What if I want to have backtick-enclosed strings in my language?  Wouldn't we have a syntactic conflict with K's brackets?
@@ -475,3 +444,34 @@ module META_K
   rule #down(#kseq(Ki:KItem,Kl:KList)) => #down(Ki:KItem) ~> #down(#kseq(Kl:KList))
 endmodule
 ```
+
+# Other Things that Need to Also be Discussed
+
+#### The Backtick Rule
+
+We allow the text meant to parse as K to use backticks `` ` ``.  A backtick tells the GeneriK parser that the next character is part of the K bubble, so it should not treat it as part of any of its kewords.  This feature is useful when the defined language has syntax that overlaps with that of GeneriK, and thus may confuse the GeneriK parser with regards to where the bubbles start and where they end.  For example, the GeneriK parser should parse the following module
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration <T> <k> $PGM </k> </T>
+  rule <k> (`rule => configu`ration) ~> `syntax ~> rule ...<k> [attribute]
+endmodule
+```
+as something like
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> )
+  rule GeneriK_BUBBLE(...<k>) [attribute]
+endmodule
+```
+and a corresponding error message will be then given by the bubble parser (full K or the KORE).  Once one adds a backtick before any of the four characters of the last `rule` token, say before the last one, then the module would be parsed by the GeneriK parser as
+```
+module TRY
+  syntax Sort ::= "rule" | "syntax" | "configuration"
+  configuration GeneriK_BUBBLE(<T> <k> $PGM </k> </T>)
+  rule GeneriK_BUBBLE(<k> (`rule => configu`ration) ~> `syntax ~> rul`e ...<k>) [attribute]
+endmodule
+```
+end eventually kompiled correctly.  In practice, we will probably put the backtick at the beginning of the token, but it is simpler and more general to allow it anywhere.
