@@ -319,6 +319,19 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
 ##Kuestions
 
 ###Question
+What if I want to have backtick-enclosed strings in my language?  Wouldn't we have a syntactic conflict with K's brackets?
+
+*Answer:* This is a common problem with string-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).  We can adopt a similar convention.  Additionally, we can also adopt a more powerful mechanism that allows us to change the K bracket symbol temporarily or globally.  For example
+
+    ...
+    rename K_BRACKET => $
+    rule $_+_$($`my_`::MyString$, $`string`::MyString$) => $`my_string`$
+    ...
+    rename K_BRACKET => `
+
+The point is that this is a common problem with simple solutions.
+
+###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
 
 *Answer:* 
