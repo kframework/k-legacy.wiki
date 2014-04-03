@@ -100,7 +100,7 @@ but that all of these eventually yield `KLabel`s, which then can be used to writ
                     | ".Exps::->Exps"
                     | ".Exps"
     rule _+_::Exps*Exps->Exps(0::Int, E:K) => E:K
-    rule `_+_::Exps*Exps->Exps`(E:K, `0::Int`) => E:K  // to avoid ambiguities we can use K's brackets
+    rule `_+_::Exps*Exps->Exps`(E:K, `0::Int`) => E:K  // to avoid ambiguities we can use K's brackets (described below)
 
 These rules can also be written as (see the discussion below):
 
@@ -109,7 +109,7 @@ These rules can also be written as (see the discussion below):
 
 The "::" notation is consistent with the static cast convention in Full K.
 
-There is subtlety regarding overloaded `KLabel`s, which in fact determined the decision to add the root labels as well, but that is more a concern of the backend rewrite engines.  Suppose that you want to define a function `length` for lists of expressions, here using concrete syntax:
+There is a subtlety regarding overloaded `KLabel`s, which in fact determined the decision to add the root labels as well, but that is more a concern of the backend rewrite engines.  Suppose that you want to define a function `length` for lists of expressions, here using concrete syntax:
     
     syntax Int ::= length(Exps)  [function]
     rule length(.Exps) => 0
