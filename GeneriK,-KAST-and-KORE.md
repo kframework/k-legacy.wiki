@@ -61,14 +61,14 @@ The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should
 
 #KORE
 
-KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; and the rewrite relation => and the HOLE.
+KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; the rewrite relation `_=>_`; support for brackets `` `_` `` (i.e., K's way of grouping); and the HOLE.
 
 ##KAST
 
 KAST, which is an abbreviation for K Abstract Syntax Tree, is meant to represent any ground computation (or K) terms, including ones corresponding to programs in AST format.  Here is the syntax of KAST:
 
-    syntax KLabel ::= String                          // only constants; see below for KLabels corresponding to concrete syntax
-    syntax KToken ::= String                          // basic tokens; see below for KTokens corresponding to concrete syntax
+    syntax KLabel ::= NAME                            // only constants; see below for KLabels corresponding to concrete syntax
+    syntax KToken ::= NAME                            // basic tokens; see below for KTokens corresponding to concrete syntax
                     | #klabel(KLabel)                 // allows to regard a KLabel as a token, to pass around
     syntax KItem ::= KToken  |  KLabel "(" KList ")"  // generic
     syntax KList ::= List{K}{","}{".KList"}           // generic
