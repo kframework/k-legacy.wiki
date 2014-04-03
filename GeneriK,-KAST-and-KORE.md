@@ -198,7 +198,7 @@ end eventually kompiled correctly.  In practice, we will probably put the backti
 
 #Example: IMP in Kore
 
-Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses some adhoc syntax for `KLabel`s and `KToken`s, namely `'_+_` for the `KLabel` corresponding to addition (without any sort and any arity information, which can both be used for more specialized and thus possibly better generation of the rules corresponding to the strictness attributes), and `'76::Int` for the token `76` of sort `Int`.
+Below is IMP defined in the Kore language above, including all the builtins that it needs.  For the sake of concreteness, it uses the root-only syntax for `KLabel`s and `KToken`s, namely `_+_` for the `KLabel` corresponding to addition and `76::Int` for the token `76` of sort `Int`.
 
 ###IMP Syntax and Builtins
 
@@ -251,35 +251,35 @@ Here is the `KLabel` alternative of the syntax above, which may be preferred in 
       syntax Bool                        [builtin(Boolean)]
       syntax Id                          [builtin(Identifier)]
 
-      syntax KLabel ::= "'_/Int_"        [builtin(IntegerDivision)]
-                      | "'_+Int_"        [builtin(IntegerAddition)]
-                      | "'_<=Int_"       [builtin(IntegerLeq)]
-                      | "'_=/=Int_"      [builtin(IntegerNeq)]
-                      | "'notBool_"      [builtin(BoolNot)]
-                      | "'.Map"          [builtin(MapEmpty)]   // we may want to make this a token
-                      | "'lookup_"       [builtin(MapLookup)]
-                      | "'update_"       [builtin(MapUpdate)]
-                      | "'addBinding_"   [builtin(MapAddBinding)]
-                      | "'_in_"          [builtin(MapMembership)]
-                      | "'keys_"         [builtin(MapGetKeys)]
+      syntax KLabel ::= "_/Int_"        [builtin(IntegerDivision)]
+                      | "_+Int_"        [builtin(IntegerAddition)]
+                      | "_<=Int_"       [builtin(IntegerLeq)]
+                      | "_=/=Int_"      [builtin(IntegerNeq)]
+                      | "notBool_"      [builtin(BoolNot)]
+                      | ".Map"          [builtin(MapEmpty)]   // we may want to make this a token
+                      | "lookup_"       [builtin(MapLookup)]
+                      | "update_"       [builtin(MapUpdate)]
+                      | "addBinding_"   [builtin(MapAddBinding)]
+                      | "_in_"          [builtin(MapMembership)]
+                      | "keys_"         [builtin(MapGetKeys)]
     endmodule
 
     module IMP-SYNTAX
       imports BUILTINS
-      syntax KLabel ::= "'_/_"           [strict]
-                      | "'_+_"           [strict]
-                      | "'_<=_"          [seqstrict]
-                      | "'!_"            [strict]
-                      | "'_&&_"          [strict(1)]
-                      | "'{}"
-                      | "'{_}"
-                      | "'_=_;"          [strict(2)]
-                      | "'if`(_`)then_"  [strict(1)]
-                      | "'while`(_`)_"
-                      | "'__"
-                      | "'int_;_"
-                      | "'_,_"           [assoc]     // not sure: we may want an attribute to allow label take arbitrarily many arguments
-                      | "'.Ids"                      // we may want to make this a token
+      syntax KLabel ::= "_/_"           [strict]
+                      | "_+_"           [strict]
+                      | "_<=_"          [seqstrict]
+                      | "!_"            [strict]
+                      | "_&&_"          [strict(1)]
+                      | "{}"
+                      | "{_}"
+                      | "_=_;"          [strict(2)]
+                      | "if(_)then_"    [strict(1)]
+                      | "while(_)_"
+                      | "__"
+                      | "int_;_"
+                      | "_,_"           [assoc]     // not sure: we may want an attribute to allow label take arbitrarily many arguments
+                      | ".Ids"                      // we may want to make this a token
     endmodule
 
 ###IMP Semantics
@@ -288,32 +288,32 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
 
     module IMP
       imports IMP-SYNTAX
-      rule isKResult(I:Int) => 'true::Bool
-      rule isKResult(B:Bool) => 'true::Bool
+      rule isKResult(I:Int) => `true::Bool`
+      rule isKResult(B:Bool) => `true::Bool`
 
       configuration <T>
                       <k> $PGM:K </k>
-                      <state> '.Map(.KList) </state>   // or a token, if we decide to make .Map a token
+                      <state> `.Map`(.KList) </state>   // or a token, if we decide to make .Map a token
                     </T>
     
-      rule <k> X:Id => 'lookup(Sigma,X:Id) ...</k> <state> Sigma </state>
-      rule '_/_(I1:Int,I2:Int) => '_/Int_(I1:Int,I2:Int)  when '_=/=Int_(I2:Int,'0::Int)
-      rule '_+_(I1:Int,I2:Int) => '_+_(I1:Int,I2:Int)
-      rule '_<=_(I1:Int,I2:Int) => '_<=_(I1:Int,I2:Int)
-      rule '!_(T:Bool) => 'notBool_(T:Bool)
-      rule '_&&_('true::Bool),B:BExp) => B:BExp
-      rule '_&&_('false::Bool,_) => 'false::Bool
-      rule '{}(.KList) => .K   [structural]
-      rule '{_}(S:Stmt) => S:Stmt   [structural]
-      rule <k> '_=_;(X:Id,I:Int) => .K ...</k> <state> Sigma => 'update(Sigma,X:Id,I:Int) </state>
-      rule '__(S1:K,S2:K) => S1:K ~> S2:K   [structural]
-      rule 'if`(_`)_else_('true::Bool),S:Stmt,_) => S:Stmt
-      rule 'if`(_`)_else_('false::Bool),Bool),_,S:Stmt) => S:Stmt
-      rule 'while`(_`)_(B:BExp,S:Stmt) => 'if`(_`)_else_(B:BExp, '{_}('__(S:Stmt, 'while`(_`)_(B:BExp,S:Stmt))), '{}(.KList))   [structural]
-      rule <k> 'int_;_(('_,_(X:Id, Xs:Ids) => Xs:Ids), _) </k>
-           <state> Sigma:Map => 'addBinding(Sigma:Map, X:Id, '0::Int) </state>
-        when 'notBool('_in_(X:Id, 'keys(Sigma:Map)))
-      rule 'int_;_('.Ids(.KList),S:Stmt) => S:Stmt   [structural]
+      rule <k> X:Id => `lookup`(Sigma,X:Id) ...</k> <state> Sigma </state>
+      rule `_/_`(I1:Int,I2:Int) => `_/Int_`(I1:Int,I2:Int)  when `_=/=Int_`(I2:Int,`0::Int`)
+      rule `_+_`(I1:Int,I2:Int) => `_+_`(I1:Int,I2:Int)
+      rule `_<=_`(I1:Int,I2:Int) => `_<=_`(I1:Int,I2:Int)
+      rule `!_`(T:Bool) => `notBool_`(T:Bool)
+      rule `_&&_`(`true::Bool`),B:BExp) => B:BExp
+      rule `_&&_`(`false::Bool`,_) => `false::Bool`
+      rule `{}`(.KList) => .K   [structural]
+      rule `{_}`(S:Stmt) => S:Stmt   [structural]
+      rule <k> `_=_;`(X:Id,I:Int) => .K ...</k> <state> Sigma => `update`(Sigma,X:Id,I:Int) </state>
+      rule `__`(S1:K,S2:K) => S1:K ~> S2:K   [structural]
+      rule `if(_)_else_`(`true::Bool`,S:Stmt,_) => S:Stmt
+      rule `if(_)_else_`(`false::Bool`,Bool),_,S:Stmt) => S:Stmt
+      rule `while(_)_`(B:BExp,S:Stmt) => `if(_)_else_`(B:BExp, `{_}`(`__`(S:Stmt, `while(_)_`(B:BExp,S:Stmt))), `{}`(.KList))   [structural]
+      rule <k> `int_;_`((`_,_`(X:Id, Xs:Ids) => Xs:Ids), _) </k>
+           <state> Sigma:Map => `addBinding`(Sigma:Map, X:Id, `0::Int`) </state>
+        when `notBool`(`_in_`(X:Id, `keys`(Sigma:Map)))
+      rule `int_;_`(`.Ids`(.KList),S:Stmt) => S:Stmt   [structural]
     endmodule
 
 ##Kuestions
