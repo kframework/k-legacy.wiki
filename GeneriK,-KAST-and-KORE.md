@@ -87,34 +87,28 @@ Recall that KORE allows concrete syntax productions and rules of the form:
     syntax Exps ::= List{Exp}{","}{".Exps"}
     rule 0 + E => E
 
-but that all of these eventually yield `KLabel`s, which then can be used to write semantic rules.  What are the names of these special `KLabel`s?  Any names would work, provided that they contain the sequence of characters that the `KToken` or the `KLabel` comprises, as well as the sort/type information.  For uniformity and for conceptual back-compatibility with the Full K concrete parser, we propose the following syntax for *both* `KLabel`s and `KToken`s:
+but that all of these eventually yield `KLabel`s, which then can be used to write semantic rules.  What are the names of these special `KLabel`s?  Any names would work, provided that they contain the sequence of characters that the `KToken` or the `KLabel` comprises, as well as the sort/type information.  For uniformity and for conceptual back-compatibility with the Full K concrete parser, we propose the following syntax for *both* `KLabel`s and `KToken`s: `NAME "::" Type`, where we may refer to `NAME` as the *root* of the label (escape mechanisms will be needed to deal with whitespaces, double colons, etc.) and where `Type` is either `Sort` (for tokens) or `Sort1*Sort2*....*Sortn->Sort` (with no spaces) for labels.  Additionally, for each label `label::Sort1*...Sortn->Sort` we also automatically add its *root* label `label` to `KLabel`s, which for all rewriting purposes can be regarded as top-lattice variant of the corresponding operation, that is, `label:K*K*...*K->KItem`; conceputally, it stands for all the overloaded operations with the same root.  For example, the above would generate the following `KLabel`s and rule:
 
-    "'" NAME "::" Type
-
-Additionally, for `KLabel`s we also allow the syntax
-
-    "'" NAME
-
-where `NAME` is any sequence of characters (escape mechanisms will be needed to deal with whitespaces, double colons, etc.) and where `Type` is either `Sort` (for tokens) or `Sort1*Sort2*....*Sortn->Sort` (with no spaces) for labels.  For each label `label::Sort1*...Sortn->Sort` we also automatically add its "root" label `label` to `KLabel`s, which for all rewriting purposes can be regarded as top-lattice variant of the corresponding operation, that is, `label:K*K*...*K->KItem`.  For example, the above would generate the following `KLabel`s and rule:
-
-    syntax KLabel ::= "'_+_::Exps*Exps->Exps"
-                    | "'_+_"
-                    | "'_,_::Ints*Ints->Ints"
-                    | "'_,_"
-                    | "'.Ints::->Ints"
+    syntax KLabel ::= "_+_::Exps*Exps->Exps"
+                    | "_+_"
+                    | "_,_::Ints*Ints->Ints"
+                    | "_,_"
+                    | ".Ints::->Ints"
                     | ".Ints"
-                    | "'_,_::Exps*Exps->Exps"
-                    | "'.Exps::->Exps"
-                    | "'.Exps"
-    rule '_+_::Exps*Exps->Exps('0::Int,E:K) => E:K
+                    | "_,_::Exps*Exps->Exps"
+                    | ".Exps::->Exps"
+                    | ".Exps"
+    rule _+_::Exps*Exps->Exps(0::Int, E:K) => E:K
+    rule `_+_::Exps*Exps->Exps`(E:K, `0::Int`) => E:K  // to avoid ambiguities we can use K's brackets
 
-The last rule can also be written as (see the discussion below):
+These rules can also be written as (see the discussion below):
 
-    rule '_+_('0::Int,E:K) => E:K
+    rule _+_(0::Int, E:K) => E:K
+    rule `_+_`(E:K, `0::Int`) => E:K
 
-The "::" notation is consistent with the "static cast" convention in Full K.
+The "::" notation is consistent with the static cast convention in Full K.
 
-There is subtlety regarding overloaded `KLabel`s, which in fact determined the decision to add the "root" labels as well, but that is more a concern of the backend rewrite engines.  Suppose that you want to define a function `length` for lists of expressions, here using concrete syntax:
+There is subtlety regarding overloaded `KLabel`s, which in fact determined the decision to add the root labels as well, but that is more a concern of the backend rewrite engines.  Suppose that you want to define a function `length` for lists of expressions, here using concrete syntax:
     
     syntax Int ::= length(Exps)  [function]
     rule length(.Exps) => 0
@@ -123,10 +117,10 @@ There is subtlety regarding overloaded `KLabel`s, which in fact determined the d
 The frontend will need to be smart enough to add a common `KLabel` for the unit of the overloaded list, say `._,_`, and add the `klabel(._,_)` attribute to both `.Exps` and `.Ints`, and then translate the above into the following KORE (provided that we continue to work with cons-lists; things would be different with associative lists):
 
     syntax Int ::= length(Exps)  [function]
-    rule 'length('._,_(.KList)) => '0::Int
-    rule 'length('_,_(E:Exp,Es:Exps)) => '_+_('1::Int,'length(Es))
+    rule `length`(`._,_`(.KList)) => `0::Int`   // using backticks for clarity
+    rule `length`(`_,_`(E:Exp,Es:Exps)) => `_+_`(`1::Int`, `length`(Es))
 
-Since the rewrite engine calculates the least sort of a term anyway, the above rules would safely work, because `'_,_` without sorting information is the same as `'_,_::K*K->K`.
+Since the rewrite engine calculates the least sort of a term anyway, the above rules would safely work, because `_,_` without sorting information is the same as `_,_::K*K->K`.
 
 ##Variables and Sort Memberships
 
@@ -141,11 +135,11 @@ Adding support for dynamic sorting/casting and variables:
 
 In KORE, we want all the variable occurrences to be sorted.  Although our syntax above allows for unsorted variables to keep the number of productions small, the KORE parser will reject definitions where variables appear unsorted.  Also, the same variable should have the same sort in all occurrences in the same sentence.
 
-Note that the syntax above suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, because one would expect a term/variable sorted as a `KList` to be a `KList` term and not a `KItem`, but it is in fact correct; that's because all those sorts include `KItem`.  For example, the term `L:KLabel(KL1:KList,K:KItem,Kl2:KList)` is a well-formed `KItem` term.
+Note that the syntax above suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, because one would expect a term/variable sorted as a `KList` to be a `KList` term and not a `KItem`, but it is in fact correct; that's because all those sorts include `KItem`.  For example, the term `L:KLabel(KL1:KList,K:KItem,Kl2:KList)` is a well-formed `KItem` term.  It is likely that a backend stores and handles `Kl:KList` as a term of sort `KList`, but that is an orthogonal issue; our aim here is to devise a simple syntax for KORE, independently from how backends may store or handle it.
 
 ##Cells and Configurations
 
-In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `'<k>_</k>(T)`.  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in KORE (this is orthogonal to how cells are represented in KIL):
+In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `<k>_</k>(T)`, or to avoid ambiguities, `` `<k>_<.k>`(T) ``.  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in KORE (this is orthogonal to how cells are represented in KIL):
 
     syntax K ::= Cells
     syntax Cells ::= List{Cell}{""}
