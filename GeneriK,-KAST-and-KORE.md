@@ -52,7 +52,7 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax Rule ::= "rule" K OptionalAttributes
 
     syntax OptionalAttributes ::= "" | "[" Attributes "]"
-    syntax Attributes ::=  List{Attribute}{","}
+    syntax Attributes ::=  List{Attribute}{","}  // Not sure about this, e.g., Latex macros, etc.  Still open.
     syntax Attribute ::= NAME AttributesOrNot
     syntax AttributesOrNot ::= "" | "(" Attributes ")"
 
