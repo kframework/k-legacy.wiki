@@ -371,10 +371,17 @@ BTW, if `f` is used on a different number of arguments than declared, for exampl
 then an error should be reported, regardless of the fact that we currently allow `KLabel`s to apply to as many arguments as they want to.  Some people think that we should disallow that in K anyway, that is, that we should enforce each label to declare how many arguments it takes.  But that is another discussion.
 
 ###Question
-What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
+What would some other reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?  The concern here is that maybe the backticked notation gets in some unexpected conflicts with the user-defined syntax and the users have no escape mechanism, no matter how heavy that would be.
 
 *Answer:* 
-Currently, we represent basic tokens using the construct `#token(SortString,ValString)` and labels using the syntax `'productionSignature`, for example, `#token("Int","342")` and `'if_then_else_`.  This is a bit non-uniform, because both tokens ans labels are sequences of characters, and they both have a signature which one may want to extract and do things with it.  A possibility would be to drop the `"` from the strings in tokens, and just write `#token(Int,342)`.  But in that case we may need projections or getters, because it unclear how to use matching to get the strings out from tokens or labels.  Dwight suggested to add a new sort, `KTokenSort`, which eliminates the quotes around the sort name only.  Any other suggestions are welcome.
+We are contemplating the possibility to allow *both* the lightweight backticked notation and a more heavyweight syntax.  Exact lexical details still open, but something like this:
+```
+`_+_::Exp*Exp->Exp` / #label("Exp*Exp->Exp","_+_")
+`12::Int`           / #token("Int","12")
+```
+Since we allow multi-backtick brackets now, the heavy notation may not be necessary after all.  But we keep the posibility open.
+
+Note a lightweight label and token can be distinguished by the arrow even if the label doesn't take arguments: `pi::->Float` is a label, `12.0::Float` is a token.
 
 ###Question:
 Should there be a .Cells for empty cells?
