@@ -342,6 +342,31 @@ We can think of two possible solutions here, and we can support both.
 Regardless of what solutions we pick, I want to reemphasize that this problem is a problem of brackets and not of trying to replace the heredocs with something else.  Having heredocs would not help at all this problem, because all the conflicts above would happen inside the heredoc anyway.  And once we solve the problem for brackets, which we have to do anyway, we get a solution for our heredoc problem *for free*.
 
 ###Question
+The bracket does not really solve the problem of `KLabel`s, because `` `_+_` `` can also parse as `+` applied to two anonymous variables using the concrete syntax of the language, so the parser for Full K would report an ambiguity anyway in terms like `` `_+_`(1,2) ``.
+
+*Answer:* This is not a problem of KORE.  It is a problem that the parser for Full K needs to deal with.  A simple solution there is to have the Full K parser consider the `KLabel` and `KToken` constants to have the `prefer` attribute.  That means that if constants which can be `KLabel`s or `KToken`s are involved in any ambiguity, then we prefer them to be `KLabel`s or `KToken`s and not something else.  The rationale behind this decision is that users are given other means to state their defined operations in Full K, for example using whitespaces or their explicit `KLabel` representation.
+
+If the `prefer` solution above is adopted, then the number of bacticks appearing in rules will be significantly reduced anyway, because in that case there is only one way to parse `_+_(1,2)`, the desired one.
+
+###Question
+Hold on, does that mean that if I have an operation in prefix notation whose `KLabel` has the same name, then I will never get a chance to refer to my operation because the `KLabel` takes over?  For example:
+```
+    syntax KLabel ::= "f"
+    syntax Exp ::= f(Exp)  [klabel(f)]
+    rule f(3) => 0   // I want f::Exp->Exp here and not f::KLabel!
+```
+
+*Answer:*  This is again a problem with Full K and not with KORE, but since KORE will be smoothly extended by Full K, and so everything working in KORE should work unchanged when we regard it as a Full K definition, we address this issue here, too.  Yes, you are right, there does not seem to be any way to refer to your original `f::Exp->Exp` with this convention.  Moreover, you have a parsing ambiguity on `f(3)`.  However, our position here is that the Full K parser should not report ambiguities in which both parses yield the same AST (or KIL term).  And then, if there is no ambiguity anyway, why would you care whether `f` parses as your original operation or as its label?
+
+BTW, if `f` is used on a different number of arguments than declared, for example
+```
+    syntax KLabel ::= "f"
+    syntax Exp ::= f(Exp)  [klabel(f)]
+    rule f(3,4) => 0   // I want f::Exp->Exp here and not f::KLabel!
+```
+then an error should be reported, regardless of the fact that we currently allow `KLabel`s to apply to as many arguments as they want to.  Some people think that we should disallow that in K anyway, that is, that we should enforce each label to declare how many arguments it takes.  But that is another discussion.
+
+###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
 
 *Answer:* 
