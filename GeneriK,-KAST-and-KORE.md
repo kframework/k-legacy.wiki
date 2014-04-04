@@ -302,23 +302,40 @@ Below we compiled a list of questions that were directly or indirectly asked at 
 ###Question
 How can we use the new K bracket to tell the GeneriK parser that the entire contents of a rule should be considered as a bubble, and thus prevent it from matching `rule` or `syntax` or other of its keywords in that rule's contents?
 
-*Answer:* Suppose that your rule is `rule contents [attributes]` and that `contents` happens to have no K brackets in it; then you can simply write the rule as ``rule `contents` [attributes]``.  Now suppose that `contents` happens to have brackets with both one and two backticks, say `` `k1` `` and ``` ``k2`` ```; then just use three backticks as a bracket for `contents` in the rule: ````rule ```contents``` [attribute]````.
+*Answer:* Suppose that your rule is `rule contents [attributes]` and that `contents` happens to have no K brackets in it; then you can simply write the rule as ``rule `contents` [attributes]``.  Now suppose that `contents` happens to have some subterms containing brackets with both one and two backticks, say `` `k1` `` and ``` ``k2`` ```; then just use three backticks as a bracket for `contents` in the rule: ````rule ```contents``` [attribute]````.
 
 ###Question
-It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles 
+Aren't we now asking too much from the GeneriK parser?  It now has to know how to parse MarkDown bubbles, which is kind of non-trivial.
 
-What if I want to have backtick-enclosed strings in my language?  Wouldn't we have a syntactic conflict with K's brackets?
+*Answer:* Not really.  Very little needs to change in the GenerK parser compared to, say, our previously discussed approach based on heredocs.  First, note that you can obtain precisely the same effect as that obtained with heredocs by adding a bracket with enough backticks around the contents of the rule, in the same style as we did in the answer of the question above.  Since MarkDown enforces only brackets with fewer backticks inside brackets with more backticks, scanning the contents of the rule is equally easy now to how it was with heredocs.  So nothing is lost in terms of capabilities.
 
-*Answer:* This is a common problem with string-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).  We can adopt a similar convention, and thus require users to escape all the backticks that are part of their syntax.  
-Additionally, we can also adopt a more powerful mechanism that allows us to change the K bracket symbol temporarily or globally.  For example
+One may argue that something is lost in terms of user-experience in the presence of errors, specifically that Generik errors may be now harder to detect.  Consider, for example, a definition snippet of the form
 
+    syntax Exp ::= rule(Exp)
+    rule `_+_`(1,rule(2)) => 3     // rule appears unbracketed in K term
+    rule `_+_`(1,`rule(2)) => 3    // the close bracket forgotten in `rule(2) 
+    rule `_+_`(1,"rule(2)") => 3   // rule appears in a string in K term
+
+Each of the three rules above would yield admittedly horrible errors.  However, with the capability that we can pretty-print the current definition at each step, one should be able to see what happened.  Users will just have to learn that if they use GeneriK keywords in they syntax, then they just have to properly bracket the rules that use those keywords.  The same happens if you forget to put the heredocs around such rules, so there isn't really much of a difference in terms of user-experience.
+
+###Question
+It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles in GeneriK.  But does that mean that users cannot use the backtick in their syntax anymore?  What if I want to have backtick-enclosed strings in my language?  Wouldn't I run into a nasty syntactic conflict with K's brackets?
+
+*Answer:* Of course you will, but the same would happen no matter what brackets you use for K.  We had exactly that problem previously with the `K ::= "(" K ")"` brackets, which conflicted very badly with user-defined parentheses, especially when they were not defined as brackets in the user-defined syntax.
+This is a common problem with string-like or bracket-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).
+
+We can think of two possible solutions here.
+
+* Adopt a similar escaping convention, and thus require users to escape all the backticks that are part of their syntax.  For example, they would have to always write `` \`_\` `` for their backtick-enclosed strings.  Ugly, but not completely unexpected.  After all it is only *one* character that K asks from its users for itself, which is not that much to remember.
+
+* Nevertheless, some users will likely complain with the escaping solution above, because they want to see their syntax unaffected by artifacts of K.  To keep such users happy, we believe that it would be nice to allow for local renaming of syntax in K, something like this:
     ...
-    rename K_BRACKET => $
+    rename K_BRACKET to $
+    ...
     rule $_+_$($`my_`::MyString$, $`string`::MyString$) => $`my_string`$
     ...
-    rename K_BRACKET => `
-
-The point is that this is a common problem with simple solutions.
+    rename K_BRACKET to `
+    ...
 
 ###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
@@ -351,7 +368,7 @@ Shouldn't we keep _all_ the syntax declarations in KORE like in K, so that we ca
 ###Question
 Don't we need static cast `KItem "::" Sort` in KORE?
 
-*Answer:* I don't think so.  The syntactic casts are useful in the frontend to tell the concrete syntax parser which `KLabel` to generate for the parsed concrete syntax, but once all the `KLabel`s are in place we don't need the syntactic casts anymore.
+*Answer:* Doesn't seem so.  The syntactic casts are useful in the frontend to tell the concrete syntax parser which `KLabel` to generate for the parsed concrete syntax, but once all the `KLabel`s are in place we don't need the syntactic casts anymore.
 
 ###Question:
 Rules of the form `rule k1 => k2[X]` turned out to be a source of problems until now, because `[X]` is interpreted as the optional attribute of the rule and sometimes you want it to be interpreted as concrete language syntax, for example and array index.
@@ -465,7 +482,7 @@ module META_K
 endmodule
 ```
 
-# Other Things that Need to Also be Discussed
+# Other Things that May Need to Also be Discussed
 
 #### The Backtick Rule
 
