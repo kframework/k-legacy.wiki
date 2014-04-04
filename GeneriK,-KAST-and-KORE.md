@@ -297,7 +297,7 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
 
 #Kuestions, Koncerns, etc.
 
-Below we compiled a list of questions that were directly or indirectly asked at various moments.  Please feel free to ask any further questions, even if you are not sure what you are asking precisely :)  The questions help us all nail down the corner cases and perhaps even come up with something better, if needed.
+Below we compiled a list of questions that were directly or indirectly asked at various moments.  Please feel free to ask more questions, even if you are not sure what you are asking precisely :)  The questions help us all nail down the corner cases and perhaps even come up with something better, if needed.
 
 ###Question
 How can we use the new K bracket to tell the GeneriK parser that the entire contents of a rule should be considered as a bubble, and thus prevent it from matching `rule` or `syntax` or other of its keywords in that rule's contents?
@@ -307,7 +307,7 @@ How can we use the new K bracket to tell the GeneriK parser that the entire cont
 ###Question
 Aren't we now asking too much from the GeneriK parser?  It now has to know how to parse MarkDown bubbles, which is kind of non-trivial.
 
-*Answer:* Not really.  Very little needs to change in the GenerK parser compared to, say, our previously discussed approach based on heredocs.  First, note that you can obtain precisely the same effect as that obtained with heredocs by adding a bracket with enough backticks around the contents of the rule, in the same style as we did in the answer of the question above.  Since MarkDown enforces only brackets with fewer backticks inside brackets with more backticks, scanning the contents of the rule is equally easy now to how it was with heredocs.  So nothing is lost in terms of capabilities.
+*Answer:* Not really.  Very little needs to change in the GenerK parser compared to, say, our previously discussed approach based on heredocs.  First, note that you can obtain precisely the same effect as that obtained with heredocs by adding a bracket with enough backticks around the contents of the rule, in the same style as we did in the answer of the question above.  Since MarkDown enforces only brackets with fewer backticks inside brackets with more backticks, scanning the contents of the rule is equally easy now to how it was with heredocs, and easier than how it would have been with ordinary nested parentheses.  So nothing is lost in terms of capabilities, on the contrary.
 
 One may argue that something is lost in terms of user-experience in the presence of errors, specifically that Generik errors may be now harder to detect.  Consider, for example, a definition snippet of the form
 
@@ -321,12 +321,11 @@ Each of the three rules above would yield admittedly horrible errors.  However, 
 ###Question
 It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles in GeneriK.  But does that mean that users cannot use the backtick in their syntax anymore?  What if I want to have backtick-enclosed strings in my language?  Wouldn't I run into a nasty syntactic conflict with K's brackets?
 
-*Answer:* Of course you will, but the same would happen no matter what brackets you use for K.  We had exactly that problem previously with the `K ::= "(" K ")"` brackets, which conflicted very badly with user-defined parentheses, especially when they were not defined as brackets in the user-defined syntax.
-This is a common problem with string-like or bracket-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).
+*Answer:* Of course you will, but the same would happen no matter what brackets you use for K.  So this is a problem related to brackets, and not to heredocs.  That is, by adopting heredocs for expressing rule bubbles would only solve the problem of rule contents possibly containing restricted keywords/characters for the GeneriK parser, but not in general for K, not even for KORE.  We had exactly that problem previously with the `K ::= "(" K ")"` brackets, which conflicted very badly with user-defined parentheses, especially when they were not defined as brackets in the user-defined syntax.  This is a common problem with string-like or bracket-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).
 
-We can think of two possible solutions here.
+We can think of two possible solutions here, and we can support both.
 
-* Adopt a similar escaping convention, and thus require users to escape all the backticks that are part of their syntax.  For example, they would have to always write `` \`_\` `` for their backtick-enclosed strings.  Ugly, but not completely unexpected.  After all it is only *one* character that K asks from its users for itself, which is not that much to remember.
+* Adopt a similar escaping convention, and thus require users to escape all the backticks that are part of their syntax.  For example, they would have to always write `` \`abc\` `` for their backtick-enclosed strings.  Ugly, but not completely unexpected.  After all it is only *one* character that K asks from its users for itself, which is not that much to remember.
 
 * Nevertheless, some users will likely complain with the escaping solution above, because they want to see their syntax unaffected by artifacts of K.  To keep such users happy, we believe that it would be nice to allow for local renaming of syntax in K, something like this:
 ```
@@ -339,7 +338,7 @@ We can think of two possible solutions here.
     ...
 ```
 
-Regardless of what solution we pick, note that this problem is a problem of brackets and not of traying to replace the heredocs with something else.  Having heredocs would not help at all this problem, because all the conflicts above would happen inside the heredoc anyway.
+Regardless of what solutions we pick, I want to reemphasize that this problem is a problem of brackets and not of trying to replace the heredocs with something else.  Having heredocs would not help at all this problem, because all the conflicts above would happen inside the heredoc anyway.  And once we solve the problem for brackets, which we have to do anyway, we get a solution for our heredoc problem *for free*.
 
 ###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
