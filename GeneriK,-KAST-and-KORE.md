@@ -157,7 +157,7 @@ In the long run we want cells and configurations to be embedded into K the same 
 For now, we believe that allowing rewrites only between terms of sort K should be sufficient:
 
     syntax K ::= K "=>" K         // should be greedy
-               | "`" K "`"        // bracket in K, used for grouping; has many uses
+               | "`" K "`"        // bracket in K, used for grouping; backticks may be multiplied
                | "HOLE"           // further restricted to only appear in certain contexts
                | K "requires" K
                | K 'ensures" K
@@ -170,13 +170,32 @@ The `ensures` construct is typically useful to state constraints over fresh vari
 
 Note that *we do not want to add parentheses as a bracket in KORE*, because that can be in conflict with parenthesis constructs in the user defined syntax; we were not able to handle the syntax of Scheme, for example, before.
 
-Also, since we want to allow nested brackets, we actually plan to adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code) code convention for brackets.  In short, that
+## K Brackets
+
+To avoid conflicts with user syntax and to allow nested brackets, we plan to adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code) code convention for brackets.  In short, that
 says that you can use arbitrarily many backticks as open bracket and precisely the same number of backticks are close bracket, and the nested brackets should use fewer ticks.  For example, ``` `` `_+_`(1,2) => 3 `` ``` represents a top bracket enclosing a rewrite rule whose LHS is the the label `_+_` applied to 1 and 2 and whose RHS is 3.
+
+Approximating the convention with context free productions, K brackets include the following
+
+    syntax K ::= "`" K "`" | "``" K "``" | "```" K "```" | ....
 
 The rationale for adopting MarkDown's convention is twofold:
 * It is a widely used approach to mark bubbles of text within text, designed by experts in this area with millions of users in mind.  There are not too many complaints posted on the internet about Markdown's backtick convention, so it is probably quite good.  We need precisely the same characteristics for our brackets/bubbles in K, so why reinvent the wheel?  Our best shot here is to take over MarkDown's convention as is, without changing anything in it, because any change we make can have unexpected consequences.  Think about it this way: is there anything that MarkDown tried to achieve with its bubbles that we would't need?  I cannot think of anything.  We want a bit more than MarkDown, though, namely to have nested brackets (i.e., bubbles in bubbles), but that does not seem to be a problem because we can just apply the same mechanism inside the bubbles.
 
 * It only reserves one character, the backtick, so users will only need one thing to worry about (escaping that one character only, which is discussed later); this is obviously a consequence of the overall good design of MarkDown.
+
+### Brackets and GeneriK
+
+The GeneriK parser considers brackets when parsing a bubble. This allows the object language syntax to contain keywords like `rule` which would otherwise end the bubble, by enclosing them in a bracket.
+
+In particular, if the contents of the bubble begins with a backquote, the GeneriK parser finds the end
+of the bubble by parsing a sequence of K brackets and unbracketed text until it finds a GeneriK keyword outside of a bracket.
+
+If the bubble does not begin with a backquote, then the GeneriK parser doesn't try to find brackets starting later, and just ends the bubble wherever it appears a GeneriK keyword appears (which may even be inside a user-defined token like `"a rule b"`, because it doesn't know the user syntax).
+
+We have this case because we want writers and especially readers of K definitions to have to worry only about their own language inside of bubbles (and the K constructs added to let them write rules).
+The GeneriK parser cannot always recognize brackets in precisely the same place as the inner parser (because it must not depend on the object language, so a token like ``"ab`cd"`` which the inner parser treats as a unit may look like it opens or closes a bubble to the GeneriK parser).
+With this convention, the reader only needs to look at the first character of the rule to see whether they may need to keep in mind the GeneriK parsers weaker lexical idea of brackets, in addition to the object language grammar.
 
 #Example: IMP in Kore
 
