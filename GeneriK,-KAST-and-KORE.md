@@ -166,7 +166,7 @@ A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed 
 
 The `ensures` construct is typically useful to state constraints over fresh variables introduced by the right-hand-side of the rule.
 
-Note that *we do not want to add parentheses as a bracket in KORE*, because that can be in conflict with parentheses as bracket in the user defined syntax; we were not able to define Scheme, for example, before.
+Note that *we do not want to add parentheses as a bracket in KORE*, because that can be in conflict with parenthesis constructs in the user defined syntax; we were not able to handle the syntax of Scheme, for example, before.
 
 Also, since we want to allow nested brackets, we actually plan to adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code) code convention for brackets.  In short, that
 says that you can use arbitrarily many backticks as open bracket and precisely the same number of backticks are close bracket, and the nested brackets should use fewer ticks.  For example, ``` `` `_+_`(1,2) => 3 `` ``` represents a top bracket enclosing a rewrite rule whose LHS is the the label `_+_` applied to 1 and 2 and whose RHS is 3.
