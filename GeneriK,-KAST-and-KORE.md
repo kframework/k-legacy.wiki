@@ -152,7 +152,7 @@ In the long run we want cells and configurations to be embedded into K the same 
 
 ##Rewriting and HOLE
 
-For now, we believe that allowing rewrites only at sort K should be sufficient:
+For now, we believe that allowing rewrites only between terms of sort K should be sufficient:
 
     syntax K ::= K "=>" K         // should be greedy
                | "`" K "`"        // bracket in K, used for grouping; has many uses
