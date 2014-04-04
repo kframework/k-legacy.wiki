@@ -33,13 +33,13 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax Configuration ::= "configuration" K OptionalAttributes 
                              // cells/configurations represented as K terms
     syntax Syntax ::= "syntax" Sort OptionalAttributes   // sort declarations, possibly with attributes
-                    | "syntax" Sort "::=" List{Production}{"|"}
+                    | "syntax" Sort "::=" List{Production}{"|"}    // non-empty list
                     | "syntax" Sort "::=" SpecialProduction  OptionalAttributes
                                           // at most one allowed for a Sort
     syntax Sort ::= NAME
     syntax Production ::= SymbolsOrToken OptionalAttributes
     syntax SymbolsOrToken ::= Symbols | Token
-    syntax Symbols ::= List{Symbol}{""}
+    syntax Symbols ::= List{Symbol}{""}   // non-empty list
     syntax Symbol ::= String | Sort
     syntax Token ::= "Token" "{" String "}"  // with default follows restrictions
                    | "Token" "{" String "}" "{" String "}"  // with custom follows restrictions
@@ -52,7 +52,7 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax Rule ::= "rule" K OptionalAttributes
 
     syntax OptionalAttributes ::= "" | "[" Attributes "]"
-    syntax Attributes ::=  List{Attribute}{","}  // Not sure about this, e.g., Latex macros, etc.  Still open.
+    syntax Attributes ::=  List{Attribute}{","}  // (non-empty list) Not sure about this, e.g., Latex macros, etc.  Still open.
     syntax Attribute ::= NAME AttributesOrNot
     syntax AttributesOrNot ::= "" | "(" Attributes ")"
 
@@ -146,7 +146,7 @@ Note that the syntax above suffices to declare variables of any of sorts `KItem`
 In the long run we want cells and configurations to be embedded into K the same way we decided to embed the builtins (integers, maps, etc.).  Probably `<k> T </k>` will become something of the form `<k>_</k>(T)`, or to avoid ambiguities, `` `<k>_<.k>`(T) ``.  However, for now we decided to make a notational exception and allow cells to be written in an XML-ish notation in KORE (this is orthogonal to how cells are represented in KIL):
 
     syntax K ::= Cells
-    syntax Cells ::= List{Cell}{""}
+    syntax Cells ::= List{Cell}{""}   // non-empty list
     syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAMEs should be the same
     syntax OptionalTags ::= List{NAME "=" String}{""}{""}
 
