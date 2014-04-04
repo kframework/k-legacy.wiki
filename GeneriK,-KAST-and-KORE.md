@@ -333,11 +333,13 @@ We can think of two possible solutions here.
     ...
     rename K_BRACKET to $
     ...
-    rule $_+_$($`my_`::MyString$, $`string`::MyString$) => $`my_string`$
+    rule $_+_$($`my_`::MyString$, $`string`::MyString$) => $`my_string`$  // exaggerating the use brackets on purpose
     ...
     rename K_BRACKET to `
     ...
 ```
+
+Regardless of what solution we pick, note that this problem is a problem of brackets and not of traying to replace the heredocs with something else.  Having heredocs would not help at all this problem, because all the conflicts above would happen inside the heredoc anyway.
 
 ###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
