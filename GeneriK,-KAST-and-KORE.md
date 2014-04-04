@@ -171,15 +171,13 @@ Note that *we do not want to add parentheses as a bracket in KORE*, because that
 Also, since we want to allow nested brackets, we actually plan to adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code) code convention for brackets.  In short, that
 says that you can use arbitrarily many backticks as open bracket and precisely the same number of backticks are close bracket, and the nested brackets should use fewer ticks.  For example, ``` `` `_+_`(1,2) => 3 `` ``` represents a top bracket enclosing a rewrite rule whose LHS is the the label `_+_` applied to 1 and 2 and whose RHS is 3.
 
-The rationale for adopting the MarkDown's convention is twofold:
-* It is a well-adopted and well-evaluated approach to mark bubbles in text, so why reinvent the wheel
-* It only reserves one character, the backtick, so users will only need one thing to worry about (escaping that one character only, but that is discussed later)
-
-
+The rationale for adopting MarkDown's convention is twofold:
+* It is a widely used approach to mark bubbles of text within text, so why reinvent the wheel.
+* It only reserves one character, the backtick, so users will only need one thing to worry about (escaping that one character only, which is discussed later)
 
 #Example: IMP in Kore
 
-Below is IMP defined in the Kore language above, including all the builtins that it needs.  For simplicity, it uses the root-only syntax for `KLabel`s, namely `_+_` instead of `_+_:Exp*Exp->Exp`.
+Below is IMP defined in the KORE language above, including all the builtins that it needs.  For simplicity, it uses the root-only syntax for `KLabel`s, namely `_+_` instead of `_+_::Exp*Exp->Exp`.
 
 ###IMP Syntax and Builtins
 
@@ -265,7 +263,7 @@ Here is the `KLabel` alternative of the syntax above, which may be preferred in 
 
 ###IMP Semantics
 
-Recall that sorted variables belong to the syntactic category `KItem`, which only means that they can appear anywhere a `KItem` variable can appear, that is, anywhere except as a `KLabel`, and that unsorted variables belong to either the `KLabel` or the `KItem` syntactic categories; this yields no ambiguity, because the context quickly tells which is which.  The internal representation of the K definition can and probably should, of course, change the sort of each variable to whatever it wants.  Our objective here was to have a very simple and efficient KORE syntax and parser.  For clarity, we backtick all the `KLabel`s and `KToken`s, although a good parser should probably not need all these K brackets:
+Recall that sorted variables belong to the syntactic category `KItem`, which only means that they can appear anywhere a `KItem` variable can appear, that is, anywhere except as a `KLabel`, and that unsorted variables belong to either the `KLabel` or the `KItem` syntactic categories; this yields no ambiguity, because the context quickly tells which is which.  The internal representation of the K definition can and probably should, of course, change the sort of each variable to whatever it wants.  Our objective here was to have a very simple and efficient KORE syntax and parser.  For clarity, we backtick all the `KLabel`s and `KToken`s, although a good parser should probably not need all these K brackets, hopefully even none:
 
     module IMP
       imports IMP-SYNTAX
@@ -297,12 +295,22 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
       rule `int_;_`(`.Ids`(.KList),S:Stmt) => S:Stmt   [structural]
     endmodule
 
-#Kuestions
+#Kuestions, Koncerns, etc.
+
+Below we compiled a list of questions that were directly or indirectly asked at various moments.  Please feel free to ask any further questions, even if you are not sure what you are asking precisely :)  The questions help us all nail down the corner cases and perhaps even come up with something better, if needed.
 
 ###Question
+How can we use the new K bracket to tell the GeneriK parser that the entire contents of a rule should be considered as a bubble, and thus prevent it from matching `rule` or `syntax` or other of its keywords in that rule's contents?
+
+*Answer:* Suppose that your rule is `rule contents [attributes]` and that `contents` happens to have no K brackets in it; then you can simply write the rule as ``rule `contents` [attributes]``.  Now suppose that `contents` happens to have brackets with both one and two backticks, say `` `k1` `` and ``` ``k2`` ```; then just use three backticks as a bracket for `contents` in the rule: ````rule ```contents``` [attribute]````.
+
+###Question
+It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles 
+
 What if I want to have backtick-enclosed strings in my language?  Wouldn't we have a syntactic conflict with K's brackets?
 
-*Answer:* This is a common problem with string-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).  We can adopt a similar convention.  Additionally, we can also adopt a more powerful mechanism that allows us to change the K bracket symbol temporarily or globally.  For example
+*Answer:* This is a common problem with string-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).  We can adopt a similar convention, and thus require users to escape all the backticks that are part of their syntax.  
+Additionally, we can also adopt a more powerful mechanism that allows us to change the K bracket symbol temporarily or globally.  For example
 
     ...
     rename K_BRACKET => $
