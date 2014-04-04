@@ -36,6 +36,8 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
                     | "syntax" Sort "::=" List{Production}{"|"}    // non-empty list
                     | "syntax" Sort "::=" SpecialProduction  OptionalAttributes
                                           // at most one allowed for a Sort
+                    // We should also keep the operator priority declarations in KORE; I'll
+                    // add those as soon as we are done with the first round of the design.
     syntax Sort ::= NAME
     syntax Production ::= SymbolsOrToken OptionalAttributes
     syntax SymbolsOrToken ::= Symbols | Token
@@ -226,10 +228,12 @@ Here is the syntax using sorts and productions.  This is almost identical to the
 Here is the `KLabel` alternative of the syntax above, which may be preferred in some cases:
 
     module BUILTINS
-      // not sure whether we should leave the three sorts below unchanged or not ...
       syntax Int                        [builtin(Integer)]
       syntax Bool                       [builtin(Boolean)]
       syntax Id                         [builtin(Identifier)]
+
+// Should we also preserve the subsorting relation, just in case the rewrite engine needs to calculate
+// the least sort of a term dynamically?  It would be nice to not have to store that, if possible,
 
       syntax KLabel ::= "_/Int_"        [builtin(IntegerDivision)]
                       | "_+Int_"        [builtin(IntegerAddition)]
@@ -272,7 +276,7 @@ Recall that sorted variables belong to the syntactic category `KItem`, which onl
       rule isKResult(B:Bool) => `true::Bool`
 
       configuration <T>
-                      <k> $PGM:K </k>
+                      <k> $PGM:Pgm </k>   // or $PGM:K if one prefers to pass other syntactic categories (e.g., Stmt, AExp, etc)
                       <state> `.Map`(.KList) </state>   // or a token, if we decide to make .Map a token
                     </T>
     
@@ -373,7 +377,18 @@ What would some reasonable possibilities for representing basic (i.e., ones gene
 Currently, we represent basic tokens using the construct `#token(SortString,ValString)` and labels using the syntax `'productionSignature`, for example, `#token("Int","342")` and `'if_then_else_`.  This is a bit non-uniform, because both tokens ans labels are sequences of characters, and they both have a signature which one may want to extract and do things with it.  A possibility would be to drop the `"` from the strings in tokens, and just write `#token(Int,342)`.  But in that case we may need projections or getters, because it unclear how to use matching to get the strings out from tokens or labels.  Dwight suggested to add a new sort, `KTokenSort`, which eliminates the quotes around the sort name only.  Any other suggestions are welcome.
 
 ###Question:
-Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to KItems?  How about modularity, where we want to name and reuse configuration fragments?
+Should there be a .Cells for empty cells?
+Should we allow rewrites to be written aside cells, as in
+```
+<k>'spawn(P)~>_</k> (.K => <thread><k>P</k></thread>)
+(or maybe (.Cells => <thread><k>P</k></thread>)
+```
+
+*Answer:*
+Not sure about this.  We would like cells to be just K terms in the long run, in which case we would prefer `.K` (which we will rename to `.` probably) instead of `.Cells`.
+
+###Question:
+Do we need a more elaborate syntax for declaring configurations and cells, or we can limit ourselves to `KItem`s?  How about modularity, where we want to name and reuse configuration fragments?
 
 *Answer:*  I think this can be addressed separately once we are done with the first version of KORE.  That is, we can keep configurations and cells as are for now, using the XML notation which is easy to parse, and we can worry about the general case later.  The general solution could, indeed, be to turn cell and configuration constructs into special `KLabel`s, say ones with an attribute `configuration`.  For example:
 
