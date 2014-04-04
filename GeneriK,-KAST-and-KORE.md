@@ -329,6 +329,7 @@ We can think of two possible solutions here.
 * Adopt a similar escaping convention, and thus require users to escape all the backticks that are part of their syntax.  For example, they would have to always write `` \`_\` `` for their backtick-enclosed strings.  Ugly, but not completely unexpected.  After all it is only *one* character that K asks from its users for itself, which is not that much to remember.
 
 * Nevertheless, some users will likely complain with the escaping solution above, because they want to see their syntax unaffected by artifacts of K.  To keep such users happy, we believe that it would be nice to allow for local renaming of syntax in K, something like this:
+```
     ...
     rename K_BRACKET to $
     ...
@@ -336,6 +337,7 @@ We can think of two possible solutions here.
     ...
     rename K_BRACKET to `
     ...
+```
 
 ###Question
 What would some reasonable possibilities for representing basic (i.e., ones generated from user-defined concrete syntax productions) `KLabel`s and `KToken`s be?
