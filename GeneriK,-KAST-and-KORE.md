@@ -62,9 +62,13 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
 
 The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
-####Important note
+####Important Note
 
 The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all (except for taking into account the K brackets, explained below) and it should give very nice error messages.  The error messages will be, of course, language-independent; that's because the syntax of the defined language will not be known to the GeneriK parser.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
+
+####Important Restriction
+
+The users therefore define their custom syntax by two basic means: `NAME`s and `String`s.  In order to keep parsing efficient and error messages easy to understand, for the time being we are going to reserve *one* character to K: the bactick `` ` ``.  The backtick will be used by K for grouping, e.g., `` `1+2 => 3` ~> HOLE*4 ~> ...``, and K's grouping must unambiguously work regardless of the particular syntax of the defined language.  It is still possible to use backtick in your language syntax, but each use of it must be escaped with a `\`.  For example, ``abc\`def`` is how to refer to the name `` abc`def `` in one's definition, ``abc\\`def`` is how to refer to ``abc\`def``, etc., and similarly for backticks appearing in strings.
 
 #KORE
 
