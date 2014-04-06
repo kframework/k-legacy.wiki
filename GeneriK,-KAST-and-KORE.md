@@ -51,7 +51,9 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
                     // and/or default separator ('_,_); but this is not urgent, it can wait.
 
     syntax Context ::= "context" K OptionalAttributes
-    syntax Rule ::= "rule" K OptionalAttributes
+    syntax Rule ::= "rule" OptionalName K OptionalAttributes
+
+    syntax OptionalName ::= "[" NAME "]" ":"  // has priority over user-defined syntax
 
     syntax OptionalAttributes ::= "" | "[" Attributes "]"
     syntax Attributes ::=  List{Attribute}{","}  // (non-empty list) Not sure about this, e.g., Latex macros, etc.  Still open.
