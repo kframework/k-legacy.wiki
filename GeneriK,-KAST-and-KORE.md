@@ -332,7 +332,7 @@ Below we compiled a list of questions that were directly or indirectly asked at 
 ###Question
 How can we use the new K bracket to tell the GeneriK parser that the entire contents of a rule should be considered as a bubble, and thus prevent it from matching `rule` or `syntax` or other of its keywords in that rule's contents?
 
-*Answer:* Suppose that your rule is `rule contents [attributes]` and that `contents` happens to have no K brackets in it; then you can simply write the rule as ``rule `contents` [attributes]``.  Now suppose that `contents` happens to have some subterms containing brackets with both one and two backticks, say `` `k1` `` and ``` ``k2`` ```; then just use three backticks as a bracket for `contents` in the rule: ````rule ```contents``` [attribute]````.
+*Answer:* Suppose that your rule is `rule contents [attributes]` and that `contents` happens to have no K brackets in it; then you can simply write the rule as ``rule `contents` [attributes]``.  Now suppose that `contents` happens to have some subterms containing brackets with both one and two backticks, say `` `k1` `` and ``` ``k2`` ```; then just use three backticks as a bracket for `contents` in the rule: ````rule ```contents``` [attribute]````.  And so on and so forth.  The point is that once we have so easy to parse brackets in K, there is no need to have heredocs or other similar mechanisms to mark the rule contents.
 
 ###Question
 Aren't we now asking too much from the GeneriK parser?  It now has to know how to parse MarkDown bubbles, which is kind of non-trivial.
