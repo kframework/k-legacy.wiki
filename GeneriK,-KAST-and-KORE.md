@@ -192,16 +192,9 @@ The rationale for adopting MarkDown's convention is twofold:
 
 ### Brackets and GeneriK
 
-The GeneriK parser considers brackets when parsing a bubble. This allows the object language syntax to contain keywords like `rule` which would otherwise end the bubble, by enclosing them in a bracket.
+The GeneriK parser will consider brackets when parsing a K bubble.  This allows the object language syntax to contain keywords like `rule` which would otherwise end the bubble, by enclosing them in a bracket.
 
-In particular, if the contents of the bubble begins with a backquote, the GeneriK parser finds the end
-of the bubble by parsing a sequence of K brackets and unbracketed text until it finds a GeneriK keyword outside of a bracket.
-
-If the bubble does not begin with a backquote, then the GeneriK parser doesn't try to find brackets starting later, and just ends the bubble wherever it appears a GeneriK keyword appears (which may even be inside a user-defined token like `"a rule b"`, because it doesn't know the user syntax).
-
-We have this case because we want writers and especially readers of K definitions to have to worry only about their own language inside of bubbles (and the K constructs added to let them write rules).
-The GeneriK parser cannot always recognize brackets in precisely the same place as the inner parser (because it must not depend on the object language, so a token like ``"ab`cd"`` which the inner parser treats as a unit may look like it opens or closes a bubble to the GeneriK parser).
-With this convention, the reader only needs to look at the first character of the rule to see whether they may need to keep in mind the GeneriK parsers weaker lexical idea of brackets, in addition to the object language grammar.
+GeneriK scans the text immediately following the current GeneriK keyword until the next GeneriK keyword is encountered, skipping all the brackets.  The beginning and the end of brackets are very easy to identify because they consist of the same number of backquotes; since nested brackets should contain fewer backquotes, the text inside the bracket can be very effectively skipped.
 
 #Example: IMP in Kore
 
@@ -349,7 +342,13 @@ One may argue that something is lost in terms of user-experience in the presence
 Each of the three rules above would yield admittedly horrible GeneriK parsing errors.  However, with the capability that we can pretty-print the current definition at each step, one should be able to see what happened.  Users will just have to learn that if they use GeneriK keywords in they syntax, then they just have to properly bracket the rules that use those keywords.  The same happens if you forget to put the heredocs around such rules, so there isn't really much of a difference in terms of user-experience.
 
 ###Question
-It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles in GeneriK.  But does that mean that users cannot use the backtick in their syntax anymore?  What if I want to have backtick-enclosed strings in my language?  Wouldn't I run into a nasty syntactic conflicts with K's brackets, which I wouldn't have with heredocs?
+The described approach of how GeneriK deals with brackets seems to work well only under the assumption that users cannot use unescaped backquotes in their syntax.  Would it extent easily if we later on decide to allow users to use bacquotes in their syntax?
+
+*Answer:*
+We think so, but it of course depends on how we decide to handle the user backquotes, and what expectations we want our users to have (a user study may be needed).  For example, we may want writers and especially readers of K definitions to have to worry only about their own language inside of bubbles (and the K constructs added to let them write rules).  The GeneriK parser cannot always recognize brackets in precisely the same place as the inner parser (because it must not depend on the object language, so a token like ``"ab`cd"`` which the inner parser treats as a unit may look like it opens or closes a bubble to the GeneriK parser).  The reader may only want to look at the first character of the rule to see whether they may need to keep in mind the GeneriK parser's weaker lexical idea of brackets, in addition to the object language grammar.  In that case, if the contents of the bubble begins with a backquote, the GeneriK parser finds the end of the bubble by parsing a sequence of K brackets and unbracketed text until it finds a GeneriK keyword outside of a bracket.  If the bubble does not begin with a backquote, then the GeneriK parser doesn't try to find brackets starting later, and just ends the bubble wherever it appears a GeneriK keyword appears (which may even be inside a user-defined token like `"a rule b"`, because it doesn't know the user syntax).
+
+###Question
+It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles in GeneriK.  But does that mean that users cannot use the backtick in their syntax anymore?  What if I want to have backtick-enclosed strings in my language?  Wouldn't I run into a nasty syntactic conflict with K's brackets, which I wouldn't have with heredocs?
 
 *Answer:* Yes, you may run into parsing conflicts if you use the backtick in your language's syntax, but note that the same would happen no matter what brackets you use for K!  And we do need brackets in K.  So this is a problem related to brackets, and not to heredocs.  That is, by adopting heredocs for expressing rule bubbles would only solve the problem of rule contents possibly containing restricted keywords/characters for the GeneriK parser, but not in general for K, not even for KORE.  We had exactly that problem previously with the `K ::= "(" K ")"` brackets, which conflicted very badly with user-defined parentheses, especially when they were not defined as brackets in the user-defined syntax.  This is a common problem with string-like or bracket-like notations.  For example, if you want a string to contain the string delimiter as a character, then that character needs to be escaped (e.g., `"\""` is the string containing only one character, `"`).  Therefore, we decided for the time being to adopt a similar escaping convention, and thus require users to escape all the backticks that are part of their syntax.  For example, they would have to always write `` \`abc\` `` for their backtick-enclosed strings.  Ugly, but not completely unexpected.  After all it is only *one* character that K asks from its users for itself, which is not that much to remember.
 
