@@ -188,7 +188,7 @@ Approximating the convention with context free productions, K brackets include t
 The rationale for adopting MarkDown's convention is twofold:
 * It is a widely used approach to mark bubbles of text within text, designed by experts in this area with millions of users in mind.  There are not too many complaints posted on the internet about Markdown's backtick convention, so it is probably quite good.  We need precisely the same characteristics for our brackets/bubbles in K, so why reinvent the wheel?  Our best shot here is to take over MarkDown's convention as is, without changing anything in it, because any change we make can have unexpected consequences.  Think about it this way: is there anything that MarkDown tried to achieve with its bubbles that we would't need?  I cannot think of anything.  We want a bit more than MarkDown, though, namely to have nested brackets (i.e., bubbles in bubbles), but that does not seem to be a problem because we can just apply the same mechanism inside the bubbles.
 
-* It only reserves one character, the backtick, so users will only need one thing to worry about (escaping that one character only, which is discussed later); this is obviously a consequence of the overall good design of MarkDown.
+* It only reserves one character, the backtick, so users will only need one thing to worry about (escaping that one character only); this is obviously a consequence of the overall good design of MarkDown.
 
 ### Brackets and GeneriK
 
