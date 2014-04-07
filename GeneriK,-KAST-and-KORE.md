@@ -346,7 +346,7 @@ One may argue that something is lost in terms of user-experience in the presence
     rule `_+_`(1,`rule(2)) => 3    // the close bracket forgotten in `rule(2) 
     rule `_+_`(1,"rule(2)") => 3   // rule appears in a string in K term
 
-Each of the three rules above would yield admittedly horrible errors.  However, with the capability that we can pretty-print the current definition at each step, one should be able to see what happened.  Users will just have to learn that if they use GeneriK keywords in they syntax, then they just have to properly bracket the rules that use those keywords.  The same happens if you forget to put the heredocs around such rules, so there isn't really much of a difference in terms of user-experience.
+Each of the three rules above would yield admittedly horrible GeneriK parsing errors.  However, with the capability that we can pretty-print the current definition at each step, one should be able to see what happened.  Users will just have to learn that if they use GeneriK keywords in they syntax, then they just have to properly bracket the rules that use those keywords.  The same happens if you forget to put the heredocs around such rules, so there isn't really much of a difference in terms of user-experience.
 
 ###Question
 It is nice that with one reserved character, the backtick `` ` ``, we solved both the problem of brackets in K and the problem of bubbles in GeneriK.  But does that mean that users cannot use the backtick in their syntax anymore?  What if I want to have backtick-enclosed strings in my language?  Wouldn't I run into a nasty syntactic conflict with K's brackets?
