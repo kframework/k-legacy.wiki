@@ -397,8 +397,10 @@ What would some other reasonable possibilities for representing basic (i.e., one
 *Answer:* 
 We are contemplating the possibility to allow *both* the lightweight backticked notation and a more heavyweight syntax.  Exact lexical details still open, but something like this:
 ```
-`_+_::Exp*Exp->Exp` / #label("Exp*Exp->Exp","_+_")
-`12::Int`           / #token("Int","12")
+Lightweight            |  Heavyweight
+------------------------------------------------------
+`_+_::Exp*Exp->Exp`    |  #label("Exp*Exp->Exp","_+_")
+`12::Int`              | #token("Int","12")
 ```
 Since we allow multi-backtick brackets now, the heavy notation may not be necessary after all.  But we keep the posibility open.
 
