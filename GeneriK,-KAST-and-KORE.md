@@ -89,7 +89,7 @@ The biggest change is that atomic values like tokens are now directly subsorted 
 
 ### Special `KLabel`s and `KToken`s Corresponding to Concrete Syntax
 
-Recall that KORE allows concrete syntax productions and rules of the form:
+Recall that the full K allows concrete syntax productions and rules of the form:
 
     syntax Int ::= Token{"[1-9][0-9]*"}
     syntax Exp ::= Int
