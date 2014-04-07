@@ -147,7 +147,7 @@ Adding support for dynamic sorting/casting and variables:
 
 In KORE, we want all the variable occurrences to be sorted.  Although our syntax above allows for unsorted variables to keep the number of productions small, the KORE parser will reject definitions where variables appear unsorted.  Also, the same variable should have the same sort in all occurrences in the same sentence.
 
-Note that the syntax above suffices to declare variables of any of sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, because one would expect a term/variable sorted as a `KList` to be a `KList` term and not a `KItem`, but it is in fact correct; that's because all those sorts include `KItem`.  For example, the term `L:KLabel(KL1:KList,K:KItem,Kl2:KList)` is a well-formed `KItem` term.  It is likely that a backend stores and handles `Kl:KList` as a term of sort `KList`, but that is an orthogonal issue; our aim here is to devise a simple syntax for KORE, independently from how backends may store or handle it.
+Note that the syntax above suffices to declare variables of any of the sorts `KItem`, `KList` and `K`!  This may look wrong or tricky at first sight, because one would expect a term/variable sorted as a `KList` to be a `KList` term and not a `KItem`, but it is in fact correct; that's because all those sorts include `KItem`.  For example, the term `L:KLabel(KL1:KList,K:KItem,Kl2:KList)` is a well-formed `KItem` term.  It is likely that a backend stores and handles `Kl:KList` as a term of sort `KList`, but that is an orthogonal issue; our aim here is to devise a simple syntax for KORE, independently from how backends may store or handle it.
 
 ##Cells and Configurations
 
@@ -163,7 +163,7 @@ In the long run we want cells and configurations to be embedded into K the same 
 For now, we believe that allowing rewrites only between terms of sort K should be sufficient:
 
     syntax K ::= K "=>" K         // should be greedy
-               | "`" K "`"        // bracket in K, used for grouping; backticks may be multiplied
+               | "`" K "`"        // bracket in K, used for grouping; backticks can be multiplied (discussed shortly)
                | "HOLE"           // further restricted to only appear in certain contexts
                | K "requires" K
                | K 'ensures" K
@@ -179,7 +179,7 @@ Note that *we do not want to add parentheses as a bracket in KORE*, because that
 ## K Brackets
 
 To avoid conflicts with user syntax and to allow nested brackets, we plan to adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code) code convention for brackets.  In short, that
-says that you can use arbitrarily many backticks as open bracket and precisely the same number of backticks are close bracket, and the nested brackets should use fewer ticks.  For example, ``` `` `_+_`(1,2) => 3 `` ``` represents a top bracket enclosing a rewrite rule whose LHS is the the label `_+_` applied to 1 and 2 and whose RHS is 3.
+says that you can use arbitrarily many backticks as open bracket and precisely the same number of backticks as close bracket, and the nested brackets should use fewer ticks.  For example, ``` `` `_+_`(1,2) => 3 `` ``` represents a top bracket enclosing a rewrite rule whose LHS is the the label `_+_` applied to 1 and 2 and whose RHS is 3.
 
 Approximating the convention with context free productions, K brackets include the following
 
