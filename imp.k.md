@@ -1,14 +1,16 @@
-//
-// WARNING
-//
-// This is a heavily commented K definition, part of the K tutorial.
+<!--
 
-/*!
+ WARNING
+
+ This is a heavily commented K definition, part of the K tutorial.
+-->
+
+<!---
 \setlength{\parindent}{1em}
 \title{IMP}
 \author{Grigore Ro\c{s}u (\texttt{grosu@illinois.edu})}
 \organization{University of Illinois at Urbana-Champaign}
-*/
+--->
 
 # Abstract #
 This is the K semantic definition of the classic IMP language.
