@@ -1,6 +1,6 @@
 This page is broken down by use cases. Look for the heading that describes what you are trying to do, and follow the instructions.
 
-# Create a fork (do this once)
+## Create a fork (do this once)
 
 1. Go to: https://github.com/kframework/k
 2. Click the "Fork" button in the upper right, then select your personal account.
