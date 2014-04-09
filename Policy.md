@@ -5,3 +5,5 @@ This page serves as an index for official developer policies regarding committin
 # [Code Review Policy](Code-Reviews)
 
 # [Code Quality Policy](Code-Quality-Principles)
+
+# [Prioritization Policy](Prioritization)
