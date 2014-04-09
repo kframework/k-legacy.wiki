@@ -1,5 +1,15 @@
 This page is broken down by use cases. Look for the heading that describes what you are trying to do, and follow the instructions.
 
+## Setting up git (do this once)
+
+Github's own instructions for setting up git are here:
+https://help.github.com/articles/set-up-git
+
+Especially if you don't have a new enough git to have "credential helper", you may want to set up an SSH keypair (and maybe let ssh-agent save you from retyping the password)
+https://help.github.com/articles/generating-ssh-keys
+
+Note that only SSH clone urls are subject to SSH keys. 
+
 ## Create a fork (do this once)
 
 1. Go to: https://github.com/kframework/k
@@ -17,6 +27,22 @@ To create a new feature branch to commit your changes to, run the above command.
     git reset --hard upstream/master # reset working copy and all local commits to the upstream/master which is clean
 
 By making your changes only on branches of your local "master" branch, you simplify the process of merging, rebasing, moving changes between branches, etc.
+
+## Pushing changes
+
+By default, when you run "git push", you might see the following message:
+
+    warning: push.default is unset; its implicit value is changing in 
+    Git 2.0 from 'matching' to 'simple'. To squelch this message 
+    and maintain the current behavior after the default changes, use: 
+
+      git config --global push.default matching
+
+    To squelch this message and adopt the new behavior now, use: 
+
+      git config --global push.default simple
+
+Personally I recommend using simple to avoid accidentally pushing to branches you don't want to push to, but it's up to you. Just make sure you never push changes to the `master` or `nightly` branches of the main K framework repository (i.e. upstream). The easiest way to ensure this is to never commit changes to these branches. See the previous section for more details.
 
 ## Create a pull request
 
@@ -38,7 +64,11 @@ By making your changes only on branches of your local "master" branch, you simpl
 
 13. (do this once) run `git remote add upstream git@github.com:kframework/k.git` (or use HTTPS if you prefer). This adds a remote repository to your local repository for the kframework/k repository.
 14. Run `git pull --rebase upstream <branch_name>` to sync a particular branch with the main repository. Do 
-this if your branch is behind the master repository.
+this if your branch is behind the master repository. **DO NOT DO THIS IF YOUR CODE HAS ALREADY BEEN CODE REVIEWED.** In this case, run `git pull upstream <branch_name>` in order to merge instead.
+
+## Rebasing versus merging
+
+See http://git-scm.com/book/en/Git-Branching-Rebasing for more information on when not to rebase. In summary, don't rebase anything after it has been made publicly available, either by being merged into the main K framework repository, or by being code reviewed by someone else. Before that point, feel free to rebase your changes however you like in order to make your history more to your liking.
 
 ## Visualize status
 
