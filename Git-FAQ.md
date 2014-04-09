@@ -66,6 +66,12 @@ Personally I recommend using simple to avoid accidentally pushing to branches yo
 14. Run `git pull --rebase upstream <branch_name>` to sync a particular branch with the main repository. Do 
 this if your branch is behind the master repository. **DO NOT DO THIS IF YOUR CODE HAS ALREADY BEEN CODE REVIEWED.** In this case, run `git pull upstream <branch_name>` in order to merge instead.
 
+## Checking out someone else's branch
+
+1. Run `git checkout <branch_name>` to check out the branch. Pay attention to whether it says it is tracking upstream or origin.
+2. If it says it is tracking origin, you may be out of date against the main repository, so you should run `git pull --rebase upstream/<branch_name>`.
+3. If it says it is tracking upstream, this is the first time you have checked out this branch, and you need to push it to your fork. Run `git push -u origin <branch_name>`.
+
 ## Rebasing versus merging
 
 See http://git-scm.com/book/en/Git-Branching-Rebasing for more information on when not to rebase. In summary, don't rebase anything after it has been made publicly available, either by being merged into the main K framework repository, or by being code reviewed by someone else. Before that point, feel free to rebase your changes however you like in order to make your history more to your liking.
