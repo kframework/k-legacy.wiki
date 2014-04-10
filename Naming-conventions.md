@@ -28,7 +28,7 @@ Going over the list of things that need to be named ([center green on the whiteb
 
 In summary, we got rid of "KORE", "KIL", "GeneriK", and their primed versions.
 
-### Final(ish) definitions
+### Current definitions
 
 We are left with: 
 
@@ -47,7 +47,7 @@ We are left with:
 *Cosmin: Several issues were raised during the meeting related to making the distinction between something referring to a specific language, and something referring to K itself. E.g., Does "K syntax" refer to
 -->
 
-### Current names for grammars and parsers
+### Correspondence between grammar and parser names
 
 (Radu's figure on the top-right in the linked image above)
 
