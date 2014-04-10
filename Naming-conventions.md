@@ -47,6 +47,20 @@ We are left with:
 *Cosmin: Several issues were raised during the meeting related to making the distinction between something referring to a specific language, and something referring to K itself. E.g., Does "K syntax" refer to
 -->
 
+### Current names for grammars and parsers
+
+(Radu's figure on the top-right in the linked image above)
+
+| grammar \ parser | outer | program | rules | ground | KAST |
+|------------------|-------|---------|-------|--------|------|
+| modules          |   X   |         |       |        |      |
+| user syntax      |       |  X      |  X    |    X   |      |
+| ids              |       |  X      |       |    X   |      |
+| variables        |       |         |  X    |        |  X   |
+| cells            |       |         |  X    |    X   |  X   |
+| rewrites         |       |         |  X    |    X   |  X   |
+| labels           |       |         |  X    |    X   |  X   |
+
 ### Finalizing the names
 
 Please raise any issues below, or comment in italic, signed with your name, above (e.g., *Cosmin: I'm commenting here*). 
