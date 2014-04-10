@@ -2,7 +2,7 @@
 
 KAST is the new KORE. We are doing away with "KORE" and "KIL" (and probably others) in favor of using KAST (or K) with a qualifier. The following table shows an *incomplete* set of possible combinations:
 
-("outer" | "inner" | "program") ("KAST" | "K") ("parser", "file", "implementation", "grammar")
+("outer" | "inner" | "program") ("KAST" | "K" | \epsilon) ("parser", "file", "data structures", "grammar")
 
 ### Whiteboard concepts
 
@@ -10,19 +10,19 @@ Going over the list of things that need to be named ([center green on the whiteb
 
 1. GeneriK | Basic | Outer | AbstraKt => **outer**
 <br/>The first stage of the parser is now simply called **outer**.
-<br/>*Cosmin: I put "outer KAST" in the combinations above but it seems that it doesn't really make sense. The outer parser is independent of whether the syntax is KAST or concrete, right?*
+<br/>*Cosmin: I put "outer KAST" in the combinations above but it seems that it doesn't really make sense. The outer parser is independent of whether the syntax is KAST or concrete, right? Radu: Yes.*
 
 2. KAST (without prime) => **program KAST**
 <br/> 2.1. KAST' (prime), which includes "=>", variables, etc., => **inner KAST**. Usually, when saying just KAST, one assumes the more comprehensive version which includes rewrites, variables, cells, etc. If you want to restrict it, you'll have to add a qualifier, e.g., program KAST, rewrite-less KAST. 
 
 3. KORE  | (GeneriK + KAST) => **KAST**
-<br/> KIL => **KAST implementation**
+<br/> KIL => **KAST data structures**
 
 4. Concrete (without prime) = user defined => **concrete program** | **program**
 <br/> (simply a program)
 <br/> Concrete' = Concrete + K => **inner K** | **concrete inner K** (if you want to be very precise)
 <br/> (a program with rewrite rules, etc, but without outer)
-<br/> *Cosmin: I went out on a limb here and got rid of "concrete" as necessary. As I understand, Concrete' is essentially the .K representation. I think in most cases it is clear from the context whether we're referring to concrete or not. When it is not, qualifying with KAST or concrete will solve the problem.*
+<br/> *Cosmin: I went out on a limb here and got rid of "concrete" as necessary. As I understand, Concrete' is essentially the inner .K representation. I think in most cases it is clear from the context whether we're referring to concrete or not. When it is not, qualifying with KAST or concrete will solve the problem.*
 
 5. Full K = GeneriK + Concrete' => **K**
 
