@@ -28,6 +28,13 @@ To create a new feature branch to commit your changes to, run the above command.
 
 By making your changes only on branches of your local "master" branch, you simplify the process of merging, rebasing, moving changes between branches, etc.
 
+## Creating a branch of a branch
+
+Sometimes you want to branch off a branch other than master, for example when you are working on a long-running feature branch and want to submit code reviews, or when you are working on a change that depends on another change which has not yet been merged into master. To do this, you have two options.
+
+1. Run `git checkout -b <branch_name>` _from_ the branch you wish to branch off of.
+2. Run `git checkout -b <branch_name> <branch_to_branch_from>`. The first of these is equivalent to the second with the caveat that <branch_to_branch_from> becomes the current branch. For more information, see `git help checkout`.
+
 ## Pushing changes
 
 By default, when you run "git push", you might see the following message:
