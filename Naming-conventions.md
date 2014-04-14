@@ -39,13 +39,7 @@ We are left with:
 |**inner** | the representation for the actual program bubbles, it only makes sense when used as a qualifier, e.g., "inner KAST", "inner K", "inner KAST parser" |
 |**concrete** | (optional) emphasizes that something is not KAST |
 |**program** | "inner" without "=>", variables, etc. |
-|**stuff** | the K-specific stuff that is mixed with the program ("=>", variables, cells, etc.) |
-
-<!---
-### Distinguishing between *program* and *meta*
-
-*Cosmin: Several issues were raised during the meeting related to making the distinction between something referring to a specific language, and something referring to K itself. E.g., Does "K syntax" refer to
--->
+|**stuff** | the K-specific stuff that is mixed with the program ("=>", variables, cells, labels) |
 
 ### Correspondence between grammar and parser names
 
