@@ -70,6 +70,8 @@ The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should
 
 The users therefore add their custom names (modules, sorts, terminals, etc.) by two basic means: `NAME`s and `String`s.  In order to keep parsing efficient and error messages easy to understand, for the time being we are going to reserve *one* character to K: the bactick `` ` ``.  The backtick will be used by K for grouping, e.g., `` `1+2 => 3` ~> HOLE*4 ~> ...``, and K's grouping must unambiguously work regardless of the particular syntax of the defined language.  It is still possible to use backtick in your language syntax, but each use of it must be escaped with a `\` in the K definitions.  For example, ``abc\`def`` is how to refer to the name `` abc`def `` in one's definition, ``abc\\`def`` is how to refer to ``abc\`def``, etc., and similarly for backticks appearing in strings.  There are ways to avoid escaping the backtick (see the Kuestions below), which will probably be eventually supported if there is sufficient user pressure, but for now let us simply assume that the backtick is reserved to K.
 
+* Brandon: Didn't multiple backticks replace every other way of escaping backticks?
+
 #KORE
 
 KORE adds to GeneriK a more specific syntax for K terms, but one which is still very easy to parse (without requiring 2 phase parsing).  Specifically, it adds to GeneriK the following: KAST syntax; support for variables, sort memberships and cells; the rewrite relation `_=>_`; support for brackets `` `_` `` (i.e., K's way of grouping); and the HOLE.  We are likely going to use the K brackets (grouping) more than needed in what follows; hopefully the new parser will be smart enough to not need all these explicit grouping, but we prefer to overuse the K brackets here because we want to thoroughly illustrate how they work.
@@ -86,6 +88,8 @@ KAST, which is an abbreviation for K Abstract Syntax Tree, is meant to represent
     syntax K ::= List{KItem}{"~>"}{".K"}              // generic
 
 The biggest change is that atomic values like tokens are now directly subsorted into `KItem`, rather than into `KLabel` and then applied to an empty list like it used to be.  There are only constant `KLabel`s and `KToken`s, and there is no other way to add more of these except by adding them as constants.  Some of the `KLabel`s can be tagged with the attribute `function`, but that changes nothing in what regards KORE parsing.  Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms (see below), functions are implicitly only allowed to take `KList`s and return `K` terms.
+
+* Brandon: this grammar should describe the heavyweight forms of labels and tokens
 
 ### Special `KLabel`s and `KToken`s Corresponding to Concrete Syntax
 
@@ -158,6 +162,8 @@ In the long run we want cells and configurations to be embedded into K the same 
     syntax Cell ::= "<" NAME OptionalTags ">" K "</" NAME ">"   // the two NAMEs should be the same
     syntax OptionalTags ::= List{NAME "=" String}{""}{""}
 
+* Brandon: We need to allow rewrites and bracketing as entries in a Cells
+
 ##Rewriting and HOLE
 
 For now, we believe that allowing rewrites only between terms of sort K should be sufficient:
@@ -175,6 +181,8 @@ A rewrite arrow `=>`, or a `requires`, or an `ensures` construct is not allowed 
 The `ensures` construct is typically useful to state constraints over fresh variables introduced by the right-hand-side of the rule.
 
 Note that *we do not want to add parentheses as a bracket in KORE*, because that can be in conflict with parenthesis constructs in the user defined syntax; we were not able to handle the syntax of Scheme, for example, before.
+
+* Brandon: HOLE should probably be a KItem like other variables, putting it here disallows freezing one item out of a KSequence as in `label(HOLE~>Rest)`
 
 ## K Brackets
 
