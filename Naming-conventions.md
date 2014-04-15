@@ -1,4 +1,77 @@
-### KAST
+### New terminology
+
+1. Outer
+
+    The first stage of the parser is now simple called **outer**.
+This includes the fixed grammar of modules, syntax definitions, etc,
+leaving out only the bodies of rule/context/configuration declaratiions,
+which are called "bubbles".
+
+1. Inner
+
+    Inner refers generically to the parser that parses the contents of the
+bubbles, e.g. when discussing how the outer parser determines where a bubble
+ends, and exactly what text is passed through to the inner parser.
+There are currently two choices for the inner parser:
+
+1. KAST
+
+    KAST is the new name for "KORE" and "KIL" (and probably others).
+KAST describes the fully labeled way of writing terms and rewrites which
+is independent of the object language of the definition.
+See the [[KAST Page|GeneriK,-KAST-and-KORE]] for more details.
+
+    Unqualified, KAST refers to the full version including variables,
+rewrites, cells, etc.
+Variants like rewrite-free terms for reading/printing configurations
+will be named with affixes, like "program KAST".
+
+    The KAST language is designed to be easily parseable with a variety
+of tools, to be usable for interfacing with other tools and programs.
+
+1. K or Concrete
+
+    The language including user syntax along with K stuff can be called simply K, or
+Concrete if saying just K would be too ambiguous with talking about the K tool
+or framework in general. We'll see how often we need one or the other.
+
+    This uses the version of user syntax which includes every production visible from
+the main semantics module, using the full autoincludes module. Attributes
+controlling exactly what to include are interpreted in "rule" mode.
+
+    Two other languages include the user syntax. Neither are useful as an
+inner parser
+
+1. Ground
+
+    The ground language is just like the K language, except it doesn't
+include variables or rewrites from the K stuff, and interprets attributes
+in "ground" mode.
+
+    This is available for providing a complete starting configuration
+for execution, because many language have identifiers which conflict
+with K variables. Tagging the Id token to be left out of the concrete
+parser avoids ambiguities there, including it in the ground parser and
+leaving out K variables makes writing starting configurations much more
+convenient.
+
+    Perhaps this language could be eliminated with another solution to
+the variable-vs-id problem.
+
+1. Program
+
+    The final language including user syntax is called Program,
+this language includes just the user syntax without any K
+stuff, for parsing files of exactly the desired object language.
+
+     The syntax is gathered starting from the main syntax module,
+uses the syntax version of the autoincludes module,
+and interpretes attributes in "program" mode.
+Also, List productions in the Program grammar
+use the empty production rather than `.ListName`
+for writing the empty list.
+
+### Modifiers
 
 KAST is the new KORE. We are doing away with "KORE" and "KIL" (and probably others) in favor of using KAST (or K) with a qualifier. The following table shows an *incomplete* set of possible combinations:
 
