@@ -29,6 +29,10 @@ will be named with affixes, like "program KAST".
     The KAST language is designed to be easily parseable with a variety
 of tools, to be usable for interfacing with other tools and programs.
 
+    KAST mostly means just the inner language, but we might say KAST
+for the outer syntax plus KAST taken together - especially when talking
+about a single parser implementation that does both parsing jobs at once.
+
 1. K or Concrete
 
     The language including user syntax along with K stuff can be called simply K, or
@@ -71,11 +75,65 @@ Also, List productions in the Program grammar
 use the empty production rather than `.ListName`
 for writing the empty list.
 
+* K stuff
+
+    "K stuff" is a technical term for variables, rewrites, cells, and the K bracket, taken together.
+These are the things included in a language to make it possible to write rules.
+
 ### Modifiers
 
-KAST is the new KORE. We are doing away with "KORE" and "KIL" (and probably others) in favor of using KAST (or K) with a qualifier. The following table shows an *incomplete* set of possible combinations:
+Several of the languages above may be used for a few purposes with slightly different restrictions.
+For example, a `--search` pattern is in the Concrete syntax, except it may not contain rewrites.
+Also, need to distinguish the specification from the implementation from text written
+in any of these language.
 
-("outer" | "inner" | "program") ("KAST" | "K" | \epsilon) ("parser", "file", "data structures", "grammar")
+Rather than inventing unrelated terms for each of these cases we'll use extra words.
+
+* syntax/grammar/language refer to the languages themselves
+* implementation/parser refer to an implementation or generated parser.
+Say "Concrete parser" rather than "K parser" for the Concrete parser,
+because K parser sounds too might like the new parser framework
+* "inner" and "outer" can modify the names of the inner languages,
+as "Outer Concrete" or "Inner KAST". "Inner" makes explicit the
+default interpretation that we are talking strictly about the
+inner language. "Outer" means to think of a combined language
+of the outer language and an inner language, especially in the
+context of discussing a single parser that parses both as
+a single operation.
+
+    Brandon: I think "Outer KAST" sounds a bit funny for the combined grammar.
+We already have "K file" and "KAST file", so I think we'll need the "Outer"
+only if we're actually talking about a single-phase parser that gets bubbles
+along with outer syntax, and for that I like "combined" better as a prefix.
+
+* "KAST file" means a K definition where all rules are written in KAST,
+and maybe with addition restrictions for fast and easy parsing when
+we use .kast files to cache the compiled version of library files.
+* "K file" means the usual K definition file, allowing the Concrete
+syntax to be used in rules. We'll have an attribute to request
+that particular rules be parsed with the KAST parser, so
+"K file" is preferred over "Concrete file".
+
+* variable-free / rewrite-free / etc. may be used to refer to subsets
+of the languages forbidding those features. ground is a synonym for
+variable-free and both almost certainly imply rewrite-free
+(unless in the context of some discussion where variable-free
+rewrite rules make sense).
+
+    Used as a prefix, program means leaving out all the K stuff -
+no variables, no sort annotations, no rewrites, no cells.
+Probably only "program KAST" makes sense, the Program language
+already doesn't include that stuff, and the other grammars
+incorporating user syntax exist specifically to allow some
+K stuff.
+
+* KAST implementation/classes/data structures refer to the Java
+classes the K implemenation actually uses.
+Other grammars are parsed into the same classes
+(perhaps passing through a different representation
+during paring). We used to call this KIL.
+Note these also include the classes for representing
+the outer syntax.
 
 ### Whiteboard concepts
 
@@ -91,11 +149,12 @@ Going over the list of things that need to be named ([center green on the whiteb
 3. KORE  | (GeneriK + KAST) => **KAST**
 <br/> KIL => **KAST data structures**
 
-4. Concrete (without prime) = user defined => **concrete program** | **program**
+4. Concrete (without prime) = user defined => **program**
 <br/> (simply a program)
-<br/> Concrete' = Concrete + K => **inner K** | **concrete inner K** (if you want to be very precise)
+<br/> Concrete' = Concrete + K => **K** | **Concrete**
 <br/> (a program with rewrite rules, etc, but without outer)
 <br/> *Cosmin: I went out on a limb here and got rid of "concrete" as necessary. As I understand, Concrete' is essentially the inner .K representation. I think in most cases it is clear from the context whether we're referring to concrete or not. When it is not, qualifying with KAST or concrete will solve the problem.*
+<br/> *Brandon: It's not really correct to say Concrete' = Concrete+K because we gather user syntax from different modules for the Concrete and Program parsers
 
 5. Full K = GeneriK + Concrete' => **K**
 
