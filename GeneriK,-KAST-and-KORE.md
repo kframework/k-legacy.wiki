@@ -62,6 +62,8 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
 
 The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
+* Brandon: We discussed attributes quite a bit. The most relevant conclusion is that because the basic parser is already implemented and works, we can implement and test KAST for most serialization purposes without needing to redesign the syntax. Second, we all like the idea of doing more structured parsing eventually. Dwight is currently cleaning up attribute-handling code, and will tell us next week what kind of parsing attributes currently do, so we'll have a more grounded idea. Third, we think Latex and everything can be handled just nicely just by adding `syntax Attribute ::= String | MarkdownString` to the above, so unstructured leaf nodes can be written as doublequoted or backticked strings. However, this will certainly require fixing all latex attributes, if only to add two backticks, and Dwight will have more information next week so we're not quite ready to propose this.
+
 ####Important Note
 
 The GeneriK parser should be as _simple_ and _efficient_ as possible.  It should not attempt to parse any K terms at all (except for taking into account the K brackets, explained below) and it should give very nice error messages.  The error messages will be, of course, language-independent; that's because the syntax of the defined language will not be known to the GeneriK parser.  Any other subsequent parsers for K will only be concerned with parsing the K term bubbles (possibly in parallel).
@@ -570,6 +572,12 @@ module META_K
   rule #down(#kseq(Ki:KItem,Kl:KList)) => #down(Ki:KItem) ~> #down(#kseq(Kl:KList))
 endmodule
 ```
+
+###Question:
+
+If we can use KAST for serialization between compiler passes, how does it preserve calculated information on AST nodes that later compiler passes might need?
+
+* Brandon: We agreed that any information can be expressed as attributes, but it's not clear what syntax could work, even if we don't try to provide the term-metadata syntax in the concrete syntax.
 
 # Old Things that May Still Be Useful
 
