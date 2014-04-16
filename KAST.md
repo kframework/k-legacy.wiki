@@ -1,14 +1,14 @@
 #Introduction
 
-This proposal is about the syntax of core K, which for simplicity we are going to call KORE.  Recall that K in its full generality requires a two-phase parser: one parsing the syntax declarations and generating a parser for the rules (or contexts, macros, etc.), and the other parsing the rules using the parser generated in phase one.  KORE is a fragment of K meant to be very easy to parse, eliminating the need for a two-phase parser.  From a user perspective, the difference between K and KORE is that instead of writing terms which need a concrete-syntax parser to parse, such as `A + B`, one writes terms using the KAST syntax, such as `_+_(A,B)` (or, to avoid ambiguities, `` `_+_`(A,B) ``, where `` `_` `` is the bracket of K; this is explained below).
+This proposal is about the syntax of KAST, which is the fragment of K where sentences only use K-style ASTs, that is, they do not use concrete syntax.  Recall that K in its full generality requires a two-phase parser: one parsing the syntax declarations and generating a parser for the rules (or contexts, macros, etc.), and the other parsing the rules using the parser generated in phase one.  KAST is a fragment of K meant to be very easy to parse, eliminating the need for a two-phase parser.  From a user perspective, the difference between K and KAST is that instead of writing terms which need a concrete-syntax parser to parse, such as `A + B`, one writes terms using the KAST syntax, such as `_+_(A,B)` (or, to avoid ambiguities, `` `_+_`(A,B) ``, where `` `_` `` is the bracket of K; this is explained below).
 
-The idea is that KORE should be nothing but a textual reflection of the KIL of a K definition, the same way the KAST of a program is nothing but a textual reflection of the KIL of that program.  We are going to have a trivial "loader" of a K definition in KORE format into KIL data-structures, which in principle is a parser, but a very simple one, infinitely simpler and faster than the current K parser.
+The idea is that KAST should be nothing but a textual reflection of the data-structure (a Java object) holding the K definition, the same way the KAST of a program is nothing but a textual reflection of the AST data-structure (also a Java object) of that program.  We are going to have a trivial "loader" of a K definition in KAST format, which in principle is a parser, but a very simple one, infinitely simpler and faster than the current K parser.
 
-There are LOTS of advantages for doing this.  I'll only mention the beautiful separation of concerns that we will achieve, where the complex K parser is completely separated out from the kompile tool, so both of them can then be designed and improved in isolation.  Further, I hope that the syntax of KORE will be simple enough that we will not need to change it as we change the support for parsing in K, so middle-end and back-end developers will not depend on other crazy syntactic tricks that we may apply to the front-end (e.g., sort inferencers, syntactic conventions for builtins like using `X |-> I` in cells, etc.).
+There are LOTS of advantages for doing this.  I'll only mention the beautiful separation of concerns that we will achieve, where the complex K parser is completely separated out from the kompile tool, so both of them can then be designed and improved in isolation.  Further, we hope that the syntax of KAST will be simple enough that we will not need to change it as we change the support for parsing in K, so middle-end and back-end developers will not depend on other crazy syntactic tricks that we may apply to the front-end (e.g., sort inferencers, syntactic conventions for builtins like using `X |-> I` in cells, etc.).
 
-#GeneriK
+# The Outer Syntax
 
-Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  Until we find a better name, we refer to this syntax as GeneriK.  For simplicity, we do not include the syntax for comments or for documentation, because these can be designed separately; in general, we assume usual many-line comments surrounded with `/*` and `*/`, and single-line comments starting with `//`, and allow them to appear anywhere in a definition; also, documentation is added by using `/*@` (for main text) or `/*!` (for preamble) instead of `/*`, and similarly `//@` or `//!` instead of `//`.  A parser for GeneriK would put all the K terms into "bubbles".  In what follows, I adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts, `List{Sort}{separator}` for non-empty `separator`-separated lists of elements of sort `Sort`, etc.:
+Let us start with the generic syntax of K, that is, the K syntax for defining language syntax and semantics which is independent upon the particular language that is being defined.  We refer to this syntax as the *outer* syntax.  For simplicity, we do not include the syntax for comments or for documentation, because these can be designed separately; in general, we assume usual many-line comments surrounded with `/*` and `*/`, and single-line comments starting with `//`, and allow them to appear anywhere in a definition; also, documentation is added by using `/*@` (for main text) or `/*!` (for preamble) instead of `/*`, and similarly `//@` or `//!` instead of `//`.  A parser for the outer syntax would put all the K terms into "bubbles".  In what follows, we adopt the K notation for defining syntax, extended with a few constructs which we may adopt in K, too, such as `Sort1 | Sort2` for on-the-fly disjunction of two sorts, `List{Sort}{separator}` for non-empty `separator`-separated lists of elements of sort `Sort`, etc.:
 
     syntax String ::= usual double-quoted strings
     syntax NAME ::= any sequences of characters; context may further restrict them
@@ -17,7 +17,7 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
                     but we prefer to keep it this way for now, so we can focus on naming conventions
                     (for modules, for files, for labels, etc.) later.
 
-    syntax K   // GeneriK does not care about the concrete or abstract syntax;
+    syntax K   // The outer syntax parser does not care about the concrete or abstract syntax;
                // all syntactic terms are parsed as K "bubbles" at this stage
 
     syntax Definition ::= Requires Modules
@@ -36,7 +36,7 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
                     | "syntax" Sort "::=" List{Production}{"|"}    // non-empty list
                     | "syntax" Sort "::=" SpecialProduction  OptionalAttributes
                                           // at most one allowed for a Sort
-                    // We should also keep the operator priority declarations in KORE; I'll
+                    // We should also keep the operator priority declarations in KAST; I'll
                     // add those as soon as we are done with the first round of the design.
     syntax Sort ::= NAME
     syntax Production ::= SymbolsOrToken OptionalAttributes
@@ -60,7 +60,7 @@ Let us start with the generic syntax of K, that is, the K syntax for defining la
     syntax Attribute ::= NAME AttributesOrNot
     syntax AttributesOrNot ::= "" | "(" Attributes ")"
 
-The K terms marked as "bubbles" by the GeneriK parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
+The K terms marked as "bubbles" by the outer KAST parser need to be further parsed with specialized parsers (e.g., the KORE parser, or the parser for Full K, etc.; see next).  Note that each such K term bubble appears in a construct that also allows optional attributes.  One of those attributes can, for example, state the specific parser to be used to parse the corresponding K term bubble (in case the default one, probably the one for Full K, generates ambiguities).
 
 * Brandon: We discussed attributes quite a bit. The most relevant conclusion is that because the basic parser is already implemented and works, we can implement and test KAST for most serialization purposes without needing to redesign the syntax. Second, we all like the idea of doing more structured parsing eventually. Dwight is currently cleaning up attribute-handling code, and will tell us next week what kind of parsing attributes currently do, so we'll have a more grounded idea. Third, we think Latex and everything can be handled just nicely just by adding `syntax Attribute ::= String | MarkdownString` to the above, so unstructured leaf nodes can be written as doublequoted or backticked strings. However, this will certainly require fixing all latex attributes, if only to add two backticks, and Dwight will have more information next week so we're not quite ready to propose this.
 
