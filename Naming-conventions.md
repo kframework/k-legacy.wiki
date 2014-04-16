@@ -2,7 +2,7 @@
 
 1. Outer
 
-    The first stage of the parser is now simple called **outer**.
+    The first stage of the parser is now simply called **outer**.
 This includes the fixed grammar of modules, syntax definitions, etc,
 leaving out only the bodies of rule/context/configuration declaratiions,
 which are called "bubbles".
