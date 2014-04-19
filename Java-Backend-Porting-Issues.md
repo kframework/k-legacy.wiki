@@ -51,6 +51,8 @@ A documentation is needed.
 
 It does not work when a label is shared in multiple productions where the productions have different arguments sorts and only part of them are function.
 
+This problem appears especially when you use builtin operators (labels) such as ```_in_```, ```_[_]```.
+
 For example,
 ```
 Cannot determine if the KLabel '_in_ is a function symbol because there are multiple productions associated with this KLabel: 
