@@ -1,12 +1,5 @@
 This page lists java backend porting issues.
 
-### New casting operators
-
-Although it is not directly related to the java backend, the recent version of K has introduced a new casting operators and broken the backward compatibility.
-
-Refer to the source code comments:
-https://github.com/kframework/k/blob/37b12a4d06098bc5331096038106109d720a3b43/src/javasources/KTool/src/org/kframework/kil/Cast.java#L19
-
 ### MINT module
 
 MINT module does not work at the
@@ -63,3 +56,12 @@ For example,
 Cannot determine if the KLabel '_in_ is a function symbol because there are multiple productions associated with this KLabel: 
 [Expression "in" Expression , K "in" MyBag , K "in" MyList , K "in" MySet ]
 ```
+
+====
+
+### New casting operators
+
+Although it is not directly related to the java backend, the recent version of K has introduced a new casting operators and broken the backward compatibility.
+
+Refer to the source code comments:
+https://github.com/kframework/k/blob/37b12a4d06098bc5331096038106109d720a3b43/src/javasources/KTool/src/org/kframework/kil/Cast.java#L19
