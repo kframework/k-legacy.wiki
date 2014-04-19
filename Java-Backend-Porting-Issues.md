@@ -58,6 +58,10 @@ For example,
 Cannot determine if the KLabel '_in_ is a function symbol because there are multiple productions associated with this KLabel: 
 [Expression "in" Expression , K "in" MyBag , K "in" MyList , K "in" MySet ]
 ```
+```
+Cannot determine if the KLabel '_[_] is a function symbol because there are multiple productions associated with this KLabel: 
+[Map "[" Map "]" , MemberExpression "[" Expressions "]" , CallExpression "[" Expressions "]" ]
+```
 
 ====
 
