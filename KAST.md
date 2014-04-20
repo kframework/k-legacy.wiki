@@ -18,6 +18,14 @@ object) of that program.  We are going to have a trivial "loader" of a textual K
 definition, which in principle is a parser, but a very simple one, much simpler
 and faster than the current K parser.
 
+* Dorel: Here we speak for the first time of Java classes (implementation). These 
+classes and their relation with KAST is clear for familiar with the current version
+of K, bur for a beginner it could be obscure.
+I think that KAST is defined independent of its implementation but having in mind an 
+OO (object-oriented) implementation such that syntactical constructs in KAST are in
+correspondence 1-1 with the classes from the implementation. It would be interesting 
+to see if we can make transparent this relationship (may be in a different document).
+
 There are LOTS of advantages for doing this.  For example, this gives us a convenient
 separation of concerns, where the complex K parser for concrete syntax is completely
 separated out from the kompile tool, so both of them can then be designed and improved
