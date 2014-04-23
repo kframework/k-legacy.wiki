@@ -63,6 +63,43 @@ Cannot determine if the KLabel '_[_] is a function symbol because there are mult
 [Map "[" Map "]" , MemberExpression "[" Expressions "]" , CallExpression "[" Expressions "]" ]
 ```
 
+### ```context``` and ```strict```
+
+It does not work with rules along with ```context``` or ```strict```.
+
+```
+Exception in thread "main" java.lang.ClassCastException: org.kframework.backend.java.kil.KItemProjection cannot be cast to org.kframework.backend.java.kil.KItem
+        at org.kframework.backend.java.indexing.IndexingPair.getIndex(IndexingPair.java:25)
+        at org.kframework.backend.java.indexing.IndexingPair.getIndexingPair(IndexingPair.java:58)
+        at org.kframework.backend.java.kil.Term$1.visit(Term.java:57)
+        at org.kframework.backend.java.kil.Cell.accept(Cell.java:115)
+        at org.kframework.backend.java.symbolic.BottomUpVisitor.visit(BottomUpVisitor.java:67)
+        at org.kframework.backend.java.kil.CellCollection.accept(CellCollection.java:164)
+        at org.kframework.backend.java.symbolic.BottomUpVisitor.visit(BottomUpVisitor.java:60)
+        at org.kframework.backend.java.kil.Term$1.visit(Term.java:59)
+        at org.kframework.backend.java.kil.Cell.accept(Cell.java:115)
+        at org.kframework.backend.java.symbolic.BottomUpVisitor.visit(BottomUpVisitor.java:67)
+        at org.kframework.backend.java.kil.CellCollection.accept(CellCollection.java:164)
+        at org.kframework.backend.java.symbolic.BottomUpVisitor.visit(BottomUpVisitor.java:60)
+        at org.kframework.backend.java.kil.Term$1.visit(Term.java:59)
+        at org.kframework.backend.java.kil.Cell.accept(Cell.java:115)
+        at org.kframework.backend.java.kil.Term.getIndexingPairs(Term.java:53)
+        at org.kframework.backend.java.kil.Rule.<init>(Rule.java:64)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transform(KILtoBackendJavaKILTransformer.java:665)
+        at org.kframework.kil.Rule.accept(Rule.java:78)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transform(KILtoBackendJavaKILTransformer.java:701)
+        at org.kframework.kil.Definition.accept(Definition.java:110)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transformDefinition(KILtoBackendJavaKILTransformer.java:103)
+        at org.kframework.backend.java.symbolic.JavaSymbolicBackend.lastStep(JavaSymbolicBackend.java:66)
+        at org.kframework.main.LastStep.compile(LastStep.java:21)
+        at org.kframework.main.LastStep.compile(LastStep.java:10)
+        at org.kframework.compile.utils.CompilerSteps.compile(CompilerSteps.java:42)
+        at org.kframework.kompile.KompileFrontEnd.genericCompile(KompileFrontEnd.java:180)
+        at org.kframework.kompile.KompileFrontEnd.kompile(KompileFrontEnd.java:146)
+        at org.kframework.kompile.KompileFrontEnd.main(KompileFrontEnd.java:72)
+        at org.kframework.main.Main.main(Main.java:48)
+```
+
 ====
 
 ### New casting operators
