@@ -38,6 +38,24 @@ Exception in thread "main" java.lang.AssertionError: Deep rewrites are currently
 
 Custom rules of determining sorts at runtime ```isSort``` does not work.
 
+```
+Exception in thread "main" java.lang.AssertionError: unexpected sort predicate rule: rule isBase(GeneratedFreshVar24:Primitive) => Bool(#"true") requires [] ensures []
+        at org.kframework.backend.java.kil.Rule.<init>(Rule.java:99)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transform(KILtoBackendJavaKILTransformer.java:665)
+        at org.kframework.kil.Rule.accept(Rule.java:78)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transform(KILtoBackendJavaKILTransformer.java:701)
+        at org.kframework.kil.Definition.accept(Definition.java:110)
+        at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transformDefinition(KILtoBackendJavaKILTransformer.java:103)
+        at org.kframework.backend.java.symbolic.JavaSymbolicBackend.lastStep(JavaSymbolicBackend.java:66)
+        at org.kframework.main.LastStep.compile(LastStep.java:21)
+        at org.kframework.main.LastStep.compile(LastStep.java:10)
+        at org.kframework.compile.utils.CompilerSteps.compile(CompilerSteps.java:42)
+        at org.kframework.kompile.KompileFrontEnd.genericCompile(KompileFrontEnd.java:180)
+        at org.kframework.kompile.KompileFrontEnd.kompile(KompileFrontEnd.java:146)
+        at org.kframework.kompile.KompileFrontEnd.main(KompileFrontEnd.java:72)
+        at org.kframework.main.Main.main(Main.java:48)
+```
+
 ### List, Map, Set, Bag
 
 These builtin data structures work differently between the
