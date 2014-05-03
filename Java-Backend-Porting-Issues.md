@@ -83,6 +83,31 @@ and
 branches.
 A documentation is needed.
 
+Change rules
+
+ * K
+  * K => KItem
+
+ * List
+  * List => MyList
+  * .List => .MyList
+  * ListItem(_) => MyListItem(_)
+  * syntax ListItem => syntax KItem
+    and use the wrapper MyListItem(_)
+
+ * Set
+  * Set => MySet
+  * .Set => .MySet
+  * SetItem(_) => MySetItem(_)
+
+ * Map
+  * Map => MyMap
+  * .Map => .MyMap
+  * _ |-> _ _ |-> _ => _ |-> _, _ |-> _
+
+
+
+
 ### Labels shared in multiple productions
 
 It does not work when a label is shared in multiple productions where the productions have different arguments sorts and only part of them are function.
