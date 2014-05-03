@@ -85,9 +85,6 @@ A documentation is needed.
 
 Change rules
 
- * K
-  * K => KItem
-
  * List
   * List => MyList
   * .List => .MyList
@@ -126,7 +123,7 @@ Cannot determine if the KLabel '_[_] is a function symbol because there are mult
 
 ### ```context``` and ```strict```
 
-It does not work with rules along with ```context``` or ```strict```.
+If it does not work with rules along with ```context``` or ```strict```, then change ```K``` to ```KItem```. In the Java backend, ```K``` only means that a list of ```KItem```s separated by ```~>```.
 
 ```
 Exception in thread "main" java.lang.ClassCastException: org.kframework.backend.java.kil.KItemProjection cannot be cast to org.kframework.backend.java.kil.KItem
