@@ -78,6 +78,7 @@ You should try to determine whether or not your fork contains changes that your 
 
 ## Checking out someone else's branch
 
+0. Run `git fetch upstream` to ensure that you have downloaded the latest version of the remote branch to your local repository.
 1. Run `git checkout <branch_name>` to check out the branch. Pay attention to whether it says it is tracking upstream or origin.
 2. If it says it is tracking origin, you may be out of date against the main repository, so you should run `git pull --rebase upstream/<branch_name>`.
 3. If it says it is tracking upstream, this is the first time you have checked out this branch, and you need to push it to your fork. Run `git push -u origin <branch_name>`.
