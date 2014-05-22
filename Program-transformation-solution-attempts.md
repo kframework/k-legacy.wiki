@@ -24,9 +24,9 @@ Could we make a parallel between "stuck" and "failed". Could we see a computatio
 Something along the lines of the following (partial) implementation for `all`:
 
 ```
-rule <k> T(C1 R) => C1 ~> T(HOLE(C1) R) </k> <m> all(S) => S ~> all(S) ...</m>
-rule STUCK <k> _ ~> T(HOLE(C1) R) => T(C1 R) </k> <m> S ~> all(S) => false ...</m>
-rule <k> T(R) </k> <m> S ~> all(S) => true</m> if isResult(R)
+rule <k> T(C1 R) => C1 ~> T(HOLE(C1) R) </k> <s> all(S) => S ~> all(S) ...</s>
+rule STUCK <k> _ ~> T(HOLE(C1) R) => T(C1 R) </k> <s> S ~> all(S) => false ...</s>
+rule <k> T(R) </k> <s> S ~> all(S) => true</s> if isResult(R)
 ```
 
 Assuming `T` is AC.
@@ -40,35 +40,35 @@ Now, slowly through the operators:
 Assuming that when no rule can be applied, the engine adds a cell `<blocked/>`. We also have the rule: 
 
 ```
-rule <blocked/> <m> X => false ...</m>
+rule <blocked/> <s> X => false ...</s>
 ```
 
 ### `<*`
 
 ```
-rule <m> A <* B => A ~> HOLE <* B ...</m> <k> X => X ~> SNAPSHOT(X) ... </k>
-rule <m> true <* B => B ...</m>
-rule <m> false <* B => false ...</m>
-rule <m> true ~> HOLE <* B => true <* B ...</m> <k> X ~> SNAPSHOT(_) => X ...</k>
-rule <m> false ~> HOLE <* B => true <* B ...</m> <k> _ ~> SNAPSHOT(X) => X ...</k>
+rule <s> A <* B => A ~> HOLE <* B ...</s> <k> X => X ~> SNAPSHOT(X) ... </k>
+rule <s> true <* B => B ...</s>
+rule <s> false <* B => false ...</s>
+rule <s> true ~> HOLE <* B => true <* B ...</s> <k> X ~> SNAPSHOT(_) => X ...</k>
+rule <s> false ~> HOLE <* B => true <* B ...</s> <k> _ ~> SNAPSHOT(X) => X ...</k>
 ```
 
 ### `<+`
 
 ```
-rule <m> A <+ B => A ~> HOLE <+ B ...</m>
-rule <m> false <+ B => B ...</m>
-rule <m> true <+ B => true ...</m>
-rule <m> true ~> HOLE <+ B => true <* B ...</m> <k> X ~> SNAPSHOT(_) => X ...</k>
-rule <m> false ~> HOLE <+ B => true <* B ...</m> <k> _ ~> SNAPSHOT(X) => X ...</k>
+rule <s> A <+ B => A ~> HOLE <+ B ...</s>
+rule <s> false <+ B => B ...</s>
+rule <s> true <+ B => true ...</s>
+rule <s> true ~> HOLE <+ B => true <* B ...</s> <k> X ~> SNAPSHOT(_) => X ...</k>
+rule <s> false ~> HOLE <+ B => true <* B ...</s> <k> _ ~> SNAPSHOT(X) => X ...</k>
 ```
 
 ### `child`
 
 ```
-rule <m> child(A) => A ~> child(HOLE) ...</m> <k> O(X) => X ~> O(HOLE(X)) ...</k>
-rule <m> true ~> child(HOLE) => true ...</m> <k> X ~> O(HOLE(_)) => O(XRes) ...</k>
-rule <m> false ~> child(HOLE) => false ...</m> <k> _ ~> O(HOLE(X)) => O(X) ...</k>
+rule <s> child(A) => A ~> child(HOLE) ...</s> <k> O(X) => X ~> O(HOLE(X)) ...</k>
+rule <s> true ~> child(HOLE) => true ...</s> <k> X ~> O(HOLE(_)) => O(XRes) ...</k>
+rule <s> false ~> child(HOLE) => false ...</s> <k> _ ~> O(HOLE(X)) => O(X) ...</k>
 ```
 
 # Solution attempt 2
@@ -79,45 +79,45 @@ When the computation cannot proceed anymore, a `<blocked/>` marker cell is added
 
 To integrate this with rules, we have a rule that marks the blocked cell:
 
-`rule <blocked/> <m> E => false ...</m>`
+`rule <blocked/> <s> E => false ...</s>`
 
 ### Builtin cooling rules
 ```
-rule <m> true ~> S => S[true/HOLE] ...</m> <k> X ~> E => E[X/HOLE(_)] </k>
-rule <m> false ~> S => S[false/HOLE] ...</m> <k> _ ~> E => E[X/HOLE(X)] </k>
+rule <s> true ~> S => S[true/HOLE] ...</s> <k> X ~> E => E[X/HOLE(_)] </k>
+rule <s> false ~> S => S[false/HOLE] ...</s> <k> _ ~> E => E[X/HOLE(X)] </k>
 ```
 
 ### `if`
 
 ```
- rule <m> if C then A else B => C ~> if HOLE then A else B ...</m> <k> X => X ~> HOLE(X) ...</k>
- rule <m> if true then A else B => A ...</m> 
- rule <m> if false then A else B => B ...</m> <k> _ ~> HOLE(X) => X ~> HOLE(X) ...</k>
+ rule <s> if C then A else B => C ~> if HOLE then A else B ...</s> <k> X => X ~> HOLE(X) ...</k>
+ rule <s> if true then A else B => A ...</s> 
+ rule <s> if false then A else B => B ...</s> <k> _ ~> HOLE(X) => X ~> HOLE(X) ...</k>
 ```
 
 ### `<+`
 
-`rule <m> A <+ B => if A then true else B ... </m> `
+`rule <s> A <+ B => if A then true else B ... </s> `
 
 ### `<*`
 
-`rule <m> A <* B => if A then B else false ... </m> `
+`rule <s> A <* B => if A then B else false ... </s> `
 
 ### `+`
 
-`rule <m> A + B => A <+ B ...</m>`
+`rule <s> A + B => A <+ B ...</s>`
 
 ### `strict`
 
-`rule <m> strict(1, A) => A ...</m> <k> E(Y ...) => Y ~> E(HOLE(Y), ...)`
+`rule <s> strict(1, A) => A ...</s> <k> E(Y ...) => Y ~> E(HOLE(Y), ...)`
   
 ### `repeat`
 
-`rule <m> repeat(A) => if A then repeat(A) else true </m>`
+`rule <s> repeat(A) => if A then repeat(A) else true </s>`
 
 ### `bottomup`
 
-`rule <m> bottomup(A) => A ~> bottomup(A)  ... </m> <k> E(S:KList A) => A ~> E(S:KList) ... </k>`
+`rule <s> bottomup(A) => A ~> bottomup(A)  ... </s> <k> E(S:KList A) => A ~> E(S:KList) ... </k>`
 to which we have to add a way of tracking that we've heated each subterm of E
 
 # To figure out
