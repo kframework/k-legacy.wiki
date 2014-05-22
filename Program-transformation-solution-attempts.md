@@ -77,7 +77,8 @@ rule <m> false ~> child(HOLE) => false ...</m> <k> _ ~> O(HOLE(X)) => O(X) ...</
 
 When the computation cannot proceed anymore, a `<blocked/>` marker cell is added.
 
-To integrate this with rules, we have a rule that marks the blocked cell.
+To integrate this with rules, we have a rule that marks the blocked cell:
+
 `rule <blocked/> <m> E => false ...</m>`
 
 ### Builtin cooling rules
