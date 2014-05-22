@@ -114,3 +114,13 @@ rule <m> false ~> S => S[false/HOLE] ...</m> <k> _ ~> E => E[X/HOLE(X)] </k>
 ### `repeat`
 
 `rule <m> repeat(A) => if A then repeat(A) else true </m>`
+
+### `bottomup`
+
+`rule <m> bottomup(A) => A ~> bottomup(A)  ... </m> <k> E(S:KList A) => A ~> E(S:KList) ... </k>`
+to which we have to add a way of tracking that we've heated each subterm of E
+
+# To figure out
+
+ - can I (currently) match on a variable which is a KLabel?
+ - can I iterate of the elements of a KList ? 
