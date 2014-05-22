@@ -90,9 +90,9 @@ rule <m> false ~> S => S[false/HOLE] ...</m> <k> _ ~> E => E[X/HOLE(X)] </k>
 ### `if`
 
 ```
-rule <m> if C then A else B => C ~> if HOLE then A else B ...</m> <k> X => X ~> HOLE(X) ...</k>
-rule <m> if true then A else B => A ...</m> 
-rule <m> if false then A else B => B ...</m> <k> _ ~> HOLE(X) => X ~> HOLE(X) ...</k>
+ rule <m> if C then A else B => C ~> if HOLE then A else B ...</m> <k> X => X ~> HOLE(X) ...</k>
+ rule <m> if true then A else B => A ...</m> 
+ rule <m> if false then A else B => B ...</m> <k> _ ~> HOLE(X) => X ~> HOLE(X) ...</k>
 ```
 
 ### `<+`
