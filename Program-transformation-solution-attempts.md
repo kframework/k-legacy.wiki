@@ -73,15 +73,19 @@ rule <s> false ~> child(HOLE) => false ...</s> <k> _ ~> O(HOLE(X)) => O(X) ...</
 
 # Solution attempt 2
 
+The ideea is to have the strategy expression "evaluated" like any other expression in a language. The strategy expression to evaluate lives in the `<s>` cell, which is a k-like cell with some special heating/cooling rules.
+
 ### `<blocked/>`
+
+We get rid of the `else` on rules and replace it with a very simple `<blocked/>` marker which works as following:
 
 When the computation cannot proceed anymore, a `<blocked/>` marker cell is added.
 
-To integrate this with rules, we have a rule that marks the blocked cell:
+The following rules interprets the `<blocked/>` marker in the context of the strategy language:
 
 `rule <blocked/> <s> E => false ...</s>`
 
-where `<s>` is a k-like cell containing the strategy expression.
+I exemplify this for a strategy language where `true` means the strategy succeeded, and `false` means it failed. We could have other encoding if we wanted to.
 
 ### Builtin cooling rules
 ```
@@ -91,16 +95,16 @@ rule <s> false ~> S => S[false/HOLE] ...</s> <k> _ ~> E => E[X/HOLE(X)] </k>
 
 Notice that the `HOLE` now saves the current state of the expression. 
 
-The heating cooling rules are generic and assume a `E[X/HOLE(X)]` replacement which I don't think k currently supports. We can overcome this by either implementing this feature, or generating cooling rules for each production.
+Also, the heating cooling rules are generic and assume a `E[X/HOLE(X)]` replacement which I don't think k currently supports. We can overcome this by either implementing this feature, or generating cooling rules for each production.
 
 ### `if`
 
-List in a normal programming language, this is the essential building block for the strategy language.
+List in a normal programming language, `if` is the essential building block in the strategy language.
 
 ```
  rule <s> if C then A else B => C ~> if HOLE then A else B ...</s> <k> X => X ~> HOLE(X) ...</k>
- rule <s> if true then A else B => A ...</s> 
- rule <s> if false then A else B => B ...</s> <k> _ ~> HOLE(X) => X ~> HOLE(X) ...</k>
+ rule <s> if true then A else B => A ...</s> <k> X => X ~> HOLE(X) ...</k>
+ rule <s> if false then A else B => B ...</s> <k> X => X ~> HOLE(X) ...</k>
 ```
 
 ### `<+`
@@ -126,7 +130,7 @@ List in a normal programming language, this is the essential building block for 
 
 An attempt to express the strictness annotation in our strategy language. 
 
-Yhe rule which is a bit stranger, but should cover heating, with cooling solved by the strategy cooling (actually, we will need a special version of cooling strategies above cooling that check for `isResult`)
+Yhe rule which is a bit stranger, but should cover heating, with cooling solved by the strategy cooling (actually, we will need a special version of cooling strategies above cooling that check for `isResult(E)`)
 
 `rule <s> A => HOLE(A) ...</s> <k> E(Y R) => Y ~> E(HOLE(Y) R) ... </k> if strict(1,E)`
 
@@ -145,6 +149,11 @@ This is a bit vague, but something along these lines should do it:
 `rule <s> bottomup(A) => bottomup(A) ~> HOLE + bottomup(A)  ... </s> <k> E(S:KList A) => A ~> E(S:KList with a HOLE) ... </k>`
 
 `rule <s> bottomup(A) => A ... </s> <k> E(no subterms) => E </k>`
+
+### `anywhere`
+
+one possible implementation is
+`rule <s> anywhere(A) => repeat(bottomup(A)) </s>`
 
 # To figure out
 
