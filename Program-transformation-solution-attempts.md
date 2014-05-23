@@ -155,6 +155,10 @@ This is a bit vague, but something along these lines should do it:
 one possible implementation is
 `rule <s> anywhere(A) => repeat(bottomup(A)) </s>`
 
+## Problems
+
+ - `x[y+2] = z + 3` needs matching on two k elements
+
 # To figure out
 
  - can I (currently) match on a variable which is a KLabel?
