@@ -105,20 +105,26 @@ rule <s> false ~> S => S[false/HOLE] ...</s> <k> _ ~> E => E[X/HOLE(X)] </k>
 
 ### `+`
 
-`rule <s> A + B => A <+ B ...</s>`
+`rule <s> A + B => if A then true else B ...</s>`
+`rule <s> A + B => if B then true else A ...</s>`
 
 ### `strict`
 
-`rule <s> strict(1, A) => A ...</s> <k> E(Y ...) => Y ~> E(HOLE(Y), ...)`
-  
+A rule which is a bit stranger, but should cover heating with cooling solved by the strategy cooling (actually, we may need a special version of strategy cooling that checks for `isResult`)
+
+`rule <s> A => HOLE(A) ...</s> <k> E(Y R) => Y ~> E(HOLE(Y) R) ... </k> if strict(1,E)`
+
 ### `repeat`
 
 `rule <s> repeat(A) => if A then repeat(A) else true </s>`
 
 ### `bottomup`
 
-`rule <s> bottomup(A) => A ~> bottomup(A)  ... </s> <k> E(S:KList A) => A ~> E(S:KList) ... </k>`
-to which we have to add a way of tracking that we've heated each subterm of E
+This is a bit vague, but something along these lines should do it:
+
+`rule <s> bottomup(A) => bottomup(A) ~> HOLE + bottomup(A)  ... </s> <k> E(S:KList A) => A ~> E(S:KList with a HOLE) ... </k>`
+
+`rule <s> bottomup(A) => A ... </s> <k> E(no subterms) => E </k>`
 
 # To figure out
 
