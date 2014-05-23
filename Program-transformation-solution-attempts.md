@@ -81,13 +81,21 @@ To integrate this with rules, we have a rule that marks the blocked cell:
 
 `rule <blocked/> <s> E => false ...</s>`
 
+where `<s>` is a k-like cell containing the strategy expression.
+
 ### Builtin cooling rules
 ```
 rule <s> true ~> S => S[true/HOLE] ...</s> <k> X ~> E => E[X/HOLE(_)] </k>
 rule <s> false ~> S => S[false/HOLE] ...</s> <k> _ ~> E => E[X/HOLE(X)] </k>
 ```
 
+Notice that the `HOLE` now saves the current state of the expression. 
+
+The heating cooling rules are generic and assume a `E[X/HOLE(X)]` replacement which I don't think k currently supports. We can overcome this by either implementing this feature, or generating cooling rules for each production.
+
 ### `if`
+
+List in a normal programming language, this is the essential building block for the strategy language.
 
 ```
  rule <s> if C then A else B => C ~> if HOLE then A else B ...</s> <k> X => X ~> HOLE(X) ...</k>
@@ -97,28 +105,40 @@ rule <s> false ~> S => S[false/HOLE] ...</s> <k> _ ~> E => E[X/HOLE(X)] </k>
 
 ### `<+`
 
+"or" with a short circuit.
+
 `rule <s> A <+ B => if A then true else B ... </s> `
 
 ### `<*`
 
+"and" with a short circuit.
+
 `rule <s> A <* B => if A then B else false ... </s> `
 
 ### `+`
+
+"or" without the short circuit.
 
 `rule <s> A + B => if A then true else B ...</s>`
 `rule <s> A + B => if B then true else A ...</s>`
 
 ### `strict`
 
-A rule which is a bit stranger, but should cover heating with cooling solved by the strategy cooling (actually, we may need a special version of strategy cooling that checks for `isResult`)
+An attempt to express the strictness annotation in our strategy language. 
+
+Yhe rule which is a bit stranger, but should cover heating, with cooling solved by the strategy cooling (actually, we will need a special version of cooling strategies above cooling that check for `isResult`)
 
 `rule <s> A => HOLE(A) ...</s> <k> E(Y R) => Y ~> E(HOLE(Y) R) ... </k> if strict(1,E)`
 
 ### `repeat`
 
-`rule <s> repeat(A) => if A then repeat(A) else true </s>`
+repeat until failure. On failure of `A`, return the result (i.e. the overall strategy succeeds).
+
+`rule <s> repeat(A) => if A then repeat(A) else true  ...</s>`
 
 ### `bottomup`
+
+This applies `A` to the entire tree, in a bottom-up postfix fashion.
 
 This is a bit vague, but something along these lines should do it:
 
