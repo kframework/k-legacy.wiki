@@ -1,5 +1,3 @@
-# KTest Design
-
 ```ktest``` is a regression test tool for K framework. Starting from a JUnit test, ```ktest``` has evolved with supporting various additional features that is required to test K tools effectively. Recently ```ktest``` is facing with various additional requirements as it is becoming more widely used. Here we will collect the additional requirements and discuss their implementation design.
 
 ## Increasing flexibility of ```ktest```
