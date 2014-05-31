@@ -2,7 +2,7 @@
 
 ## Increasing flexibility of ```ktest```
 
-Currently, ```ktest``` is only able to run ```kompile``` and ```krun``` with a pre-defined order. We need to run other K tools such as ```kast``` (Issue #396) and even ```ktest```. Furthermore, we will need to run arbitrary processes such as various combinations of K tools (Issue #392), or ones beyond K tools.
+Currently, ```ktest``` is only able to run ```kompile``` and ```krun``` with a pre-defined order. We need to run other K tools such as ```kast``` (Issue #396) and even ```ktest``` (Issue #533). Furthermore, we will need to run arbitrary processes such as various combinations of K tools (Issue #392), or ones beyond K tools.
 
 ## User interface
 
