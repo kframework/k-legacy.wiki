@@ -644,6 +644,25 @@ Note that such an extension is only allowed in ```more-programs``` and ```more-r
 Of course, I admit that this design is not consistent in some sense, although it is our best at that moment. It will be great if you suggest a more general and simpler design.
 
 
+## KTest: Internals
+
+ktest is much more complex than your quick description.  The program options are necessary to everybody who writes non-trivial definitions, not only to the adventurous.  And so is the capability to exclude things.  And the programs and results can be multiple folders, not only one.  The `directory` and the `programs`/`results` have different meaning and semantics, they should never be put into the same category.  K definitions change, evolve, while the programs and their outputs stay mostly the same; sometimes they change, too, which is why you want to have the capability to override them, too.  But most of the time they don't.  For example, you have lots of programs and tests for n language features.  Now you add feature number n+1.  You want to reuse all the previous programs and their outputs, but with a different language definition.
+
+The semantics of a ktest config file config.xml is the following pair:
+```
+[[config.xml]] = ( { (p1,i1,o1), (p2,i2,o2), ..., (pn,in,on) }, lang.k )
+```
+The first element is a set of triples (program,input,output), namely the actual tests to be performed against a K definition.  The second argument is the actual definition.  Based on this domain, we can give semantics to all ktest's constructs.  For example, `[[include config.xml]]` adds to the semantics of the current configuration file all the triples (program,input,output) from the semantics of config.xml, but ignores the definition of config.xml, because we want to test the current definition not the old one.  Other constructs, like `more-programs`, `exclude`, `programs`, etc., allow you to modify the set of triples (program,input,output) in a compact way.  This was derived by handling tens of definitions and exercises.
+
+So:
+ 1. You did not give me any argument for changing the design of ktest.  Since a design already exists and satisfies the current needs (modulo bugs in the implementation, which need to be fixed), if you want to change it you cannot just discard it and propose something new from scratch without giving us solid evidence that you are aware of what the current design does, to the last detail, not only in principle.  Even better, provide a prototype for an alternative.
+ 2. I still believe that you do not understand all the desired uses of the tool.  I re-insist that you should look at all the examples in both the tutorial and the `k-exercises` repository (https://github.com/kframework/k-exercises); if you don't have access to that, let me know and I will give you access to it.  It is NOT one particular use scenario of ktest; it is a lot of uses, which essentially led to the design of the tool.
+ 3. It is hard to believe that existing tools will give us precisely what we need.  If what you had in mind was a different way to implement ktest, then I can accept that, because for me the implementation is much more minor than the design.  However, that should not create any dependencies for our users, they should only need Java (not even javac).
+ 4. We may want an additional include tag, maybe `import`, which would include also the definition, not only the programs/inputs/outputs.  A couple of people I talked to thought that was the meaning of `include`.  Having two different ways to import tests will at least make them reflect on the difference between the two and hopefully choose the right one for their needs.
+
+
+
+
 ## File read/write
 
 If you want to write something to a file at once,  you can go with
