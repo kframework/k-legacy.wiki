@@ -633,6 +633,16 @@ You can also skip multiple steps by enumerating them as follows:
   />
 ```
 
+## KTest: Overriding options
+
+All of kompile/krun options such as ```<kompile-option>```, ```<all-programs>```, ```<program>``` elements in ```<include>``` overwrite the included counterparts. That is, this behavior is not a bug but a design.
+
+The rational of this design is that it will be too difficult for users to keep track of all those options when we allow them to be extended. It would be much tricker when some of extended options are conflicted with the previous ones. In that case, we will need a way to describe how to resolve those conflict, which will make ktest much more complex.
+
+Note that such an extension is only allowed in ```more-programs``` and ```more-results``` which extend the previous ```programs``` and ```results``` attributes. They cannot have a conflict, because it only add the ```more-programs/results``` to the previous ```programs/results```.
+
+Of course, I admit that this design is not consistent in some sense, although it is our best at that moment. It will be great if you suggest a more general and simpler design.
+
 
 ## File read/write
 
