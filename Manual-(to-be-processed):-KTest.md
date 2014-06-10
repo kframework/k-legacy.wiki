@@ -657,3 +657,11 @@ The first element is a set of triples (program,input,output), namely the actual 
 We may want an additional include tag, maybe `import`, which would include also the definition, not only the programs/inputs/outputs.  A couple of people I talked to thought that was the meaning of `include`.  Having two different ways to import tests will at least make them reflect on the difference between the two and hopefully choose the right one for their needs.
 
 
+## KTest: ```exclude``` attribute
+
+```exclude = ""``` actually means excluding EVERYTHING.
+
+`exclude` is simply a pattern that is searched in full file paths.
+The `exclude` string it's not a glob or regex pattern, it's just a character string.
+
+Since there was also someone else confused by this, I think it's a good idea to either change this behavior or improve help message.
