@@ -4,6 +4,10 @@
 
 Currently, ```ktest``` is only able to run ```kompile``` and ```krun``` with a pre-defined order. We need to run other K tools such as ```kast``` (Issue #396) and even ```ktest``` (Issue #533). Furthermore, we will need to run arbitrary processes such as various combinations of K tools (Issue #392), or ones beyond K tools.
 
+We may want to have an additional `include` tag, which includes also the directory, not only the programs and results.
+https://github.com/kframework/k/issues/533#issuecomment-45608188
+
+
 ## User interface
 
 Currently, ```ktest``` takes a configuration XML file as a input, and outcomes a stdout/stderr message and a JUnit report XML file.
