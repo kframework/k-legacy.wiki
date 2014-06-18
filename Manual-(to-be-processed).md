@@ -371,3 +371,18 @@ Second, The Identifier sort "CId" is a subsort of a lot of sorts.
 Third, I have two groups of expressions which belong to two different sorts, and they have common operators.
 
 Fourth, I have a sort "C", such that "CId" is a subsort of it and there is another Sort "TypeSpecifier" which is a subsort of "C" and it has some operators which will not be used in anywhere in the context.
+
+
+## krun in java backend to distinguish cat option for parser with default option
+
+When I run c semantics with command:
+```
+krun -cOPTIONS="(SetItem(NOLINK) .Set)" -cOBJ1=".Bag" -cOBJ2=".Bag"  -d c11-translation-kompiled ctype.c11-translation
+```
+
+It works fine in some small programs, however if I run command:
+```
+krun -cOPTIONS="(SetItem(NOLINK) .Set)" -cOBJ1=".Bag" -cOBJ2=".Bag" --parser "kast --parser ground"  --parser="cat" -d c11-translation-kompiled ctype.c11-translation
+```
+
+The java backend krun will complain. Something must be wrong here.
