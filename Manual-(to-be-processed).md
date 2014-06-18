@@ -362,3 +362,12 @@ module C-LTLMC
 
 endmodule
 ```
+
+
+The key feature to cause this non-termination is as follow: First, I have a sort named "CProp" and have subsort "ValueProp". There are two functions under the subsort "ValueProp", which are very similar.
+
+Second, The Identifier sort "CId" is a subsort of a lot of sorts.
+
+Third, I have two groups of expressions which belong to two different sorts, and they have common operators.
+
+Fourth, I have a sort "C", such that "CId" is a subsort of it and there is another Sort "TypeSpecifier" which is a subsort of "C" and it has some operators which will not be used in anywhere in the context.
