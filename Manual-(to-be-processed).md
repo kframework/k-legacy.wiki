@@ -169,7 +169,7 @@ An additional way to reject unwanted parses, is to write:
 ```
 This will reject "." only from the Float category. It will not affect other sorts.
 
-## Java backend non-termination:
+## Java backend non-termination Behavior
 
 When I kompile these three sets of rules, the java backend will result in non-termination:
 ```
