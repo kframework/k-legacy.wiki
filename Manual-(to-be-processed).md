@@ -172,6 +172,8 @@ This will reject "." only from the Float category. It will not affect other sort
 ## Java backend non-termination Behavior
 
 When I kompile these three sets of rules, the java backend will result in non-termination:
+
+non-termination due to sorts:
 ```
 module C-LTLMC
 
@@ -363,6 +365,46 @@ module C-LTLMC
 endmodule
 ```
 
+non-termination due to macros:
+```
+module C-SYNTAX
+
+     syntax C ::= CId
+     syntax CId ::= "#NoName" // new
+     syntax Expression ::= "*" K [prec(22)]
+                         > K "+" K [prec(33), left]
+     syntax Expression ::= CId
+
+     syntax Expression ::= K "[" K "]"
+     syntax Expression ::= K "." CId
+     syntax Expression ::= K "->" CId
+
+     rule K:K -> F:CId => (* K) . F [macro, structural]
+     rule E1:K[E2:K] => *(E1 + E2) 
+          [macro, structural]
+endmodule
+
+module C-LTLMC
+     imports C-SYNTAX
+     syntax ValueProp ::= Int  
+
+     syntax CProp ::= ValueProp | CId 
+                    | "*" CProp
+                    > CProp "[" CProp "]"
+                    | CProp "." CId
+                    | CProp "->" CId
+                    > CProp "+" CProp [left]
+
+     syntax Prop ::= CProp 
+
+     syntax ValueProp ::= ltlRVal(Bag, Prop) [function]
+
+     rule ltlRVal(_, V:ValueProp) => V
+
+     rule ltlRVal(B:Bag, L:CProp[R:CProp])
+          => ltlRVal(B, * (L + R))
+endmodule
+```
 
 The key feature to cause this non-termination is as follow: First, I have a sort named "CProp" and have subsort "ValueProp". There are two functions under the subsort "ValueProp", which are very similar.
 
