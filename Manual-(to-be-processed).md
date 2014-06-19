@@ -427,4 +427,31 @@ It works fine in some small programs, however if I run command:
 krun -cOPTIONS="(SetItem(NOLINK) .Set)" -cOBJ1=".Bag" -cOBJ2=".Bag" --parser "kast --parser ground"  --parser="cat" -d c11-translation-kompiled ctype.c11-translation
 ```
 
-The java backend krun will complain. Something must be wrong here.
+The java backend krun will complain. Something must be wrong here. The output is like:
+```
+Exception in thread "main" java.lang.ClassCastException: org.kframework.kil.BackendTerm cannot be cast to org.kframework.backend.java.kil.Term
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:240)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:78)
+    at org.kframework.kil.KSequence.accept(KSequence.java:46)
+    at org.kframework.kil.AbstractVisitor.visitNode(AbstractVisitor.java:92)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:279)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:78)
+    at org.kframework.kil.Cell.accept(Cell.java:287)
+    at org.kframework.kil.AbstractVisitor.visitNode(AbstractVisitor.java:92)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:326)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:78)
+    at org.kframework.kil.Bag.accept(Bag.java:69)
+    at org.kframework.kil.AbstractVisitor.visitNode(AbstractVisitor.java:92)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:269)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.visit(KILtoBackendJavaKILTransformer.java:78)
+    at org.kframework.kil.Cell.accept(Cell.java:287)
+    at org.kframework.kil.AbstractVisitor.visitNode(AbstractVisitor.java:92)
+    at org.kframework.backend.java.symbolic.KILtoBackendJavaKILTransformer.transformTerm(KILtoBackendJavaKILTransformer.java:134)
+    at org.kframework.backend.java.kil.Term.of(Term.java:50)
+    at org.kframework.backend.java.symbolic.JavaSymbolicKRun.javaKILRun(JavaSymbolicKRun.java:96)
+    at org.kframework.backend.java.symbolic.JavaSymbolicKRun.internalRun(JavaSymbolicKRun.java:81)
+    at org.kframework.backend.java.symbolic.JavaSymbolicKRun.run(JavaSymbolicKRun.java:76)
+    at org.kframework.krun.Main.normalExecution(Main.java:372)
+    at org.kframework.krun.Main.execute_Krun(Main.java:1454)
+    at org.kframework.main.Main.main(Main.java:64)
+```
