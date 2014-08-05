@@ -10,6 +10,8 @@
 9. There shall be one outer type per file, named the same as the filename.
 10. Text files shall end in a new line character.
 
+Some suggestions for automatically handling the whitespace issues are gathered at [[Whitespace Tips.]]
+
 # Code Structure
 2. Code should not follow the pattern `if (something) { return true; } else { return false; }` or other similar patterns.
 3. Comparison of a String literal to a String object reference should follow the pattern `"foo".equals(bar);`
