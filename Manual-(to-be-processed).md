@@ -157,7 +157,7 @@ Example:
 ```
 
 Because "return" can match the regular expression of Id, it may produce ambiguities. The solution is to say that "return" is not allowed to parse as an Id.
-There might be cases when the default behaviour is not wanted. It can be simply be overridden by declaring another time the desired production:
+There might be cases when the default behavior is not wanted. It can be simply be overridden by declaring another time the desired production:
 ```
     Id ::= "return"
 ```
@@ -168,6 +168,11 @@ An additional way to reject unwanted parses, is to write:
     Float ::= "." [reject]
 ```
 This will reject "." only from the Float category. It will not affect other sorts.
+The default behavior can however be overridden by adding the attribute 'noAutoReject' to a token declaration:
+```
+    Bubble ::= Token{~[\n\r\t]+} [noAutoReject]
+```
+This will no longer reject the terminals in the definition, and the user will have to reject the desired keywords, manually.
 
 ## Java backend non-termination Behavior
 
