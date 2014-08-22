@@ -460,3 +460,15 @@ Exception in thread "main" java.lang.ClassCastException: org.kframework.kil.Back
     at org.kframework.krun.Main.execute_Krun(Main.java:1454)
     at org.kframework.main.Main.main(Main.java:64)
 ```
+
+## Conversion between tokens and strings
+
+You can use #tokenToString and #parseToken, built-in functions for conversion between tokens and strings. For example,
+
+syntax Name ::= Token{[\_\$A-Za-z][\_\$A-Za-z0-9]*}   [notInRules]
+
+syntax String ::= StringOfName(Name) [function, notInPrograms]
+rule StringOfName(N:Name) => #tokenToString(N)
+
+syntax Name ::= NameOfString(String) [function, notInPrograms]
+rule NameOfString(S:String) => #parseToken("Name", S)
