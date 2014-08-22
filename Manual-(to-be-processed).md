@@ -465,6 +465,7 @@ Exception in thread "main" java.lang.ClassCastException: org.kframework.kil.Back
 
 You can use #tokenToString and #parseToken, built-in functions for conversion between tokens and strings. For example,
 
+```
 syntax Name ::= Token{[\_\$A-Za-z][\_\$A-Za-z0-9]*}   [notInRules]
 
 syntax String ::= StringOfName(Name) [function, notInPrograms]
@@ -472,5 +473,6 @@ rule StringOfName(N:Name) => #tokenToString(N)
 
 syntax Name ::= NameOfString(String) [function, notInPrograms]
 rule NameOfString(S:String) => #parseToken("Name", S)
+```
 
 Once you get the string representation of the token, you can use the built-in string library functions to manipulate the string, such as substrString, findString, replaceAll, lengthString, Char2String, and String2Char.
