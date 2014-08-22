@@ -472,3 +472,5 @@ rule StringOfName(N:Name) => #tokenToString(N)
 
 syntax Name ::= NameOfString(String) [function, notInPrograms]
 rule NameOfString(S:String) => #parseToken("Name", S)
+
+Once you get the string representation of the token, you can use the built-in string library functions to manipulate the string, such as substrString, findString, replaceAll, lengthString, Char2String, and String2Char.
