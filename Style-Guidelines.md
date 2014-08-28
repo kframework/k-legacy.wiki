@@ -1,6 +1,5 @@
 # Syntax
 
-1. No tabs. All indents should be four spaces.
 1. No line should be longer than 99 characters, except import statements, which should be one per line.
 4. Java code must declare the package it is part of.
 5. Imports should not be present unless they are used in the file.
@@ -30,3 +29,32 @@ Copyright notices shall be present in all files, and kept up to date. For exampl
 The copyright notice is whitespace and capitalization sensitive. Whenever modifying a file, the copyright notice should be updated to end with the current year. This will be accomplished by means of periodic changes to the checkstyle xml file every January 1.
 
 For information on the precise syntax of copyright notices in other languages, please refer to [the checkstyle specification](../tree/master/src/javasources/KTool/checkstyle-copyright.xml)
+
+# Whitespace rules
+
+1. No tabs. All indents should be four spaces.
+2. No trailing whitespace at the end of the line.
+3. no Windows or Mac OS 9 line breaks.
+
+## Tips
+
+* IntelliJ has an option to remove trailing ws on _changed lines_ on
+save. This is super useful.
+* If you add ?w=1 to Github URL of diff page, it shows diffs ignoring
+whitespace changes. Just like `git diff -w`.
+* This vim key mapping makes `\W` delete trailing whitespace
+
+        noremap <leader>W :%s/\s\+$//<cr>:let @/=''<CR>
+
+* Adding this to .vimrc will highlight all tabs and trailing whitespace in red.  Very handy.
+
+        set hlsearch
+        
+        highlight ExtraWhitespace ctermbg=red guibg=darkgreen
+        match ExtraWhitespace /\s\+$\|\t/
+
+We should only have correctly formatted code now, but here are some tips on merging the big whitespace-fixing commit into an unfixed branch:
+
+* merge or rebase into your branch with the `-Xignore-space-change` flag to avoid conflicts
+* The script `src/main/scripts/fix_whitespace` adjusts whitespace to obey the new guidelines (fixes Windows newlines, but not early Mac ones).
+* Use `git diff --ignore-space-change` to ensure that you don't see any files that were modified which should not have been.
