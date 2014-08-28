@@ -8,6 +8,10 @@ Create a github account if you don't already have one, and request that one of t
 
 Go to http://lists.cs.uiuc.edu/mailman/listinfo and request to be added to the k-user and k-list mailing lists. You should also be added to a mailing list for the organization you belong to (i.e. fsl or rv). Talk to @grosu or @dwightguth if you are unsure which you belong to.
 
+# Get a Jenkins account (optional)
+
+If you want to be able to trigger and cancel builds on Jenkins, for example if two builds of the same pull request are in the queue at once, please email @dwightguth and he will provide you with an account on the Jenkins machine.
+
 # Download the code and set up your environment
 
 Follow the instructions [here](Git Faq) to set up git on your machine. Then follow the instructions [here](../tree/master/src/README.md) to set up K on your machine.
