@@ -841,6 +841,44 @@ The default behavior can however be overridden by adding the attribute 'noAutoRe
 ```
 This will no longer reject the terminals in the definition, and the user will have to reject the desired keywords, manually.
 
+### Another example related with the automatic keyword rejection
+
+Suppose that you want to define your own floating point numbers. 
+
+For example, suppose that `a.k` is given as follows:
+```
+$ cat a.k
+module A
+syntax MyFloat ::= Token{ "Infinity" } [notInRules, notInGround]
+rule S:String => #parse(S,"MyFloat")
+endmodule
+```
+And `1.a`:
+```
+$ cat 1.a
+"Infinity"
+```
+Then, `krun` with the java backend results in `#noparse`:
+```
+$ ~/dev/k/bin/kompile --backend java a.k
+$ ~/dev/k/bin/krun 1.a
+[1, 20.47 ms]
+<k>
+    #noparse
+</k>
+```
+This is because the built-in `float.k` contains the following keyword declaration,
+```
+  syntax #Float ::= "NaN" | "Infinity"
+```
+which triggers the automatic keyword rejection, rejecting `"Infinity"` to be parsed as `MyFloat`.
+
+In order to fix this problem, you can use `noAutoReject` attribute for `MyFloat`:
+```
+syntax MyFloat ::= Token{ "Infinity" } [notInRules, notInGround, noAutoReject]
+```
+
+
 ## Java backend non-termination Behavior
 
 When I kompile these three sets of rules, the java backend will result in non-termination:
