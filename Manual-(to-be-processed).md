@@ -1181,3 +1181,94 @@ rule NameOfString(S:String) => #parseToken("Name", S)
 ```
 
 Once you get the string representation of the token, you can use the built-in string library functions to manipulate the string, such as substrString, findString, replaceAll, lengthString, Char2String, and String2Char.
+
+## Enriched strict attributes
+
+Here are the declarations that use the enriched syntax for attributes:
+```
+  syntax Exp ::= "*" Exp [strict(all(context(rvalue), result(Ref))), indirect]
+               > Exp "+" Exp [strict(all(context(rvalue), result(RVal))), left, plus]
+               > Exp "=" Exp [strict(1, 2(context(rvalue), result(RVal))), right, assign]
+
+  syntax KItem ::= "rvalue" "(" K ")" [context(result(Val)), strict, klabel(rvalue)]
+```
+Without the support for the above declarations, a user must explicitly write the heating&cooling rules:
+```
+  syntax Exp ::= "*" Exp [ indirect]
+               > Exp "+" Exp [left, plus]
+               > Exp "=" Exp [right, assign]
+
+  syntax KItem ::= "rvalue" "(" K ")"  [strict, klabel(rvalue)]
+
+  rule rvalue(K:K) => K ~> rvalue(HOLE)
+    requires (isVal(K) =/=K true) 
+    [heat]
+
+  rule K:KItem ~> rvalue(HOLE) => rvalue(K)
+    requires isVal(K)
+    [cool]
+
+  rule * K:KItem => rvalue(K) ~> * HOLE
+    requires isRef(K) =/=K true
+    [heat]
+  rule rvalue(K) ~> * HOLE => * K
+    requires isRef(K)
+    [cool] 
+
+  rule KL:K + KR:K => rvalue(KL) ~> HOLE + KR
+    requires isRVal(KL) =/=K true
+    [heat]
+  rule rvalue(KL:K) ~> HOLE + KR:K => KL + KR
+    requires isRVal(KL)
+    [cool]
+  rule KL:K + KR:K => rvalue(KR) ~> KL + HOLE
+    requires isRVal(KR) =/=K true
+    [heat]
+  rule rvalue(KR:K) ~> KL:K + HOLE => KL + KR 
+    requires isRVal(KR)
+    [cool]
+
+  context HOLE = _
+  rule KL:K = KR:K => rvalue(KR) ~> KL = HOLE
+    requires isRVal(KR) =/=K true
+    [heat]
+  rule rvalue(KR:K) ~> KL:K = HOLE => KL = KR 
+    requires isRVal(KR)
+    [cool]
+```
+We see that for each binary operator we have to write four rules. For 10 such operators, there are 40 rules. In C and C++ there more than 10 operators.
+
+The meaning of the enriched syntax can be briefly explained as follows:
+The following declarations describe the situation with a binary operator that requires special strict attributes for each argument: 
+```
+  syntax Exp ::= Exp "op" Exp [strict(1(context(ctx1),result(Res1)),
+                                      2(context(ctx2),result(Res2))),
+                               left, oplabel]
+
+  syntax KItem ::= ctx1(K) [context(result(ResCtx1)), strict, klabel(ctx1)]
+  syntax KItem ::= ctx2(K) [context(result(ResCtx2)), strict, klabel(ctx2)]
+``` 
+This is equivalent to the following declarations and rules (they are self-explained):
+```
+  syntax Exp ::= Exp "op" Exp [left, oplabel]
+
+  syntax KItem ::= ctx1(K) [klabel(ctx1)]
+  syntax KItem ::= ctx2(K) [klabel(ctx2)]
+
+  //heating&cooling rules for the operator
+  rule  KL op KR => ctx1(KL) ~> HOLE op KR requires isRes1(KL) =/=K true [heat]
+  rule  ctx1(KL) ~> HOLE op KR => ctx1(KL) op KR requires isRes1(KL) [cool]
+  rule  KL op KR => ctx2(KR) ~> KL op HOLE requires isRes2(KR) =/=K true [heat]
+  rule  ctx2(KR) ~> KL op HOLE => KL op KR requires isRes2(KR) [cool]
+
+  //heating&cooling rules for the contexts
+  rule ctx1(K) => K ~> ctx1(HOLE) requires isResCtx1(KL) =/=K true 
+  rule K ~> ctx1(HOLE) => ctx1(K) requires isResCtx1(KL)
+  rule ctx2(K) => K ~> ctx2(HOLE) requires isResCtx2(KL) =/=K true 
+  rule K ~> ctx2(HOLE) => ctx2(K) requires isResCtx2(KL)
+```
+There is the constraint as ` Res1 < ResCtx1` and ` Res1 < ResCtx1`.
+Of course, we may have ctx1 equal to ctx2 if ResCtx1 = ResCtx2.
+
+I think that mechanism is simple and it can be implemented in K, not necessarily in this form.
+ 
