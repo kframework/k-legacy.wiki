@@ -223,31 +223,35 @@ Since rewrite rules will only be allowed to rewrite `K` terms to `K` terms
 (see below), functions are implicitly only allowed to take `KList`s and
 return `K` terms.
 
-*Brandon: this grammar should describe the heavyweight forms of labels and tokens
-
-*Grigore: Why?  The above is enough to allow users to define any language
+* Brandon: this grammar should describe the heavyweight forms of labels and tokens
+* Grigore: Why?  The above is enough to allow users to define any language
 they want.  For example:
 
-    syntax KToken ::= "zero"
-    syntax KLabel ::= "succ" | "plus"
-    rule plus(zero,N) => N
-    rule plus(succ(M),N)) => succ(plus(M,N))
-
-I understand your concern, namely that you may have an infinite number
+  ```
+  syntax KToken ::= "zero"
+  syntax KLabel ::= "succ" | "plus"
+  rule plus(zero,N) => N
+  rule plus(succ(M),N)) => succ(plus(M,N))
+  ```
+  I understand your concern, namely that you may have an infinite number
 of tokens (and even of labels), and so we need some generic, heavy mechanism
 to encode them.  Well, I don't think we need.  In any given semantics
 we are going to only have a finite number of them, which we can simply define
 as constants.  For example
 
-    syntax KToken ::= "0" | "main" | "Object"
+  ```
+  syntax KToken ::= "0" | "main" | "Object"
+  ```
 
-Yes, programs can use infinitely many of them, but I still fail to see where
+  Yes, programs can use infinitely many of them, but I still fail to see where
 the problem is.  The parser will know how to deal with them.  Remember that
 we are going to keep the syntax declarations of the form
 
-    syntax KToken ::= Token{[1-9][0-9]*}
+  ```
+  syntax KToken ::= Token{[1-9][0-9]*}
+  ```
 
-as a means to define infinitely many `KToken` constants (and we may even
+  as a means to define infinitely many `KToken` constants (and we may even
 adopt a similar one if we decide we want infinitely many `KLabel` constants,
 too).  As a parenthesis, we should also fix the representation problem
 for tokens that we have right now, where we make a distinction between
@@ -257,9 +261,11 @@ generalized with regular expressions.  That is,
 `syntax Token ::= "[1-9][0-9]*"`, etc.  And this should work not only for
 constants of sort `KToken`, but for constants of any sort, that is,
 
-    syntax Number ::= "[1-9][0-9]*"
+  ```
+  syntax Number ::= "[1-9][0-9]*"
+  ```
 
-should generate tokens and not `KLabels`.  In other words, tokens are
+  should generate tokens and not `KLabels`.  In other words, tokens are
 regarded as special labels that take no arguments, which we prefer to
 write as `t` instead of `t(.KList)`.  Finally, if we want to also have
 follows restrictions for a token, then we can use attributes for those.
