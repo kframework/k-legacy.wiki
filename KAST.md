@@ -450,7 +450,7 @@ here disallows freezing one item out of a KSequence as in `label(HOLE~>Rest)`.
 ## K Brackets
 
 To avoid conflicts with user syntax and to allow nested brackets, we plan to
-adopt the [MarkDown](http://daringfireball.net/projects/markdown/syntax#code)
+adopt the [Markdown](http://daringfireball.net/projects/markdown/syntax#code)
 code convention for brackets.  In short, that says that you can use arbitrarily
 many backticks as open bracket and precisely the same number of backticks as
 close bracket, and the nested brackets should use fewer ticks.  For example,
@@ -461,24 +461,24 @@ Approximating the convention with context free productions, K brackets include t
 
     syntax K ::= "`" K "`" | "``" K "``" | "```" K "```" | ....
 
-The rationale for adopting MarkDown's convention is twofold:
+The rationale for adopting Markdown's convention is twofold:
 
 * It is a widely used approach to mark bubbles of text within text, designed
 by experts in this area with millions of users in mind.  There are not too
 many complaints posted on the internet about Markdown's backtick convention,
 so it is probably quite good.  We need precisely the same characteristics for
 our brackets/bubbles in K, so why reinvent the wheel?  Our best shot here is
-to take over MarkDown's convention as is, without changing anything in it,
+to take over Markdown's convention as is, without changing anything in it,
 because any change we make can have unexpected consequences.  Think about it
-this way: is there anything that MarkDown tried to achieve with its bubbles
+this way: is there anything that Markdown tried to achieve with its bubbles
 that we would't need?  I cannot think of anything.  We want a bit more than
-MarkDown, though, namely to have nested brackets (i.e., bubbles in bubbles),
+Markdown, though, namely to have nested brackets (i.e., bubbles in bubbles),
 but that does not seem to be a problem because we can just apply the same
 mechanism inside the bubbles.
 
 * It only reserves *one character*, the backtick, so users will only need one
 thing to worry about (escaping that one character only); this is obviously a
-consequence of the overall good design of MarkDown.
+consequence of the overall good design of Markdown.
 
 ### Brackets and the Outer Parser
 
@@ -673,13 +673,13 @@ is no need to have heredocs or other similar mechanisms to mark the rule content
 
 ### Kuestion
 Aren't we now asking too much from the outer parser?  It now has to know how
-to parse MarkDown bubbles, which is kind of non-trivial.
+to parse Markdown bubbles, which is kind of non-trivial.
 
 *Answer:* Not really.  Very little needs to change in the outer parser compared
 to, say, our previously discussed approach based on heredocs.  First, note that
 you can obtain precisely the same effect as that obtained with heredocs by
 adding a bracket with enough backticks around the contents of the rule, in the
-same style as we did in the answer of the question above.  Since MarkDown
+same style as we did in the answer of the question above.  Since Markdown
 enforces only brackets with fewer backticks inside brackets with more backticks,
 scanning the contents of the rule is equally easy now to how it was with heredocs,
 and easier than how it would have been with ordinary nested parentheses.
