@@ -4,6 +4,8 @@ Since it's a little complex I decided to write up a wiki page for the design of 
 
 We can imagine the pipeline of the K framework as a set of transformations between four distinct representations of definitions and terms, and the components which link these representations together.
 
+''G: briefly describe the 4 different representations, together with a short description of each''
+
 ## Text -> Concrete Syntax
 
 The first component of the system is the parser. The parser converts from the first representation, which is the text to be parsed, into the second representation, which is the concrete syntax of that text, and corresponds as closely as possible to the original text. This component in particular has two forms. The first, over definitions, takes a file and slurps up all included files, and also generates a set of parsing tables and metadata used to parse other things with the same table. The second takes such a set of parsing tables and uses them to process a particular string.
