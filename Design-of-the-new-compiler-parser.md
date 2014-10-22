@@ -13,7 +13,7 @@ The first component of the system is the parser. The parser converts from the fi
 The second takes such a set of parsing tables and uses them to process a particular string.
 
 The output of this component is concrete syntax. This concrete syntax has brackets, casts, literate comments, and references to the productions used to parse each subterm. An infix traversal of this syntax should yield text nearly identical to the original text to be parsed.
-*Grigore: Why not identical?  Also, I think we may even want to keep the illiterate comments, for pretty-printing reasons; also, users in the past wanted to change the comments of K, because they wanted, for example, to use `#` for comments in their programs in their language defined in K. *
+__Grigore: Why not identical?  Also, I think we may even want to keep the illiterate comments, for pretty-printing reasons; also, users in the past wanted to change the comments of K, because they wanted, for example, to use `#` for comments in their programs in their language defined in K.__
 
 ## Concrete Syntax -> KORE
 
