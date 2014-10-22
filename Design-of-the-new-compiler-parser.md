@@ -4,7 +4,7 @@ Since it's a little complex I decided to write up a wiki page for the design of 
 
 We can imagine the pipeline of the K framework as a set of transformations between four distinct representations of definitions and terms, and the components which link these representations together.
 
-''G: briefly describe the 4 different representations, together with a short description of each''
+*G: briefly describe the 4 different representations, together with a short description of each*
 
 ## Text -> Concrete Syntax
 
