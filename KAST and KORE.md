@@ -2,27 +2,28 @@ __Grigore: This page is for developers and it is under heavy development.  I (Gr
 
 # Overview
 
-KAST and KORE are *K-complete* fragments of K, that is, they are subsets of the K
-language which are powerful enough to represent any K definition without any loss.
-Intuitively, KAST and KORE represent, respectively, the largest and the smallest
-K-complete fragments of K in which the user-defined syntax appears in abstract
-(i.e., labelled) form in sentences.
-
-When writing KAST definitions, users only have to replace concrete user-defined
-syntax into K abstract syntax, e.g., to write
-
-    `if(_)_else_`(B,S1,S2)
-
-instead of
+KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
+syntax notation for the user-defined concrete syntax in K sentences.
+When writing sentences using KAST, users have to replace concrete
+language syntax, for example
 
     if (B) S1 else S2
 
-The advantage of KAST is that a generic K parser can parse the entire definition
-in one pass, without having to also go through the expensive step of generating
-parsers for the user-defined syntax and merging them with the generic K parser.
+with syntax in labelled form, for example
 
-When writing KORE definitions, users have to additionally limit themselves to
-a subset of the generic K syntax, e.g., to write
+    `if(_)_else_`(B,S1,S2)
+
+KAST serves two major purposes:
+(1) it serves as an escape mechanism helping users avoid parsing ambiguities in sentences; and
+(2) it can be parsed using a generic K parser in one pass, without having to also go through
+the expensive step of generating parsers for the user-defined syntax and merging them with
+the generic K parser.
+
+KORE is a minimal fragment of K which is powerful enough to represent any K
+definition without any loss.
+KORE essentially does two thinks:
+(1) it uses KAST for user-defined syntax; and
+(2) it desugars K's derived syntax; for example, in KORE we write
 
     syntax Sort ::= Production1
     syntax Sort ::= Production2
@@ -32,11 +33,10 @@ instead of
     syntax Sort ::= Production1
                   | Production2
 
-The additional advantage of KORE is that each of its syntactic constructs
-corresponds to precisely one K API construct, so KORE is the K fragment
-that the K tools operate on; also, users can write K definitions directly
-using the K API, which corresponds to writing KORE definitions but without
-bothering with its textual variant.
+Each of KORE's syntactic constructs corresponds to precisely one K API construct,
+so KORE is the K fragment that the K tools operate on.
+Moreover, users can develop K definitions directly in Java using the K API, which
+corresponds to writing KORE definitions but without bothering with its textual variant.
 
 #KAST
 
