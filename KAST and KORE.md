@@ -59,3 +59,5 @@ We designed KORE based on the following three requirements:
 
 3. It is minimal with the properties above
 
+# From K to KORE
+
