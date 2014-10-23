@@ -1,5 +1,7 @@
 __This page is for developers and it is under heavy development.  I (Grigore) will send a message to the k-list when done.__
 
+# Overview
+
 KAST and KORE are *K-complete* fragments of K, that is, they are subsets of the K
 language which are powerful enough to represent any K definition without any loss.
 Intuitively, KAST and KORE represent, respectively, the largest and the smallest
@@ -35,6 +37,8 @@ corresponds to precisely one K API construct, so KORE is the K fragment
 that the K tools operate on; also, users can write K definitions directly
 using the K API, which corresponds to writing KORE definitions but without
 bothering with its textual variant.
+
+#KORE
 
 The syntax of KORE, defined using K, can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k).
 __(Note: change this link after we merge)__
