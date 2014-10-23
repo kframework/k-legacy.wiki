@@ -18,8 +18,8 @@ KAST serves two major purposes:
 (2) it can be parsed using the generic K parser in one pass, avoiding the expensive
 step of generating parsers for the user-defined syntax combined with the generic K syntax.
 
-KORE is a minimal fragment of K which is powerful enough to represent any K
-definition without any loss.
+KORE is a minimal fragment of K, powerful enough to represent any K definition without
+any loss.
 KORE essentially does two thinks:
 (1) it uses KAST for user-defined syntax; and
 (2) it desugars K's derived syntax; e.g., in KORE we write
