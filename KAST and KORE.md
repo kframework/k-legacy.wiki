@@ -65,8 +65,3 @@ We designed KORE based on the following three requirements:
 
 3. It is minimal with the properties above
 
-// Everything is Meta- at this level, so I dropped the Meta everywhere
-
-// Known issue: The attributes do not yet parse as K terms
-
-// Recall that in KORE productions must have one of the attributes klabel, token, bracket
