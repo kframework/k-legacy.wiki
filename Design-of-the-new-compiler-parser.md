@@ -30,17 +30,25 @@ __Grigore: I do NOT like this at all.  This binary format will only give develop
 
 The fourth component of the system is the executor, or krun backend. This takes the input configuration, which is constructed by the krun frontend, and performs whatever analysis is specified by krun (eg execution, search, model checking, etc).
 
+__Grigore: Here, too.  In the same spirit, until parsing and pretty-printing KORE becomes a bottleneck, I think krun should take a compiled definition in KORE format, and a term to apply an analysis on also in KORE format.  Moreover, krun should communicate with each backend also through KORE.  For example, it can send the java backend the command to execute this KORE term withing this KORE module for 1000 steps; then the java backend translates everything in its internal format, executes the given command, and then takes the result from its internal format back to KORE.  The KORE data-sdtypes will be provided in a library kore.jar, together with a pretty-printer and a parser for KORE; so the backends don't have to go through the textual format, of course, but for the sake of modularity and modular testing, it would be nice to also allow this capability as part of krun eventually.  This way, people can develop backends in whatever languages they want.__
+
 ## compiled KORE -> KORE
 
 This component undoes the transformations of the compiler in order to output data which can be treated as KORE (ie reversing any optimizations in the representation of the definition or term). The output of this should be the exact same format as the output of the flattener, which is also the same output as the `kast` tool.
+
+__Grigore: This would be completely unnecessary with the design above.  We can consider the binary format, and the above, later on in the process, as an optimization when the parsing and pretty-printing of KORE become our main problem in the framework.  And even then, the "compiled KORE" can simply be a serialization of the KORE object, which should be very easy to achieve.  Anyway, by no means I want to lose the capability to display actual textual KORE at any consistent place in the kompilation stack, or in krun when things get stuck, or when I debug.__
 
 ## KORE -> Concrete Syntax
 
 This is the unparser. The unparser has the task of attempting to determine the optimal textual representation of the KORE term by reverting to productions, adding brackets and casts, etc. The output of this phase should be able to be converted to text using a simple infix traversal.
 
+__Grigore: Yes, this is nice and we want it.  But we should also keep the capability to display KORE at any consistent place, in addition to unparsed KORE.  And again you mean "mixfix traversal".__
+
 ## Concrete Syntax -> Text
 
 This is the visitor which does the aforementioned infix traversal.
+
+__Grigore: Yes.  Mixfix.__
 
 # Design of the new data structures
 
