@@ -69,3 +69,5 @@ __(Grigore: change this link after we merge)__
 # Kuestions
 
 ## What does the `token` attribute do?
+
+-- explain `token` used when defining a constant, e.g., `syntax Id ::= "main" [token]`
