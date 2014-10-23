@@ -14,8 +14,8 @@ with syntax in labelled form, e.g.
     `if(_)_else_`(B,S1,S2)
 
 KAST serves two major purposes:
-(1) it serves as an escape mechanism helping users avoid parsing ambiguities in sentences; and
-(2) it can be parsed using a generic K parser in one pass, without having to also go through
+(1) it serves as an escape mechanism to avoid parsing ambiguities in sentences; and
+(2) it can be parsed using the generic K parser in one pass, without having to also go through
 the expensive step of generating parsers for the user-defined syntax and merging them with
 the generic K parser.
 
@@ -23,7 +23,7 @@ KORE is a minimal fragment of K which is powerful enough to represent any K
 definition without any loss.
 KORE essentially does two thinks:
 (1) it uses KAST for user-defined syntax; and
-(2) it desugars K's derived syntax; for example, in KORE we write
+(2) it desugars K's derived syntax; e.g., in KORE we write
 
     syntax Sort ::= Production1
     syntax Sort ::= Production2
