@@ -57,13 +57,13 @@ For example, we do not want to lose the capability to pretty-print terms
 based on the original syntax, or the capability to report error messages
 referring to constructs in the original definition.
 
-We selected this core of K based on the following two criteria:
+We designed KORE based on the following three requirements:
 
-(1) We want to support everything that KORE contains
+1. KORE is a fragment of K, that is, any KORE definition is also a K definition
 
-(2) Everything we support can be easily expressed in KORE
+2. Any K definition can be easily translated to KORE (linearly, both in time and space)
 
-(3) It is minimal with properties (1) and (2)
+3. It is minimal with the properties above
 
 // Everything is Meta- at this level, so I dropped the Meta everywhere
 
