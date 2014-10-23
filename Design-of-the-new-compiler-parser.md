@@ -12,7 +12,7 @@ The first component of the system is the parser. The parser converts from the fi
 __Grigore: you may want to keep the two separate, and have API for them, because the latter part is useful for implementing the `#parse(KModule, KString)` command, while the former is not (note that once the meta-level will be available, we will be able to build K modules programmatically, in K)__
 The second takes such a set of parsing tables and uses them to process a particular string.
 
-The output of this component is concrete syntax. This concrete syntax has brackets, casts, literate comments, and references to the productions used to parse each subterm. An infix traversal of this syntax should yield text nearly identical to the original text to be parsed.
+The output of this component is concrete syntax. This concrete syntax has brackets, casts, literate comments, and references to the productions used to parse each subterm. An infix __Grigore: you mean mixfix__ traversal of this syntax should yield text nearly identical to the original text to be parsed.
 __Grigore: Why not identical?  Also, I think we may even want to keep the illiterate comments, for pretty-printing reasons; also, users in the past wanted to change the comments of K, because they wanted, for example, to use `#` for comments in their programs in their language defined in K.__
 
 ## Concrete Syntax -> KORE
