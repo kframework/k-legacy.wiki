@@ -74,9 +74,18 @@ __(Grigore: change this link after we merge)__
 
 ## Cell Abstraction
 
-## Freezers
+## Freezers and HOLE
 
-## HOLE
+In K, freezers and the HOLE are only naming conventions for certain K labels needed to express evaluation strategies.
+For example, the K syntax declaration
+
+    syntax Exp ::= Exp "+" Exp  [strict(1)]
+
+translates to the following in KORE:
+
+    syntax KLabel ::= "HOLE+_"
+    rule `_+_`(E1,E2) => E1 ~> `HOLE+_`(E2) requires isExp(E1) andBool isExp(E2) andBool notBool(isKResult(E1))
+    rule E1 ~> `HOLE+_`(E2) => `_+_`(E1,E2) requires isExp(E1) andBool isExp(E2) andBool isKResult(E1)
 
 ## Lists, Sets, Bags and Matching Modulo
 
