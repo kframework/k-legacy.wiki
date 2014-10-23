@@ -9,7 +9,7 @@ __Grigore: briefly describe the 4 different representations, together with a sho
 ## Text -> Concrete Syntax
 
 The first component of the system is the parser. The parser converts from the first representation, which is the text to be parsed, into the second representation, which is the concrete syntax of that text, and corresponds as closely as possible to the original text. This component in particular has two forms. The first, over definitions, takes a file and slurps up all included files, and also generates a set of parsing tables and metadata used to parse other things with the same table. 
-__Grigore: you may want to keep the two separate, and have API for them, because the latter part is useful for implementing the `#parse(KModule, KString)` command, while the former is not (note that once the meta-level will be available, we will be able to build K modules programmatically, in K)__
+__Grigore: you may want to keep the two separate, and have API for them, because the latter part is useful for implementing the `#parse(KModule, KString)` command, while the former is not (note that once the meta-level will be available, we will be able to build K modules programmatically, in K).  Hm, now that I think about it, it would actually be really nice to have a command (`#slurp`?) which takes a file instead of a KString, and slurps everything into a KString.__
 The second takes such a set of parsing tables and uses them to process a particular string.
 
 The output of this component is concrete syntax. This concrete syntax has brackets, casts, literate comments, and references to the productions used to parse each subterm. An infix __Grigore: you mean mixfix__ traversal of this syntax should yield text nearly identical to the original text to be parsed.
