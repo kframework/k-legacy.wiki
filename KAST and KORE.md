@@ -37,8 +37,7 @@ Moreover, for each KORE syntactic construct there is precisely one K API constru
 and all the K tools, including the K compiler and K runner operate directly on
 these data-structures.
 This allows, in particular, users to develop K definitions directly in Java using
-the K API, which corresponds to writing KORE definitions but skipping the
-frontend.
+the K API, which corresponds to writing KORE definitions but skipping their parsing.
 
 #KAST
 
