@@ -5,6 +5,7 @@ language which are powerful enough to represent any K definition without any los
 Intuitively, KAST and KORE represent, respectively, the largest and the smallest
 K-complete fragments of K in which the user-defined syntax appears in abstract
 (i.e., labelled) form in sentences.
+
 When writing KAST definitions, users only have to replace concrete user-defined
 syntax into K abstract syntax, e.g., to write
 
@@ -17,6 +18,7 @@ instead of
 The advantage of KAST is that a generic K parser can parse the entire definition
 in one pass, without having to also go through the expensive step of generating
 parsers for the user-defined syntax and merging them with the generic K parser.
+
 When writing KORE definitions, users have to additionally limit themselves to
 a subset of the generic K syntax, e.g., to write
 
