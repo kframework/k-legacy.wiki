@@ -40,7 +40,7 @@ bothering with its textual variant.
 
 #KAST
 
-__Grigore: KAST as a fragment is not very interesting anymore.  We may even remove
+__Grigore: KAST as a fragment of K is not very interesting anymore.  We may even remove
 it and reuse the "KAST" word/concept for the K Labeled notation, as a shorthand
 for "K AST".__
 
