@@ -59,5 +59,10 @@ We designed KORE based on the following three requirements:
 
 3. It is minimal with the properties above
 
+# Examples
+
+Several examples of languages written in KORE can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/).
+
+
 # From K to KORE
 
