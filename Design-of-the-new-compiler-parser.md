@@ -48,7 +48,7 @@ This is the visitor which does the aforementioned mixfix traversal.
 The data structures needed in order to implement these three internal representations will not be dealt with in detail in this document. The primary constraints that they must obey are as follows:
 
 * Must have visitors over each representation (see details below)
-* Must use Google Guava immutable data structure types for lists/maps/etc
+* Must use immutable data structure types for lists/maps/etc
 * Must be immutable and have immutable typed attributes
 * Must be the only source of information about the definition (ie no separate Context object)
 * Should not affect the build system of developers who do not wish to develop the data structure classes in any way
