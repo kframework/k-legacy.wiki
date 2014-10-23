@@ -66,7 +66,11 @@ Currently in the implementation visitors take a Context object which is used for
 
 The visitor implementation will have the task of tracking this information as it traverses the tree, as well as allowing it to be constructed manually at the time of the constructor in order to visit child nodes in the absence of visiting the entire definition or module or sentence. The information that is in the Context object right now will be replaced with methods and attributes on the Definition and Module objects which update incrementally as the definition is transformed.
 
+__Grigore: I assume the Definition and the Module will be stored as KORE objects, right?__
+
 In particular, it is the responsibility of the transformer to provide an API for deleting and adding sentences, which API will internally update whatever representations are needed in order to keep this information up to date. The transformer will internally call these methods when various values are returned from the visit methods.
+
+__Grigore: This API will eventually be hooked to the meta-level of K, so people will be able to do all these directly in K.__
 
 # Migration path
 
