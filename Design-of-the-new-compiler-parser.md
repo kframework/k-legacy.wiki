@@ -4,7 +4,10 @@ Since it's a little complex I decided to write up a wiki page for the design of 
 
 We can imagine the pipeline of the K framework as a set of transformations between four distinct representations of definitions and terms, and the components which link these representations together.
 
-__Grigore: briefly describe the 4 different representations, together with a short description of each__
+1. **Text**: This is the textual representation of concrete syntax which is parsed by the parser.
+2. **Concrete Syntax**: This is the parse tree of the textual representation which has a 1-1 correspondence with the original text that was parsed.
+3. **KORE**: This is the AST of what was parsed which contains a conceptual representation of the definition after having details of its specific textual representation flattened.
+4. **Compiled KORE**: This is the KORE of the definition after it has been run through all the compilation stages, which should contain all the information which is needed in order to be able to execute the definition.
 
 ## Text -> Concrete Syntax
 
