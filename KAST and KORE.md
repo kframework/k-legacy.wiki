@@ -62,7 +62,7 @@ We designed KORE based on the following three requirements:
 # Examples
 
 Several examples of languages written in KORE can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/).
-
+__(Grigore: change this link after we merge)__
 
 # From K to KORE
 
