@@ -2,12 +2,12 @@ Since it's a little complex I decided to write up a wiki page for the design of 
 
 # Representations and Components
 
-We can imagine the pipeline of the K framework as a set of transformations between four distinct representations of definitions and terms, and the components which link these representations together.
+We can imagine the pipeline of the K framework as a set of transformations between three distinct representations of definitions and terms, and the components which link these representations together.
 
 1. **Text**: This is the textual representation of concrete syntax which is parsed by the parser.
 2. **Concrete Syntax**: This is the parse tree of the textual representation which has a 1-1 correspondence with the original text that was parsed.
-3. **KORE**: This is the AST of what was parsed which contains a conceptual representation of the definition after having details of its specific textual representation flattened.
-4. **Compiled KORE**: This is the KORE of the definition after it has been run through all the compilation stages, which should contain all the information which is needed in order to be able to execute the definition.
+3. **Textual KORE**: This is the textual representation of the KORE format. It is designed for fast unambiguous parsing and pretty printing.
+3. **KORE**: This is the AST of what was parsed which contains a conceptual representation of the definition after having details of its specific textual representation flattened. It maintains internal representations of builtin data types to ease use in the compiler.
 
 ## Text -> Concrete Syntax
 
@@ -21,19 +21,11 @@ The second component of the system is the flattener. This relatively small compo
 
 ## KORE -> compiled KORE
 
-The third component of the system is the compiler. This is the component which performs transformations over the input and generates all the data needed for krun to be able to execute programs. The output of this stage is purely binary and has no textual representation, but in particular may contain any extra data needed to execute functionality
+The third component of the system is the compiler. This is the component which performs transformations over the input and generates all the data needed for krun to be able to execute programs. The output of this stage is purely binary and has no textual representation. In particular, it consists of a set of transformations from KORE to KORE, in addition to a backend pass which transforms the final KORE into backend-internal representation. However, it should be possible for developers to serialize the definition immediately before passing it to the backend, load it back, and obtain the exact same set of information.
 
-__Grigore: I do NOT like this at all.  This binary format will only give developers an excuse to throw all kind of garbage into that binary, as it happens now with the Context object.  Why the urge to have such a binary format NOW?  I think it is a strategic mistake at this stage (same like over-optimizing a system too early in the process).  We should instead spit out a textual KORE, using the KORE pretty-printer.  KORE is so simple, that its parser should be extremely fast.  I know you can make an argument that no matter how fast it will be, the binary format will be even faster, but that kind of ms speed loss is far from our biggest problems.  Let us wait until that becomes a problem and then we will switch to a binary format to be passed between kompile and krn; when we get to that point that our biggest problem is the few ms performance loss at krun's startup, I will be already the happiest person on earth :-).  So, again, here is my position on this: all the various stages of the kompiler should take KORE to KORE (the same(!) KORE), and at any point, including at the end, we should be able to pretty-print the current version of the kompiled definition using the unique KORE pretty-printer.  This will give our users a simple mental model, our developers a simple approach to debugging, and us, the designers, a simple way to explain and improve our overall design.  Same like in the overall design of LLVM, where the various compilation stages and even tools are nothing but translators from LLVM IR to LLVM IR.__
-_Dwight: The problem with this is that we will essentially always have to compile anything that was outputted by a compiler pass that occurred incrementally. For one thing, we will never be able to know by examining the KORE whether a particular compiler pass has been run, so it will have to be run again. Also, the information needed to execute in a particular backend will simply never be present in KORE itself, not unless we choose to significantly increase the overhead of booting krun, which I think you can agree is a mistake that Maude made that we do not want to replicate. There will be specific portions of the representation of terms in the executable format which are simply not present in KORE, such as representation of Maps as data structures, representation of builtins as native data types, computation of tables needed by the Java rewrite engine, etc.
-I agree that there should be a place in the architecture for compiler passes which transform KORE to KORE, I simply think that after such passes are run there will have to be other passes as well._
+## Input compiled KORE -> output KORE
 
-## Input compiled KORE -> output compiled KORE
-
-The fourth component of the system is the executor, or krun backend. This takes the input configuration, which is constructed by the krun frontend, and performs whatever analysis is specified by krun (eg execution, search, model checking, etc). The input configuration can be specified as text, which will be parsed, flattened, and compiled, or as KORE, which will be compiled directly. The output configuration will be stored as compiled KORE in order to allow it to be executed further, but the primary API to provide it as output to users will provide it in KORE format.
-
-## compiled KORE -> KORE
-
-This component undoes the transformations of the compiler in order to output data which can be treated as KORE (ie reversing any optimizations in the representation of the definition or term). The output of this should be the exact same format as the output of the flattener, which is also the same output as the `kast` tool.
+The fourth component of the system is the executor, or krun backend. This takes the input configuration, which is constructed by the krun frontend, and performs whatever analysis is specified by krun (eg execution, search, model checking, etc). The input configuration can be specified as text, which will be parsed, flattened, and compiled, or as KORE, which will be compiled directly. The output configuration should be able to be passed back to the system to be executed further, as well as be serialized to text in the KORE format.
 
 ## KORE -> Concrete Syntax
 
