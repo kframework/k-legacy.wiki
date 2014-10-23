@@ -39,12 +39,6 @@ these data-structures.
 This allows, in particular, users to develop K definitions directly in Java using
 the K API, which corresponds to writing KORE definitions but skipping their parsing.
 
-#KAST
-
-__Grigore: KAST as a fragment of K is not very interesting anymore.  We may even remove
-it and reuse the "KAST" word/concept for the K Labeled notation, as a shorthand
-for "K AST".__
-
 #KORE
 
 The syntax of KORE, defined using K, can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k).
