@@ -15,9 +15,8 @@ with syntax in labelled form, e.g.
 
 KAST serves two major purposes:
 (1) it serves as an escape mechanism to avoid parsing ambiguities in sentences; and
-(2) it can be parsed using the generic K parser in one pass, without having to also go through
-the expensive step of generating parsers for the user-defined syntax and merging them with
-the generic K parser.
+(2) it can be parsed using the generic K parser in one pass, avoiding the expensive
+step of generating parsers for the user-defined syntax combined with the generic K syntax.
 
 KORE is a minimal fragment of K which is powerful enough to represent any K
 definition without any loss.
