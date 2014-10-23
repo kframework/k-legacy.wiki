@@ -5,11 +5,11 @@ __Grigore: This page is for developers and it is under heavy development.  I (Gr
 KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
 syntax notation for the user-defined concrete syntax in K sentences.
 When writing sentences using KAST, users have to replace concrete
-language syntax, for example
+language syntax, e.g.
 
     if (B) S1 else S2
 
-with syntax in labelled form, for example
+with syntax in labelled form, e.g.
 
     `if(_)_else_`(B,S1,S2)
 
