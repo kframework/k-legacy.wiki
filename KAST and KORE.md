@@ -7,19 +7,27 @@ K-complete fragments of K in which the user-defined syntax appears in abstract
 (i.e., labelled) form in sentences.
 When writing KAST definitions, users only have to replace concrete user-defined
 syntax into K abstract syntax, e.g., to write
+
     `if(_)_else_`(B,S1,S2)
+
 instead of
+
     if (B) S1 else S2
+
 The advantage of KAST is that a generic K parser can parse the entire definition
 in one pass, without having to also go through the expensive step of generating
 parsers for the user-defined syntax and merging them with the generic K parser.
 When writing KORE definitions, users have to additionally limit themselves to
 a subset of the generic K syntax, e.g., to write
+
     syntax Sort ::= Production1
     syntax Sort ::= Production2
+
 instead of
+
     syntax Sort ::= Production1
                   | Production2
+
 The additional advantage of KORE is that each of its syntactic constructs
 corresponds to precisely one K API construct, so KORE is the K fragment
 that the K tools operate on; also, users can write K definitions directly
