@@ -32,10 +32,13 @@ instead of
     syntax Sort ::= Production1
                   | Production2
 
-Each of KORE's syntactic constructs corresponds to precisely one K API construct,
-so KORE is the K fragment that the K tools operate on.
-Moreover, users can develop K definitions directly in Java using the K API, which
-corresponds to writing KORE definitions but without bothering with its textual variant.
+Being minimal, each of KORE's syntactic constructs is absolutely needed.
+Moreover, for each KORE syntactic construct there is precisely one K API construct,
+and all the K tools, including the K compiler and K runner operate directly on
+these data-structures.
+This allows, in particular, users to develop K definitions directly in Java using
+the K API, which corresponds to writing KORE definitions but skipping the
+frontend.
 
 #KAST
 
