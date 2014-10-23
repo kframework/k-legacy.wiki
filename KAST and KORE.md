@@ -77,11 +77,17 @@ __(Grigore: change this link after we merge)__
 ## Freezers and HOLE
 
 In K, freezers and the HOLE are only naming conventions for certain K labels needed to express evaluation strategies.
-For example, the K syntax declaration
+Consider, for example, the K syntax declaration
 
     syntax Exp ::= Exp "+" Exp  [strict(1)]
 
-translates to the following in KORE:
+This is also valid in KORE (and some kompilation stage will expand it appropriately).
+Suppose now that one writes the corresponding heating/cooling rules explicitly in K:
+
+    rule E1:Exp + E2:Exp => E1 ~> HOLE + E2 requires notBool(isKResult(E1))
+    rule E1:KResult ~> HOLE + E2:Exp => E1 + E2 requires
+
+Translated to KORE, these become:
 
     syntax KLabel ::= "HOLE+_"
     rule `_+_`(E1,E2) => E1 ~> `HOLE+_`(E2) requires isExp(E1) andBool isExp(E2) andBool notBool(isKResult(E1))
