@@ -66,6 +66,19 @@ __(Grigore: change this link after we merge)__
 
 # From K to KORE
 
+## Default KLabels
+
+## Cells
+
+## Configurations
+
+## Cell Abstraction
+
+## Freezers
+
+## HOLE
+
+
 # Kuestions
 
 ## What does the `token` attribute do?
