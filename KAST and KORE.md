@@ -59,6 +59,8 @@ We designed KORE based on the following three requirements:
 
 3. It is minimal with the properties above
 
+-- don't forget: in KORE each production comes with an explicitly given KLabel.
+
 # Examples
 
 Several examples of languages written in KORE can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/).
@@ -67,6 +69,18 @@ __(Grigore: change this link after we merge)__
 # From K to KORE
 
 ## Default KLabels
+
+KORE expects that all productions have explicit KLabels in their list of attributes.
+Therefore, from KORE's perspective, the particular KLabel name associated to a production is irrelevant.
+That is frontend's problem.
+For example, if we decide that we want the various lists over related sorts, e.g., `ExpList`, `IntList`, `ValList`, to all have the same KLabel `_,_`, like we do now, then the frontend will assign all three comma productions the same KLabel, `_,_`.
+If we decide that we want them to have different KLabels, for example for a particular backend, then we can instruct the frontend to associate them distinct KLabels, e.g.,
+
+    `_,_:ExpList*ExpList->ExpList`
+    `_,_:ValList*ValList->ValList`
+    `_,_:IntList*IntList->IntList`
+
+Anyway, the point is that it is not KORE's problem, and that we should start with whatever default we have now in the frontend, but likely allow more flexibility in it later on, to accommodate backends which do not want to calculate the least sort of a term dynamically.
 
 ## Lists, Sets, Bags and Matching Modulo
 
