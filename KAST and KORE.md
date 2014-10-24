@@ -95,6 +95,26 @@ Translated to KORE, these become:
 
 ## Lists, Sets, Bags and Matching Modulo
 
+All these collections can be defined with just attributes in KORE (like in Maude).
+
+An associative list:
+
+    syntax SortList ::= Sort
+    syntax SortList ::= ".SortList"
+    syntax SortList ::= SortList "," SortList  [assoc unit(.SortList)]
+
+Or, alternatively, if one prefers KLabels only, then
+
+    syntax KLabel ::= ".SortList"
+    syntax KLabel ::= "_,_"  [assoc unit(.SortList)]  // or `,` or whatever KLabel name we want
+
+A bag also adds `comm` to the list of attributes above.
+A set adds `idem` as well.
+Internally, the backends with support for associative matching will identify
+`` `_,_`(`_,_`(a,b,.SortList(.KList)),`_,_`(c),.SortList(.KList),d) ``
+with
+`` `_,_`(a,b,c,d) ``.
+
 # Kuestions
 
 ## What does the `token` attribute do?
