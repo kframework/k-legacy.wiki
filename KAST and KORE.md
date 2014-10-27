@@ -125,6 +125,47 @@ Translated to KORE, these become:
 
 ## Cells, Configurations, and Configuration Abstraction
 
+```
+  configuration <T color="red">
+                  <threads color="orange">
+                    <thread multiplicity="*" color="yellow">
+                      <k color="green"> ($PGM:Stmts ~> execute) </k>
+                      <br/>
+                      <control color="cyan">
+                        <fstack color="blue"> .List </fstack>
+                        <xstack color="purple"> .List </xstack>
+                        <return color="LimeGreen"> void </return>  // KOOL
+                        <br/>
+                        <crntObj color="Fuchsia">  // KOOL
+                           <crntClass> Object </crntClass>
+                           <envStack> .List </envStack>
+                           <location multiplicity="?"> .K </location>
+                        </crntObj>
+                      </control>
+                      <br/>
+                      <env color="violet"> .Map </env>
+                      <holds color="black"> .Map </holds>
+                      <id color="pink"> 0 </id>
+                    </thread>
+                  </threads>
+                  <br/>
+                  <store color="white"> .Map </store>
+                  <busy color="cyan">.Set </busy>
+                  <terminated color="red"> .Set </terminated>
+                  <in color="magenta" stream="stdin"> .List </in>
+                  <out color="brown" stream="stdout"> .List </out>
+                  <nextLoc color="gray"> 0 </nextLoc>
+                  <br/>
+                  <classes color="Fuchsia">        // KOOL
+                     <class multiplicity="*" color="Fuchsia">
+                        <className color="Fuchsia"> Main </className>
+                        <extends color="Fuchsia"> Object </extends>
+                        <declarations color="Fuchsia"> .K </declarations>
+                     </class>
+                  </classes>
+                </T>
+```
+
 
 # Kuestions
 
