@@ -1,5 +1,3 @@
-__Grigore: This page is for developers and it is under heavy development.  I (Grigore) will send a message to the k-list when done.__
-
 # Overview
 
 KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
@@ -186,17 +184,17 @@ With the above, we can mechanically translate the KOOL configuration above into 
 ```
 syntax TopCell      ::= "<T>" Threads Store Busy Terminated In Out NextLoc Classes "</T>"  [topcell, color="red"]
                       | "initTop"  [initializer]
-rule initTop => <T> initThreads initStore initBusy initTerminated initIn initOut initNextLoc initClasses </T>  [structural]
+rule initTop => <T> initThreads initStore initBusy initTerminated initIn initOut initNextLoc initClasses </T>  [macro]
 
 syntax Threads      ::= "<threads>" ThreadBag "<threads>"  [cell, color="orange"]
                       | "initThreads"  [initializer]
-rule initThreads => <threads> .ThreadBag </threads>  [structural]
+rule initThreads => <threads> .ThreadBag </threads>  [macro]
 
 syntax ThreadBag    ::= Thread | ".ThreadBag" | ThreadBag ThreadBag  [assoc, comm, unit(.ThreadBag)]
 
 syntax Thread       ::= "<thread>" KCell Control EnvCell Holds ThreadId "</thread>"  [cell, color="yellow"]
                       | "initThread"  [initializer]
-rule initThread => <thread> initKCell initControl initEnvCell initHolds initThreadId </threads>  [structural]
+rule initThread => <thread> initKCell initControl initEnvCell initHolds initThreadId </threads>  [macro]
 
 syntax KCell        ::= "<k>" K "</k>"  [maincell, color="green"]
                       | "initKCell"  [initializer]
@@ -204,93 +202,93 @@ rule initKCell => <k> ($PGM:Stmts ~> execute) </k>
 
 syntax Control      ::= "<control>" FStack XStack Return CrntObj "</contol>"  [cell, color="cyan"]
                       | "initControl"  [initializer]
-rule initControl => <control> initFstack initXStack initReturn initCrntObj </control>  [structural]
+rule initControl => <control> initFstack initXStack initReturn initCrntObj </control>  [macro]
 
 syntax FStack       ::= "<fstack>" List "</fstack>"  [cell, color="blue"]
                       | "initFStack"  [initializer]
-rule initFStack => <fstack> .List </fstack>  [structural]
+rule initFStack => <fstack> .List </fstack>  [macro]
 
 syntax XStack       ::= "<xstack>" List "</xstack>"  [cell, color="purple"]
                       | "initXstack"  [initializer]
-rule initXStack => <xstack> .List </xstack>  [structural]
+rule initXStack => <xstack> .List </xstack>  [macro]
 
 syntax Return       ::= "<return>" Type "</return>"  [cell, color="LimeGreen"]
                       | "initReturn"  [initializer]
-rule initReturn => <return> void </return>  [structural]
+rule initReturn => <return> void </return>  [macro]
 
 syntax CrntObj      ::= "<crntObj>" CrntClass EnvStack Location "</crntObj>"  [cell, color="Fuchsia"]
                        | "initCrntObj"  [initializer]
-rule initCrntObj => <crntObj> initCrntClass initEnvStack initLocation </crntObj>  [structural]
+rule initCrntObj => <crntObj> initCrntClass initEnvStack initLocation </crntObj>  [macro]
 
 syntax CrntClass    ::= "<crntClass>" Id "</crntClass>"  [cell]
                       | "initCrntClass"  [initializer]
-rule initCrntClass => <crntClass> Object </crntClass>  [structural]
+rule initCrntClass => <crntClass> Object </crntClass>  [macro]
 
 syntax EnvStack     ::= "<envStack>" List "</envStack>"  [cell]
                       | "initEnvStack"  [initializer]
-rule initEnvStack => <envStack> .List </envStack>  [structural]
+rule initEnvStack => <envStack> .List </envStack>  [macro]
 
 syntax Location     ::= "noLocation" | "<location>" K "</location>"     [cell]
                       | "initLocation"  [initializer]
-rule initLocation => noLocation  [structural]
+rule initLocation => noLocation  [macro]
 
 syntax EnvCell      ::= "<env>" Map "</env>"  [cell, color="violet"]
                       | "initEnvCell"  [initializer]
-rule initEnvCell => <env> .Map </env>  [structural]
+rule initEnvCell => <env> .Map </env>  [macro]
 
 syntax Holds        ::= "<holds>" Map "</holds>"  [cell, color="black"]
                       | "initHolds"  [initializer]
-rule initHolds => <holds> .Map </holds>  [structural]
+rule initHolds => <holds> .Map </holds>  [macro]
 
 syntax ThreadId     ::= "<id>" Int "</id>"  [cell, color="pink"]
                       | "initThreadId"  [initializer]
-rule initThreadId => <id> 0 </id>  [structural]
+rule initThreadId => <id> 0 </id>  [macro]
 
 syntax Store        ::= "<store>" Map "</store>"            [cell, color="white"]
                       | "initStore"  [initializer]
-rule initStore => <store> .Map </store>  [structural]
+rule initStore => <store> .Map </store>  [macro]
 
 syntax Busy         ::= "<busy>" Set "</busy>"              [cell, color="cyan"]
                       | "initBusy"  [initializer]
-rule initBusy => <busey> .Set </busy>  [structural]
+rule initBusy => <busey> .Set </busy>  [macro]
 
 syntax Terminated   ::= "<terminated>" Set "</terminated>"  [cell, color="red"]
                       | "initTerminated"  [initializer]
-rule initTerminated => <terminated> .Set </terminated>  [structural]
+rule initTerminated => <terminated> .Set </terminated>  [macro]
 
 syntax In           ::= "<in>" List "</in>"                 [cell, color="magenta", stream="stdin"]
                       | "initIn"  [initializer]
-rule initIn => <in> .List </in>  [structural]
+rule initIn => <in> .List </in>  [macro]
 
 syntax Out          ::= "<out>" List "</out>"               [cell, color="brown", stream="stdout"]
                       | "initIn"  [initializer]
-rule initIn => <in> .List </in>  [structural]
+rule initIn => <in> .List </in>  [macro]
 
 syntax NextLoc      ::= "<nextLoc>" Int "</nextLoc>"        [cell, color="gray"]
                       | "initNextLoc"  [initializer]
-rule initNExtLoc => <nextLoc> 0 </nextLoc>  [structural]
+rule initNExtLoc => <nextLoc> 0 </nextLoc>  [macro]
 
 syntax Classes      ::= "<classes>" ClassBag "<classes>"         [cell, color="Fuchsia"]
                       | "initClasses"  [initializer]
-rule initClasses => <classes> .ClassBag </classes>  [structural]
+rule initClasses => <classes> .ClassBag </classes>  [macro]
 
 syntax ClassBag     ::= Class | ".ClassBag" | ClassBag ClassBag  [assoc, comm, unit(.ClassBag)]
 
 syntax Class        ::= "<class>" ClassName Extends Declarations "</class>"  [cell, color="Fuchsia"]
                       | "initClass"  [initializer]
-rule initClass => <class> initClassName initExtends initDeclarations </class>  [structural]
+rule initClass => <class> initClassName initExtends initDeclarations </class>  [macro]
 
 syntax ClassName    ::= "<className>" Id "</className>"          [cell, color="Fuchsia"]
                       | "initClassName"  [initializer]
-rule initClassName => <className> Main </className>  [structural]
+rule initClassName => <className> Main </className>  [macro]
 
 syntax Extends      ::= "<extends>" Id "</extends>"              [cell, color="Fuchsia"]
                       | "initExtends"  [initializer]
-rule initExtends => <classExtends> Object </extends>  [structural]
+rule initExtends => <classExtends> Object </extends>  [macro]
 
 syntax Declarations ::= "<declarations>" K "</declarations>"     [cell, color="Fuchsia"]
                       | "initDeclarations"  [initializer]
-rule initDeclarations => <declarations> .K </declarations>  [structural]
+rule initDeclarations => <declarations> .K </declarations>  [macro]
 ```
 
 
