@@ -72,8 +72,9 @@ This path begins in parallel with the front end path, and combines after the fir
 
 1. Create and merge the new data structures.
 2. Create and merge the visitors for the new data structures in their final form (except for incremental computation of data as the definition changes)
+3. Migrate the Java backend macro expansion to happen over KIL in the compiler phase.
 3. Create converters from the old KIL to the new KORE and from the new KORE to the old KIL. This will require determining the form the context information should take in the new KORE, ie, determine what information should become attributes, and what information should become incrementally updated indices on the data structure itself.
-4. Attempt to create and merge a hybrid implementation which puts these two transformations at either the beginning or end of the compilation pipeline (to be determined later) and passes all existing tests.
+4. Attempt to create and merge a hybrid implementation which puts these two transformations at either the beginning or end of the compilation pipeline (to be determined later) and passes all existing tests. When the pipeline reaches the end of compilation, change the code to initialize the configuration to take it from the macro-expanded initializer.
 5. Gradually step the portion using the new KORE outward until it covers the entire compilation pipeline.
 6. Create a converter from the new KORE to the java backend KIL, and from the old frontend representation to the new KORE.
 7. Delete all parts of the old KIL not used by the frontend.
