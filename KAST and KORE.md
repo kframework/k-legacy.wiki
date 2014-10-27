@@ -125,6 +125,11 @@ Translated to KORE, these become:
 
 ## Cells, Configurations, and Configuration Abstraction
 
+Defining configurations, with all the fancy cell attributes and multiplicities, can be easily represented using the basic KORE language.
+All we need to do is to introduce some syntax attributes and to establish some conventions about what they mean in terms of configuration building.
+We next discuss one such proposal by means of an example configuration.
+Consider the most complex configuration that we have in the tutorial, that of typed KOOL:
+
 ```
   configuration <T color="red">
                   <threads color="orange">
@@ -134,9 +139,9 @@ Translated to KORE, these become:
                       <control color="cyan">
                         <fstack color="blue"> .List </fstack>
                         <xstack color="purple"> .List </xstack>
-                        <return color="LimeGreen"> void </return>  // KOOL
+                        <return color="LimeGreen"> void </return>
                         <br/>
-                        <crntObj color="Fuchsia">  // KOOL
+                        <crntObj color="Fuchsia">
                            <crntClass> Object </crntClass>
                            <envStack> .List </envStack>
                            <location multiplicity="?"> .K </location>
@@ -156,7 +161,7 @@ Translated to KORE, these become:
                   <out color="brown" stream="stdout"> .List </out>
                   <nextLoc color="gray"> 0 </nextLoc>
                   <br/>
-                  <classes color="Fuchsia">        // KOOL
+                  <classes color="Fuchsia">
                      <class multiplicity="*" color="Fuchsia">
                         <className color="Fuchsia"> Main </className>
                         <extends color="Fuchsia"> Object </extends>
@@ -164,6 +169,128 @@ Translated to KORE, these become:
                      </class>
                   </classes>
                 </T>
+```
+
+Let consider the following "builtin" attributes; we may even change their name to start with `#`:
+
+1. `cell` - this states that the current production is defining a cell.
+
+2. `topcell` - same as above, but the cell is the top cell of the configuration.  Each module has precisely one such top cell, which can be implicit or explicit.  Once a module M1 is imported by another module M2, the topcell of M1 is lost and the new top cell is that of M2.
+
+3. `maincell` - this is the default cell, typically the k cell; but sometimes it may be called `type` if we define a type system, or `code` if we define a code generator, etc.  Anyway, the point is that we need such a cell so we can write rules like `rule I1 + I2 => I1 +Int I2`.
+
+4. `initializer` - this is an attribute that can be associated to precisely one constant of a cell sort, and says how that cell is initialized.
+
+With the above, we can mechanically translate the KOOL configuration above into the following KORE code:
+
+```
+syntax TopCell      ::= "<T>" Threads Store Busy Terminated In Out NextLoc Classes "</T>"  [topcell, color="red"]
+                      | "initTop"  [initializer]
+rule initTop => <T> initThreads initStore initBusy initTerminated initIn initOut initNextLoc initClasses </T>  [structural]
+
+syntax Threads      ::= "<threads>" ThreadBag "<threads>"  [cell, color="orange"]
+                      | "initThreads"  [initializer]
+rule initThreads => <threads> .ThreadBag </threads>  [structural]
+
+syntax ThreadBag    ::= Thread | ".ThreadBag" | ThreadBag ThreadBag  [assoc, comm, unit(.ThreadBag)]
+
+syntax Thread       ::= "<thread>" KCell Control EnvCell Holds ThreadId "</thread>"  [cell, color="yellow"]
+                      | "initThread"  [initializer]
+rule initThread => <thread> initKCell initControl initEnvCell initHolds initThreadId </threads>  [structural]
+
+syntax KCell        ::= "<k>" K "</k>"  [maincell, color="green"]
+                      | "initKCell"  [initializer]
+rule initKCell => <k> ($PGM:Stmts ~> execute) </k>
+
+syntax Control      ::= "<control>" FStack XStack Return CrntObj "</contol>"  [cell, color="cyan"]
+                      | "initControl"  [initializer]
+rule initControl => <control> initFstack initXStack initReturn initCrntObj </control>  [structural]
+
+syntax FStack       ::= "<fstack>" List "</fstack>"  [cell, color="blue"]
+                      | "initFStack"  [initializer]
+rule initFStack => <fstack> .List </fstack>  [structural]
+
+syntax XStack       ::= "<xstack>" List "</xstack>"  [cell, color="purple"]
+                      | "initXstack"  [initializer]
+rule initXStack => <xstack> .List </xstack>  [structural]
+
+syntax Return       ::= "<return>" Type "</return>"  [cell, color="LimeGreen"]
+                      | "initReturn"  [initializer]
+rule initReturn => <return> void </return>  [structural]
+
+syntax CrntObj      ::= "<crntObj>" CrntClass EnvStack Location "</crntObj>"  [cell, color="Fuchsia"]
+                       | "initCrntObj"  [initializer]
+rule initCrntObj => <crntObj> initCrntClass initEnvStack initLocation </crntObj>  [structural]
+
+syntax CrntClass    ::= "<crntClass>" Id "</crntClass>"  [cell]
+                      | "initCrntClass"  [initializer]
+rule initCrntClass => <crntClass> Object </crntClass>  [structural]
+
+syntax EnvStack     ::= "<envStack>" List "</envStack>"  [cell]
+                      | "initEnvStack"  [initializer]
+rule initEnvStack => <envStack> .List </envStack>  [structural]
+
+syntax Location     ::= "noLocation" | "<location>" K "</location>"     [cell]
+                      | "initLocation"  [initializer]
+rule initLocation => noLocation  [structural]
+
+syntax EnvCell      ::= "<env>" Map "</env>"  [cell, color="violet"]
+                      | "initEnvCell"  [initializer]
+rule initEnvCell => <env> .Map </env>  [structural]
+
+syntax Holds        ::= "<holds>" Map "</holds>"  [cell, color="black"]
+                      | "initHolds"  [initializer]
+rule initHolds => <holds> .Map </holds>  [structural]
+
+syntax ThreadId     ::= "<id>" Int "</id>"  [cell, color="pink"]
+                      | "initThreadId"  [initializer]
+rule initThreadId => <id> 0 </id>  [structural]
+
+syntax Store        ::= "<store>" Map "</store>"            [cell, color="white"]
+                      | "initStore"  [initializer]
+rule initStore => <store> .Map </store>  [structural]
+
+syntax Busy         ::= "<busy>" Set "</busy>"              [cell, color="cyan"]
+                      | "initBusy"  [initializer]
+rule initBusy => <busey> .Set </busy>  [structural]
+
+syntax Terminated   ::= "<terminated>" Set "</terminated>"  [cell, color="red"]
+                      | "initTerminated"  [initializer]
+rule initTerminated => <terminated> .Set </terminated>  [structural]
+
+syntax In           ::= "<in>" List "</in>"                 [cell, color="magenta", stream="stdin"]
+                      | "initIn"  [initializer]
+rule initIn => <in> .List </in>  [structural]
+
+syntax Out          ::= "<out>" List "</out>"               [cell, color="brown", stream="stdout"]
+                      | "initIn"  [initializer]
+rule initIn => <in> .List </in>  [structural]
+
+syntax NextLoc      ::= "<nextLoc>" Int "</nextLoc>"        [cell, color="gray"]
+                      | "initNextLoc"  [initializer]
+rule initNExtLoc => <nextLoc> 0 </nextLoc>  [structural]
+
+syntax Classes      ::= "<classes>" ClassBag "<classes>"         [cell, color="Fuchsia"]
+                      | "initClasses"  [initializer]
+rule initClasses => <classes> .ClassBag </classes>  [structural]
+
+syntax ClassBag     ::= Class | ".ClassBag" | ClassBag ClassBag  [assoc, comm, unit(.ClassBag)]
+
+syntax Class        ::= "<class>" ClassName Extends Declarations "</class>"  [cell, color="Fuchsia"]
+                      | "initClass"  [initializer]
+rule initClass => <class> initClassName initExtends initDeclarations </class>  [structural]
+
+syntax ClassName    ::= "<className>" Id "</className>"          [cell, color="Fuchsia"]
+                      | "initClassName"  [initializer]
+rule initClassName => <className> Main </className>  [structural]
+
+syntax Extends      ::= "<extends>" Id "</extends>"              [cell, color="Fuchsia"]
+                      | "initExtends"  [initializer]
+rule initExtends => <classExtends> Object </extends>  [structural]
+
+syntax Declarations ::= "<declarations>" K "</declarations>"     [cell, color="Fuchsia"]
+                      | "initDeclarations"  [initializer]
+rule initDeclarations => <declarations> .K </declarations>  [structural]
 ```
 
 
