@@ -5,7 +5,7 @@ Since it's a little complex I (@dwightguth) decided to write up a wiki page for 
 
 # Representations and Components
 
-We can imagine the pipeline of the K framework as a set of transformations between three distinct representations of definitions and terms, and the components which link these representations together.
+We can imagine the pipeline of the K framework as a set of transformations between four distinct representations of definitions and terms, and the components which link these representations together.
 
 1. **Text**: This is the textual representation of concrete syntax which is parsed by the parser.
 2. **Concrete Syntax**: This is the parse tree of the textual representation which has a 1-1 correspondence with the original text that was parsed.
