@@ -1,3 +1,5 @@
+__This is an old page; see https://github.com/kframework/k/wiki/KAST-and-KORE.__
+
 #Introduction
 
 This proposal is about the syntax of KAST, which is the fragment of K where sentences
