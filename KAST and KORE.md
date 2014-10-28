@@ -148,6 +148,14 @@ Translated to KORE, these become:
     rule `_+_`(E1,E2) => E1 ~> `HOLE+_`(E2) requires isExp(E1) andBool isExp(E2) andBool notBool(isKResult(E1))
     rule E1 ~> `HOLE+_`(E2) => `_+_`(E1,E2) requires isExp(E1) andBool isExp(E2) andBool isKResult(E1)
 
+## Meta-Data
+
+It may be the case that we sometimes want to associate meta-data to terms in K sentences, for example to store its precise location in the original .k file, to store its inferred sort(s) by the frontend, to store the original fragment of the input definition that it corresponds to, etc.
+These meta-data can be useful for many reasons, for example for error reporting purposes, for tracing, for debugging, etc.
+We prefer to not add special syntax for meta-data, for the same reason we prefferred to add no special syntax for K attributes: the syntax of KAST is meant to be powerful enough to abstractly represent the syntax of any language, so it should be able to also represent the syntax of our particular languages for meta-data or for attributes.
+Many encodings are possible here, but for uniformity with other notations let us assume a special KLabel `#KMetaData` that takes two KAST term arguments, one which is the term to attach the metadata and the other is the metadata itself.  For example, `#KMetaData(T,M)` represents the meta-data `M` associated to term `T`.
+If a particular backend is not interested in the meta-data then it can simply drop it from its input KORE.
+
 ## Cells, Configurations, and Configuration Abstraction
 
 Defining configurations, with all the fancy cell attributes and multiplicities, can be easily represented using the basic KORE language.
