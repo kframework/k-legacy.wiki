@@ -2,6 +2,9 @@ __This page is more recent than https://github.com/kframework/k/wiki/KAST and ht
 replace them completely.  The old pages may still be useful as a reference and
 for questions that have not been moved here yet.__
 
+__Please also consult https://github.com/kframework/k/wiki/Design-of-the-new-compiler-parser
+if interested in how the translation to KORE is being planned.__
+
 # Overview
 
 KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
