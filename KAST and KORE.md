@@ -167,7 +167,7 @@ If a particular backend is not interested in the meta-data then it can simply dr
 
 Defining configurations, with all the fancy cell attributes and multiplicities, can be easily represented using the basic KORE language.
 All we need to do is to introduce some syntax attributes and to establish some conventions about what they mean in terms of configuration building.
-We next discuss one such proposal by means of an example configuration.
+We next discuss our proposal by means of an example configuration.
 Consider the most complex configuration that we have in the tutorial, that of typed KOOL:
 
 ```
@@ -211,7 +211,7 @@ Consider the most complex configuration that we have in the tutorial, that of ty
                 </T>
 ```
 
-Let consider the following "builtin" attributes; we may even change their name to start with `#`:
+Let us consider the following "builtin" attributes; we may even change their name to start with `#`:
 
 1. `cell` - this states that the current production is defining a cell.
 
@@ -333,6 +333,20 @@ syntax Declarations ::= "<declarations>" K "</declarations>"     [cell, color="F
 rule initDeclarations => <declarations> .K </declarations>  [macro]
 ```
 
+This KORE code has multiple benefits, besides the fact that it uses a subset of the syntax:
+
+* It makes configurations and cells fall under the same general approach to syntax that we have in K, and in particular allows us to pass cells around, visit them, etc., using the same general machinery.
+
+* It makes it explicit how each cell is to be initialized by the configuration concretization pass.
+
+* It gives each cell a name, so we can more modularly built configurations, including configurations with "recursive" cells, as we need for example to define process calculi like CCS, CSP, Pi calculus, etc.
+
+* It will facilitate adding operations on configurations, as we discussed many times in the past.  For example, adding an operation merging two configurations into one, say one for the dynamic semantics and one for type system of a language, will simply be `syntax AggregTopCell ::= <aggreg> DynamicTopCell TypeTopCell </aggreg>`.
+Similarly, more complex aggregations of configurations will also be possible; for example, we can define an operation, or make it builtin, `#KMerge(Cell1, Cell2)` which traverses the two configurations and merges their cells in some smart way.
+
+Note that all the rules above were tagged as `macro`.
+That means that they will be applied statically, at kompile time,
+so `krun` will still receive one large, flat configuration holding references to configuration variables that can be instantiated by `krun`.  BTW: these configuration *variables* are in fact *constants*.
 
 # Kuestions
 
