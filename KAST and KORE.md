@@ -1,3 +1,7 @@
+__This page is more recent than https://github.com/kframework/k/wiki/KAST and https://github.com/kframework/k/wiki/Kore-Design, and it is meant to eventually
+replace them completely.  The old pages may still be useful as a reference and
+for questions that have not been moved here yet.__
+
 # Overview
 
 KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
