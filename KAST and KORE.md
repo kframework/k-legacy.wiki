@@ -87,21 +87,12 @@ K can be desugared into KORE by applying one of more of the following:
 
 3. Use special KLabels to enable special functionality at runtime or to hold certain meta-data in terms.  For example, if we want to associate meta-data `M` to K term `T`, then we can use a special KLabel, say `#KMetaData`, and replace `T` with `#KMetaData(T,M)`.
 
-The above can best be implemented in K itself, of course, but the general consensus is that K is not ready yet for defining itself, at least performance-wise.  We are looking forward to doing it soon, though!
+This translation from K to KORE can be best implemented in K itself, of course, but the general consensus is that K is not ready for defining itself yet, at least performance-wise.  We are looking forward to doing it soon, though!
 
-## Default KLabels
+## From Outer to Outer KORE
 
-KORE expects that all productions have explicit KLabels in their list of attributes.
-Therefore, from KORE's perspective, the particular KLabel name associated to a production is irrelevant.
-That is frontend's problem.
-For example, if we decide that we want the various lists over related sorts, e.g., `ExpList`, `IntList`, `ValList`, to all have the same KLabel `_,_`, like we do now, then the frontend will assign all three comma productions the same KLabel, `_,_`.
-If we decide that we want them to have different KLabels, for example for a particular backend, then we can instruct the frontend to associate them distinct KLabels, e.g.,
-
-    `_,_:ExpList*ExpList->ExpList`
-    `_,_:ValList*ValList->ValList`
-    `_,_:IntList*IntList->IntList`
-
-Anyway, the point is that it is not KORE's problem, and that we should start with whatever default we have now in the frontend, but likely allow more flexibility in it later on, to accommodate backends which do not want to calculate the least sort of a term dynamically.
+Translating all language-independent K constructs to the KORE subset should be relatively easy.
+That includes translating syntax declarations with multiple productions for the same sort into separate syntax declarations with only one production each, translating syntax declarations with blocks of priorities into separate syntax declarations and separate priority block declarations, translating list/set/bag/map declarations of the form `List{Sort,"separator"} into corresponding ordinary KORE syntax declarations with assoc/comm/unit attributes as explained below, and so on.
 
 ## Lists, Sets, Bags and Matching Modulo
 
@@ -124,6 +115,19 @@ Internally, the backends with support for associative matching will identify
 `` `_,_`(`_,_`(a,b,.SortList(.KList)),`_,_`(c),.SortList(.KList),d) ``
 with
 `` `_,_`(a,b,c,d) ``.
+
+## Default KLabels
+
+KORE expects that all productions have explicit KLabels in their list of attributes, so from KORE's perspective, the particular KLabel name associated to a production is irrelevant.
+That is frontend's problem.
+For example, if we decide that we want the various lists over related sorts, e.g., `ExpList`, `IntList`, `ValList`, to all have the same KLabel `_,_`, like we do now, then the frontend will assign all three comma productions the same KLabel, `_,_`.
+If we decide that we want them to have different KLabels, for example for a particular backend, then we can instruct the frontend to associate them distinct KLabels, e.g.,
+
+    `_,_:ExpList*ExpList->ExpList`
+    `_,_:ValList*ValList->ValList`
+    `_,_:IntList*IntList->IntList`
+
+Anyway, the point is that it is not KORE's problem, and that we should start with whatever default we have now in the frontend, but likely allow more flexibility in it later on, to accommodate backends which do not want to or cannot calculate the least sort of a term dynamically.
 
 ## Freezers and HOLE
 
