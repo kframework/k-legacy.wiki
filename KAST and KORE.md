@@ -79,6 +79,16 @@ __(Grigore says: change this link after we merge)__
 
 # From K to KORE
 
+K can be desugared into KORE by applying one of more of the following:
+
+1. Incrementally translate K constructs into combinations of KORE constructs, until all non-KORE constructs are eliminated; for example, translating `syntax Sort ::= Prod1 | Prod2` into `syntax Sort ::= Prod1  syntax Sort ::= Prod2`.
+
+2. Use special attributes to give special meaning to certain KLabels.  For example, `syntax StateCell ::= "<state>" Map "</state>  [cell]"` defines a configuration cell.  See details below for how to translate entire configuration declarations to ordinary KORE syntax (with no syntactic support for configurations).
+
+3. Use special KLabels to enable special functionality at runtime or to hold certain meta-data in terms.  For example, if we want to associate meta-data `M` to K term `T`, then we can use a special KLabel, say `#KMetaData`, and replace `T` with `#KMetaData(T,M)`.
+
+The above can best be implemented in K itself, of course, but the general consensus is that K is not ready yet for defining itself, at least performance-wise.  We are looking forward to doing it soon, though!
+
 ## Default KLabels
 
 KORE expects that all productions have explicit KLabels in their list of attributes.
