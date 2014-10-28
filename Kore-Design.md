@@ -1,3 +1,5 @@
+__This is an old page; see https://github.com/kframework/k/wiki/KAST-and-KORE.__
+
 # The new Kore
 
 We have more or less agreed on a design for Kore. Here's the syntax:
