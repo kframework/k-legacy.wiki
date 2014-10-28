@@ -63,12 +63,14 @@ Besides the restrictions given by the reduced syntax of KORE, there are a few
 additional restrictions that need to be respected in order for a K definition
 to be considered proper KORE:
 
-* a
+* Each proper (i.e., non-subsort) production should have precisely one klabel attribute.
 
-* b
+* Only klabels defined as above or defined independently can be used in rules.
 
+* All variables in all rules are sorted (using sort membership side conditions).
 
--- don't forget: in KORE each production comes with an explicitly given KLabel.
+* All "requires" commands and all "imports" statements are explicitly listed.
+Exception makes the syntax of K/KAST/KORE itself, which for now we will assume is included automatically (this sentence will make more sense when we can define the syntax of K itself, which will be hooked to the K API).  The reason we do that is because we do not want it to interfere with the syntax that the program parser will use to parse programs.
 
 # Examples
 
@@ -308,3 +310,9 @@ rule initDeclarations => <declarations> .K </declarations>  [macro]
 ## What does the `token` attribute do?
 
 -- explain `token` used when defining a constant, e.g., `syntax Id ::= "main" [token]`
+
+# Issues, Questions, Concerns
+
+* So we required that each proper (i.e., non-subsort) production should have precisely one klabel attribute.  Should we also require it for subsort productions, and then have another attribute to state that we want the sort inclusion to be injected?
+
+* It is not entirely clear whether we want `requires` and `ensures` to be constructors for rules, contexts, etc., or for KItems.
