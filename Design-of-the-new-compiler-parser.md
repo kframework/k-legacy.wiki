@@ -26,8 +26,6 @@ The second component of the system is the flattener. This relatively small compo
 
 The third component of the system is the compiler. This is the component which performs transformations over the input and generates all the data needed for krun to be able to execute programs. The output of this stage is in the same format as the input, but potentially transformed and annotated with information to allow it to be more efficiently executable. It should be possible for developers to serialize the definition immediately before passing it to the compiler backend, load it back, and obtain the exact same set of information.
 
-__Grigore says: I'd like to replace the following two subsections__
-
 ## KORE -> Backend representation
 
 The fourth component is the compiler backend. This component takes the transformed KORE and performs backend-specific postprocessing on it, outputting an internal representation in whatever format is needed to execute. For example, the maude backend outputs maude files, and the java backend outputs a serialized representation of the definition.
@@ -37,21 +35,6 @@ The code of this component is also shared with the next component, which uses it
 ## Input KORE -> output KORE
 
 The fifth component of the system is the executor, or krun backend. This takes the input configuration, which is constructed by the krun frontend, and performs whatever analysis is specified by krun (eg execution, search, model checking, etc). The input configuration can be specified as text, which will be parsed, flattened, and compiled, or as KORE, which will be compiled directly. The output configuration should be able to be passed back to the system to be executed further, as well as be serialized to text in the KORE format. The backend is free to convert internally to its own representation of the input, and then from its own representation of the output back to KORE.
-
-__Grigore says: With the following two__
-
-## KORE -> Backend representation
-
-The fourth component is the compiler backend. This component takes the transformed KORE and performs backend-specific postprocessing on it, outputting an internal representation in whatever format is needed to execute. For example, the maude backend outputs maude files, and the java backend outputs a serialized representation of the definition.
-This component also takes fragments of KORE, such as K terms (e.g., configurations) and transforms them into backend-specific internal representations.
-
-## Backend representation -> KORE
-
-The fifth component of the system is the executor, or krun backend. This takes a language definition and an input configuration, and performs whatever analysis is specified by krun (e.g. execution, search, model checking, etc).
-The language definition as well as the input configuration can be specified as text, which will be parsed, flattened, and compiled, or as KORE, which will be compiled directly, or as binary if these have been already compiled, or combinations of these.  Once the backend does its computation or analysis, it needs to output its results (a configuration, a set of configurations, error messages, etc.) back to the system to be executed further.  This requires each backend to provide a (partial) transformation from its internal representation to KORE; this transformation may be partial, in that it may only work on internal representations of certain data-structures.
-
-Anyway, the point here is that the chain KORE -> Backend representation -> KORE allows backends to be regarded as "KORE (definition) x KORE (input) -> KORE (output)" transformations.
-
 
 ## KORE -> Concrete Syntax
 
