@@ -12,8 +12,8 @@ with syntax in labelled form, e.g.
     `if(_)_else_`(B,S1,S2)
 
 KAST serves two major purposes:
-(1) it serves as an escape mechanism to avoid parsing ambiguities in sentences; and
-(2) it can be parsed using the generic K parser in one pass, avoiding the expensive
+(1) it is an escape mechanism to avoid parsing ambiguities in sentences; and
+(2) it can be parsed using the generic K parser in one pass, avoiding the expensive and complex
 step of generating parsers for the user-defined syntax combined with the generic K syntax.
 
 KORE is a minimal fragment of K, powerful enough to represent any K definition without
@@ -40,7 +40,7 @@ the K API, which corresponds to writing KORE definitions but skipping their pars
 #KORE
 
 The syntax of KORE, defined using K, can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k).
-__(Grigore: change this link after we merge)__
+__(Grigore says: change this link after we merge)__
 KORE defines a core subset of K, with the property that any K definition can be
 mechanically translated to a definition using only KORE.
 An additional property of KORE is that we do not want to lose anything from
@@ -62,7 +62,7 @@ We designed KORE based on the following three requirements:
 # Examples
 
 Several examples of languages written in KORE can be found [HERE](https://github.com/kframework/k/blob/kast-in-K/samples/kast/).
-__(Grigore: change this link after we merge)__
+__(Grigore says: change this link after we merge)__
 
 # From K to KORE
 
