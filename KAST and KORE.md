@@ -363,8 +363,21 @@ The `token` attribute associated to a production for a sort `Sort` will wrap up 
   rule #token(S:KString, "Bubble") => #parse(S, "K", "KAST")
 ```
 
+## How To Encode Meta-Data and Attributes?
 
-# Issues, Questions, Concerns
+We have many options to encode these and I have no particular preference.
+One thing is clear, these encodings are going to be ugly.  For example,
+```
+    syntax Exp ::= Exp "+" Exp  [strict(1,2), plus]
+```
+is going to be at least as ugly as
+```
+    syntax Exp ::= Exp "+" Exp  [#KAttributes(`strict`(#token("1","Int"), #token("2", "Int)), `plus`(.::KList))]
+```
+The point here is that we don't want to invent some new, adhoc syntax for encoding attributes and meta-data, but instead to use the same KAST syntax that we already have.
+It is likely that the kompiler and backend developers will prefer to work with maps, sets, lists, etc., as attributes and meta-data instead of K terms, but like with anything else, there will be back-and-forth translations from their internal representation and such KAST representations.
+
+# Open Issues, Concerns
 
 * So we required that each proper (i.e., non-subsort) production should have precisely one klabel attribute.  Should we also require it for subsort productions, and then have another attribute to state that we want the sort inclusion to be injected?
 
