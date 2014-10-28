@@ -309,7 +309,17 @@ rule initDeclarations => <declarations> .K </declarations>  [macro]
 
 ## What does the `token` attribute do?
 
--- explain `token` used when defining a constant, e.g., `syntax Id ::= "main" [token]`
+The `token` attribute associated to a production for a sort `Sort` will wrap up the fragment of input parsed by that production, say `fragment`, as a token of sort `Sort` in the generated AST, that is, as `#token("fragment","Sort")`.  This has at least two important uses:
+
+1. It allows us to uniformly regard constants defined for semantic reasons as tokens; for example, `syntax Id ::= "main" [token]` will tell the parser to write `#token("main","Id")` instead of `` `main`(.::Klist) `` in any AST (both in programs and in semantics), this way relieving the user from treating two different cases in their semantics.  See also https://github.com/kframework/k/issues/817.
+
+2. It will allow us to define/implement multi-stage parsers in K, making use of the `#parse` command.  For example, we can first use a rougher but simpler/faster parser to put the sub-string to be parsed with another parser in a bubble, and then parse the bubble with the intended parser, as we do for parsing K itself with K's parser:
+
+```
+  syntax Bubble ::= List{BubbleItem,""}   [token]
+  rule #token(S:KString, "Bubble") => #parse(S, "K", "KAST")
+```
+
 
 # Issues, Questions, Concerns
 
