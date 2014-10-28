@@ -57,6 +57,17 @@ We designed KORE based on the following three requirements:
 
 3. It is minimal with the properties above
 
+## Additional KORE Requirements
+
+Besides the restrictions given by the reduced syntax of KORE, there are a few
+additional restrictions that need to be respected in order for a K definition
+to be considered proper KORE:
+
+* a
+
+* b
+
+
 -- don't forget: in KORE each production comes with an explicitly given KLabel.
 
 # Examples
