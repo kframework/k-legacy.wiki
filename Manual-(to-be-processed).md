@@ -878,6 +878,9 @@ In order to fix this problem, you can use `noAutoReject` attribute for `MyFloat`
 syntax MyFloat ::= Token{ "Infinity" } [notInRules, notInGround, noAutoReject]
 ```
 
+## ```[owise]``` rules only work for functions in the Java backend
+
+TODO(Cosmin): implement it properly using strategies
 
 ## Java backend non-termination Behavior
 
