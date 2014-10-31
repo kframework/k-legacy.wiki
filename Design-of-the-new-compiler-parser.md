@@ -88,3 +88,45 @@ This path begins in parallel with the front end path, and combines after the fir
 1. Create a new representation for the frontend concrete syntax, including visitors and a transformation from the new concrete syntax to the new KORE. This representation should share the same outer syntax as the new KORE.
 3. Create a hybrid implementation which puts transformations from the old concrete syntax to the new concrete syntax and from the new concrete syntax to the new KORE at the end of the parser pipeline.
 4. Gradually step the portion using the new concrete syntax outward until it covers the entire parser pipeline.
+
+# Breakdown of Context fields
+
+## To be moved to Definition and then modified in KORE:
+* `Map<String, Cell> cells`: to be replaced in KORE with index of cell productions by cell label
+* `Map<String, Sort> cellSorts`: to be removed in KORE and replaced with access to nonterminals of cell labels
+* `Map<String, Sort> configVarSorts`: to be replaced in KORE with automatically updated index
+* `BiMap<String, Production> conses`: to be removed in new parser
+* `ConfigurationStructureMap configurationStructureMap`: to be replaced in KORE with attributes on definition
+* `int maxConfigurationLevel`: to be replaced in KORE with attributes on definition
+
+## To be moved to Module and made to compute transitive closure, then modified in KORE:
+* `Set<Production> productions`: to be replaced in KORE with automatically updated index
+* `SetMultiMap<String, Production> klabels`: to be replaced in KORE with automatically updated index
+* `Map<Sort, Production> listProductions`: to be removed in KORE since lists become just a special case of other productions
+* `SetMultimap<String, Production> listKLabels`: to be removed in KORE since lists become just a special case of other productions
+* `Map<Sort, Production> canonicalBracketForSort`: to be replaced in KORE with automatically updated index
+* `Poset<Sort> subsorts`:  to be replaced in KORE with automatically updated index
+* `Poset<Sort> syntacticSubsorts`:  to be replaced in KORE with automatically updated index
+* `Poset<String> priorities`: to be replaced in KORE with automatically updated index
+* `Poset<String> assocLeft`: to be replaced in KORE with automatically updated index
+* `Poset<String> assecRight`: to be replaced in KORE with automatically updated index
+* `HashMap<Sort, String> freshFunctionNames`: to be replaced in KORE with attributes on the module.
+* `Map<Sort, DataStructureSort> dataStructureSorts`: to be replaced in KORE assoc, comm, etc attributes
+* `Set<Sort> tokenSorts`: to be replaced in KORE with automatically updated index
+
+## To be removed now
+* `Sort startSymbolPgm`: remove now and replace with configVarSorts
+* `SetMultiMap<String, Production> tags`: remove now and move computation to SDF parser.
+* `Map<String, ASTNode> locations`: remove now and move computation to Maude executor.
+* `Set<Sort> definedSorts`: remove now and replace with subsorts.elements
+* `boolean initialized`: remove now
+* `Map<String, CellDataStructure> cellDataStructures: remove now and move data to attribute on Cell declaration
+* `Set<Sort> variableTokenSorts`: remove now along with related feature.
+* `int numModules, numSentences, numProductions, numCells`: move to KompileFrontEnd.
+
+## To be kept in Context for the time being
+* `FileUtil`
+* `GlobalOptions`
+* `KompileOptions`
+* `KRunOptions`
+* `ColorOptions`
