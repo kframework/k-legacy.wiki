@@ -34,14 +34,7 @@ Suppose you are creating a pull request and you want to test your changes. This 
 
 ### Checkstyle
 
-Normally you can detect all checkstyle errors that the Jenkins build will generate by running `ant checkstyle`. However, because of the domain requirements, the checkstyle policy on copyright notices is such that it only checks the files modified in the current commit. Thus, in order to get the list of such changes from your local copy, you need to obtain a set of files modified by the commits you are pushing.
-
-If you are in the default case where you are pushing changes on a branch or a fork of a branch to upstream/master, you can obtain a list of files missing correct copyright information with the following commands:
-
-    git diff master --name-only > .checkstyle-files
-    ant checkstyle-copyright
-
-Depending on how you structure your pull request this may not do what you desire, however. It is your responsibility as a user of git in these cases to determine the correct revisions to diff against in order to generate the correct list of files modified by the pull request. You do not need to worry about any of this when Jenkins is testing; Jenkins will automatically generate the correct list of files by means of the git reflog, which tracks changes to refspecs in the same way that the git log tracks changes to the commit tree. If you don't want to worry about generating the correct list of files to add copyright notice to, you can always just create the pull request and then examine the console output on Jenkins of the build for errors.
+You can detect all checkstyle errors that the Jenkins build will generate by running `mvn verify -DskipTests -DskipKTest`. 
 
 ## Solving failed tests
 
