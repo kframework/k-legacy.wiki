@@ -1274,4 +1274,12 @@ There is the constraint as ` Res1 < ResCtx1` and ` Res1 < ResCtx1`.
 Of course, we may have ctx1 equal to ctx2 if ResCtx1 = ResCtx2.
 
 I think that mechanism is simple and it can be implemented in K, not necessarily in this form.
+
+## Nailgun
+
+To run K with nailgun, set the K_NAILGUN environment variable, and then spawn a server process to handle requests using the `kserver` command. It is recommended that the user start the server with a high timeout value to avoid disconnects which occur due to server latency. For example, to listen on port 2113 (the default) with a timeout of 100 seconds, run `kserver 2113 100000`.
+
+Following the start of the server, users can run commands against the server exactly identical to if they were running commands locally, so long as the K_NAILGUN variable is set. If it is not set, it defaults to running the command in a new process.
+
+It is encouraged that users run large test suites using nailgun, as the increase in speed associated with decreased startup costs per process is quite dramatic and can reach as high as 7-8x faster krun on small programs.
  
