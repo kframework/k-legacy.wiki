@@ -1282,4 +1282,18 @@ To run K with nailgun, set the K_NAILGUN environment variable, and then spawn a 
 Following the start of the server, users can run commands against the server exactly identical to if they were running commands locally, so long as the K_NAILGUN variable is set. If it is not set, it defaults to running the command in a new process.
 
 It is encouraged that users run large test suites using nailgun, as the increase in speed associated with decreased startup costs per process is quite dramatic and can reach as high as 7-8x faster krun on small programs.
- 
+
+## Fresh constants (```!X:Sort```)
+
+The ```!X:Sort``` notation generates fresh ```Sort``` constants based on an integer counter. Internally, the backend manages the counter and passes it to a function that returns the fresh constant. By default, K provides such functions only for ```Int``` and ```Id```. One can define such functions for other sorts as follows:
+
+```
+  syntax Sort ::= freshSort(Int)    [freshGenerator, function]
+  rule freshSort(I:Int) => ...
+```
+
+For instance, the function for ```Id``` is:
+
+```
+  rule freshId(I:Int) => #parseToken("Id", "_" +String Int2String(I))
+```
