@@ -28,6 +28,10 @@ The following types are implementations, i.e. final classes:
 - `KVariable(String name) extends KItem`
 - `KRewrite(K left, K right) extends KCollection`
 
+### Accessors
+
+The data structures are immutable so there are no setter methods. All other properties of the data structures can be accessed using a getter which has exactly the same name as the parameter in the constructor (except `ks`s which are described below). E.g., the left side of a `KRewrite` object `r` can be accessed with `r.left()`.
+
 ### `KCollection`
 
 `KCollection` represents a `K` which has child `K`s. It provides for its extending classes the following methods:
@@ -50,3 +54,12 @@ For now, the `Attributes` class is very basic. We'll make it smarter as the need
 ### Extending the KORE classes
 
 The KORE classes were designed with extensibility in mind. The first list of types above can be extended to create new classes which blend seamlessly. Frontends, backends, or compiler passes may add other classes for their own purposes, but those classes will not live in the .kore package. Still, following the interface will allow them to be pretty-printed, visited, etc. using the common infrastructure.
+
+## KORE outer classes
+
+The KORE outer classes follow very, very closely the syntax in [kore.k](https://github.com/kframework/k/blob/master/kernel/src/test/resources/kast/kore.k) (
+NOTE: The master version of is slightly outdated and doesn't contain the hook attributes. See [this](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k) version until it is merged). The data structure associated with each production is named in the hook attribute of the production. All list-like productions (`assoc` but not `comm`) become immutable lists in the data structures. All set-like productions (`assoc comm`) become immutable sets in the data structures. To create an immutable data structure programmatically, take the original data structure call `immutable` on it, e.g., a `java.util.Set` `s` is transformed to an immutable data structure by calling `immutable(s)`.
+
+To get a part of an outer structure, call the method named after that part. In general, the name is very intuitive (but we may try to find a way to annotate the `kore.k` syntax with the property names). E.g., to get the sentences of a module `m` call `m.sentences()`. It returns for now a Scala immutable data structure. Do not consider this data structure's API as part of the KORE API. Instead, consider it a an immutable black box of data. To use it, you need to convert it to whatever Java structure you like. If you want to iterate it, call `iterable` on it (e.g., `iterable(s)` where `s` is the immutable data structure, and you will get an `java.lang.Iterable<CorrectType>`. If you want to use the new Java 8 stream API, similarly, simply call `stream` on it.
+
+**NOTE: as this wiki is written by hand, there might be small differences between the implementation and the this description. Please let me know as soon as you encounter any differences and I'll fix them quickly.**
