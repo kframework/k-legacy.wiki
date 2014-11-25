@@ -33,6 +33,7 @@ The following types are implementations, i.e. final classes:
 `KCollection` represents a `K` which has child `K`s. It provides for its extending classes the following methods:
 
 - `String mkString(String separator)` concatenates all elements with the gives separator and returns the resulting `String`.
+- `List<K> list()` of the children.
 - `java.util.stream.Stream[K] stream()` of the children.
 - `Int size()`
 - `boolean isEmpty()`
