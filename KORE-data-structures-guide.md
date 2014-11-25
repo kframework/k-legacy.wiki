@@ -41,3 +41,9 @@ The following types are implementations, i.e. final classes:
 ### `Attributes`
 
 There is a non-`K` object `Attributes(Set<K> attributes)` which holds the attributes for each `K`. Almost all constructors of `K` types have an overloaded version which also takes an `Attributes` as the last argument. Futhermore, all `K`s have a `This copy(att: Attributes)` method which makes a copy of the `K` with new attributes. `This` is the type of the actual subclass of `K` being copied.
+
+For now, the `Attributes` class is very basic. We'll make it smarter as the need arises. I don't want to make it more complex then necessary by trying to anticipate future uses.
+
+### Extending the KORE classes
+
+The KORE classes were designed with extensibility in mind. The first list of types above can be extended to create new classes which blend seamlessly. Frontends, backends, or compiler passes may add other classes for their own purposes, but those classes will not live in the .kore package. Still, following the interface will allow them to be pretty-printed, visited, etc. using the common infrastructure.
