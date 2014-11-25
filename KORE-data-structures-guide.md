@@ -20,12 +20,12 @@ The following types are extensible:
 The following types are implementations, i.e. final classes:
 
 - `KString(String s)`
-- `KList extends KCollection`
-- `KApply extends KCollection, KItem`
+- `KList(K... ks) extends KCollection`
+- `KApply(Klabel label, KList klist) extends KCollection, KItem`
 - `KUninterpretedToken` is a `K` token which has not been downtermed. Do not construct directly but via `KToken(...) ` as mentioned above.
 - `ConcreteKLabel extends KLabel` is a `KLabel` with no special signification. Again, do not construct directly but via `KLabel(...) ` as mentioned above.
-- `KSequence extends KCollection` 
-- `KVariable extends KItem`
+- `KSequence(K... ks) extends KCollection` 
+- `KVariable(String name) extends KItem`
 - `KRewrite(K left, K right) extends KCollection`
 
 ### `KCollection`
@@ -37,6 +37,8 @@ The following types are implementations, i.e. final classes:
 - `Int size()`
 - `boolean isEmpty()`
 - `This map(Function<K, K>)`, where `This` is the type of the extending class (partial implementation because it requires hand-written code for each extending class -- due to limitations in the Java compiler).
+
+Any of the `KCollection` implementations above can also be constructed by passing in an `Iterable<K>` instead of a vararg list of arguments.
 
 ### `Attributes`
 
