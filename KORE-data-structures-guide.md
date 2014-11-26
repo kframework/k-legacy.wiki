@@ -4,9 +4,17 @@ The data structures are a programatic representation of [KORE's syntax](https://
 
 *I know several people asked for JavaDoc, and I actually started working on them, but then realized that it is not such a good idea. Having JavaDoc allows me to describe a rather large API, which may contain bugs. Describing the API by hand, on the wiki, forces me to keep it small. Also, if the API is too large to be described in a wiki page, we have failed.*
 
+The KORE data structures live in `org.kframework.kore`. Before using any data structure, do the following static import:
+```
+import static org.kframework.kore.Collections.*;
+```
+
 ## KAST (inner KORE)
 
-We describe all KORE KAST types below. When the type is followed by a parameter list it means those parameters can be used to construct the type.
+We describe all KORE KAST types below. When the type is followed by a parameter list it means those parameters can be used to construct the type. Do not construct the types using `new`. Instead, use the factory methods enabled by the following import:
+```
+import static org.kframework.kore.Constructors.*;
+```
 
 The following types are extensible:
 
@@ -56,6 +64,11 @@ For now, the `Attributes` class is very basic. We'll make it smarter as the need
 The KORE classes were designed with extensibility in mind. The first list of types above can be extended to create new classes which blend seamlessly. Frontends, backends, or compiler passes may add other classes for their own purposes, but those classes will not live in the .kore package. Still, following the interface will allow them to be pretty-printed, visited, etc. using the common infrastructure.
 
 ## KORE outer classes
+
+The KORE outer data structures live in `org.kframework.kore.outer`. To enable their constructors (factory methods), do:
+```
+import static org.kframework.kore.outer.Constructors.*;
+```
 
 The KORE outer classes follow very, very closely the syntax in [kore.k](https://github.com/kframework/k/blob/master/kernel/src/test/resources/kast/kore.k) (
 NOTE: The master version of is slightly outdated and doesn't contain the hook attributes. See [this](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k) version until it is merged). The data structure associated with each production is named in the hook attribute of the production. All list-like productions (`assoc` but not `comm`) become immutable lists in the data structures. All set-like productions (`assoc comm`) become immutable sets in the data structures. To create an immutable data structure programmatically, take the original data structure call `immutable` on it, e.g., a `java.util.Set` `s` is transformed to an immutable data structure by calling `immutable(s)`.
