@@ -808,7 +808,11 @@ anywhere: these are just rules which can apply anywhere they match, so they are 
 
 Currently the compilation process assumes that all KLabels having 'is' as a prefix are of the form 'isSort' where Sort is the name of a syntactic category.
 Therefore users defining their own labels should be aware of this and understand that defining and using an isXXX label which is not related to a sort XXX will 
-result in undefined behaviour.
+result in undefined behavior.
+
+## Kompile: Automatic module inclusion
+
+During kompilation, some predefined information is needed in order to parse a definition. All this information is stored in files in the `/include` directory from the distribution. The `autoincluded.k` is the root file and it is always required, unless the `--no-prelude` option is provided. From that file, the `AUTO-INCLUDED-MODULE` is automatically added to all the user defined modules. The single exception is the separate syntax module (usually main module suffixed by `-SYNTAX`, or specified in the command line). In this case only the `AUTO-INCLUDED-MODULE-SYNTAX` module is added, which contains only a minimal amount of syntax usually required to define a programming language. The user can always extend this behavior by manually adding the required modules, but the program parser may be corrupted with unwanted syntactic productions.
 
 ## Kompile: Automatic keyword rejection
 
