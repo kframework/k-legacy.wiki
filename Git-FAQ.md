@@ -71,7 +71,7 @@ Personally I recommend using simple to avoid accidentally pushing to branches yo
 
 13. (do this once) run `git remote add upstream git@github.com:kframework/k.git` (or use HTTPS if you prefer). This adds a remote repository to your local repository for the kframework/k repository.
 14. Run `git pull --rebase upstream <branch_name>` to sync a particular branch of your local repository with the main repository. Do 
-this if your branch is behind the master repository. **DO NOT DO THIS IF YOUR CODE HAS ALREADY BEEN CODE REVIEWED.** In this case, run `git pull upstream <branch_name>` in order to merge instead.
+this if your branch is behind the master repository. **DO NOT DO THIS IF YOUR CODE HAS ALREADY BEEN CODE REVIEWED.** This will destroy the commit history that the reviewer saw when they reviewed, and make it harder to continue the review later. In this case, run `git pull upstream <branch_name>` in order to merge instead.
 15. Run `git push origin <branch_name>` to sync your fork with your local repository, which should now contain the latest changes. If you get a message saying something similar to:
 ` ! [rejected]        master -> master (non-fast-forward)`
 You should try to determine whether or not your fork contains changes that your local repository does not which you want to keep. If it does, you will need to incorporate those changes into your working copy in order to proceed. However, if you are okay with removing the history from your fork which differs from the local repository, you can run `git push origin <branch_name> -f` to override this error.
