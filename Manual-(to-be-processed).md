@@ -1299,5 +1299,7 @@ The ```!X:Sort``` notation generates fresh ```Sort``` constants based on an inte
 For instance, the function for ```Id``` is:
 
 ```
-  rule freshId(I:Int) => #parseToken("Id", "_" +String Int2String(I))
+  rule freshId(I:Int) => #parseToken("Id", "#" +String Int2String(I))
 ```
+
+The convention is that fresh constants start with # and fresh variables with _, to keep them distinct.
