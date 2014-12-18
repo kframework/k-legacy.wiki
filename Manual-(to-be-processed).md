@@ -1303,3 +1303,18 @@ For instance, the function for ```Id``` is:
 ```
 
 The convention is that fresh constants start with # and fresh variables with _, to keep them distinct.
+
+## KLabel arity
+
+If you declare a production with no nonterminals of sort KLabel, this is a KLabel constant declaration. A KLabel constant declaration is treated the same as a declaration of a KItem, except that it does not have information pertaining to the arity and sort of its children. If sort information in required, they are assumed to be of sort K, and if the arity is required, an error is thrown unless the production is annotated with an "arity" attribute.
+
+For example, 
+
+```
+syntax KLabel ::= "foo" [arity(2)]
+```
+
+Is treated the same as the production
+```
+syntax KItem ::= foo(K, K) [klabel(foo)]
+```
