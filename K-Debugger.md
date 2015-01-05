@@ -1,3 +1,11 @@
+## Current Status
+Currently K has a textual debugger, which has the following functionality:
+* Stepping - Step by step execution is supported. The initial and subsequent configurations are displayed. User can specify the number of steps that should be taken.
+
+* Subsequent States - All possible states that can be reached from a particular state. Another state can be selected from these states for further execution.
+
+## Future Direction
+
 We need to design two APIs, one for the rewrite engine and one for the debugger itself.  Below we define the interfaces corresponding to these APIs.  We should refrain from implementing anything in terms of debugging support until we nail down these interfaces.
 
 ### Rewrite Engine API
