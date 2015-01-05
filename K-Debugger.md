@@ -2,7 +2,7 @@
 Currently K has a textual debugger, which has the following functionality:
 * Stepping - Step by step execution is supported. The initial and subsequent configurations are displayed. User can specify the number of steps that should be taken.
 
-* Subsequent States - All possible states that can be reached from a particular state. Another state can be selected from these states for further execution.
+* Subsequent States - All possible states that can be reached from a particular state. Another state can be selected from these states for further execution. Thus, any branch of the execution tree can be explored.
 
 ## Future Direction
 
