@@ -22,7 +22,7 @@ This is the API by which various debugger instances can access the state of the 
 
 #### Intended Functionality
 
-(Most of the content has been taken from Prof. Rosu's slides, which are available here: https://www.dropbox.com/s/19fj1qhn34501r2/2015-01-01-K-Debugging.pptx?dl=0)
+(Most of the content has been taken from Prof. Rosu's slides)
 
 * The debugger interface will allow for **viewing of relevant parts of the configuration only**. Sometimes, when configurations are very long, it's not feasible to view and find faults in the configuration. Hence, the debugger will allow for only parts of the configuration to be view (perhaps only the top cell initially). The user can then view the remaining parts of the configuration by clicking/selecting (depending on the interface) the part of the configuration required. (Also, it can be the case that the configuration's expansion/contraction will be managed by the fronted/observer, while the debugger will only manage the main rewriting functionality).
 
@@ -33,3 +33,5 @@ This is the API by which various debugger instances can access the state of the 
 * Rule Applied and Substitutions on a state with one/multiple steps to be supported. This functionality will also be supported in the current version, with the concrete execution stepper.
 
 * Taking multiple steps, and a different branch of the execution tree will be supported. For example, in the graphical executor, a double array can be used to indicate multiple steps. Options can include clicking (in the graphical frontend) the double array to view previous states, rules e.t.c.
+
+* KORE date strucutures will be used to store backend specific date as "blackboxes", for efficiency purposes.
