@@ -6,7 +6,17 @@ Currently K has a textual debugger, which has the following functionality:
 
 ## Future Direction
 
-We need to design two APIs, one for the rewrite engine and one for the debugger itself.  Below we define the interfaces corresponding to these APIs.  We should refrain from implementing anything in terms of debugging support until we nail down these interfaces.
+The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier.
+
+### Design Overview
+
+(courtesy Prof. Rosu)
+
+The debugger will consists of one main API, which will interact with the broader Rewrite Engine's API. 
+
+
+![Debugger Design Diagram](https://www.dropbox.com/s/lhxt0kbm5dj1omp/class_diagram.png?dl=0)
+
 
 ### Rewrite Engine API
 
