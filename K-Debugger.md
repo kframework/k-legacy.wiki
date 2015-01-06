@@ -10,13 +10,7 @@ The debugger is expected to be more than a concrete configuration stepper, and w
 
 ### Design Overview
 
-(courtesy Prof. Rosu)
-
 The debugger will consists of one main API, which will interact with the broader Rewrite Engine's API. 
-
-
-![Debugger Design Diagram](https://www.dropbox.com/s/lhxt0kbm5dj1omp/class_diagram.png?dl=0)
-
 
 ### Rewrite Engine API
 
@@ -25,3 +19,9 @@ This is the API by which the K framework tools make use of the rewrite engine pr
 ### Debugger API
 
 This is the API by which various debugger instances can access the state of the debugger.
+
+#### Intended Functionality]
+
+* The debugger interface will allow for viewing of relevant parts of the configuration only. Sometimes, when configurations are very long, it's not feasible to view and find faults in the configuration. Hence, the debugger will allow for only parts of the configuration to be view (perhaps only the top cell initially). The user can then view the remaining parts of the configuration by clicking/selecting (depending on the interface) the part of the configuration required. (Also, it can be the case that the configuration's expansion/contraction will be managed by the fronted/observed, while the debugger will only manage the main rewriting functionality).
+
+* 
