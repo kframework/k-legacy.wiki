@@ -20,8 +20,8 @@ This is the API by which the K framework tools make use of the rewrite engine pr
 
 This is the API by which various debugger instances can access the state of the debugger.
 
-#### Intended Functionality]
+#### Intended Functionality
 
-* The debugger interface will allow for viewing of relevant parts of the configuration only. Sometimes, when configurations are very long, it's not feasible to view and find faults in the configuration. Hence, the debugger will allow for only parts of the configuration to be view (perhaps only the top cell initially). The user can then view the remaining parts of the configuration by clicking/selecting (depending on the interface) the part of the configuration required. (Also, it can be the case that the configuration's expansion/contraction will be managed by the fronted/observed, while the debugger will only manage the main rewriting functionality).
+* The debugger interface will allow for **viewing of relevant parts of the configuration only**. Sometimes, when configurations are very long, it's not feasible to view and find faults in the configuration. Hence, the debugger will allow for only parts of the configuration to be view (perhaps only the top cell initially). The user can then view the remaining parts of the configuration by clicking/selecting (depending on the interface) the part of the configuration required. (Also, it can be the case that the configuration's expansion/contraction will be managed by the fronted/observer, while the debugger will only manage the main rewriting functionality).
 
-* 
+* The debugger will work with symbolic configurations as well. 
