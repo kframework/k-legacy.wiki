@@ -35,3 +35,5 @@ This is the API by which various debugger instances can access the state of the 
 * Taking multiple steps, and a different branch of the execution tree will be supported. For example, in the graphical executor, a double array can be used to indicate multiple steps. Options can include clicking (in the graphical frontend) the double array to view previous states, rules e.t.c.
 
 * KORE date strucutures will be used to store backend specific date as "blackboxes", for efficiency purposes.
+
+* Incrementally transforming the backend data (blackbox) into KAST, node by node. In a given configuration, instead of Converting the entire configuration, the conversion should be done one element at a time, depending on the user input. 
