@@ -36,4 +36,4 @@ This is the API by which various debugger instances can access the state of the 
 
 * KORE date strucutures will be used to store backend specific date as "blackboxes", for efficiency purposes.
 
-* Incrementally transforming the backend data (blackbox) into KAST, node by node. In a given configuration, instead of Converting the entire configuration, the conversion should be done one element at a time, depending on the user input. 
+* Incrementally transforming the backend data (blackbox) into KAST, node by node. In a given configuration, instead of Converting the entire configuration, the conversion should be done one element at a time, depending on the user input. Currently, the entire configuration is processed at the same time, but we ultimately want only relevant parts to be processed.
