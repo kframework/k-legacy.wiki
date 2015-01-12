@@ -28,8 +28,7 @@ The extra production makes the string "1*(2+3*(4+5))" ambiguous.
 
 To parse as an Exp, it could be written with an extra space "1*(2+3*(4+5) )".
 
-Now I'll finish by describing a concrete application of this idea to show that unparsing is at least NP-hard,
-by writing a (family of) grammar where some of the ASTs encode 3-SAT problems,
+Now I'll finish by describing a concrete application of this idea to show that unparsing is at least NP-hard, by writing a (family of) grammar where some of the ASTs encode 3-SAT problems,
 and any string which unambiguously unparses such a term encodes a solution to the 3-SAT problem.
 For simplicity, assume no whitespace is allowed.
 
@@ -45,8 +44,11 @@ encodes truth using a single kind of bracket)
 syntax Var := "+" Var [klabel(var)] | "-" Var [klabel(var)]
 
 The main part of the grammar describes a set of clauses.
+
 syntax Lit := "+" Var[klabel(posLit)] | "-" Var [klabel(negLit)]
+
 syntax Clause := "clause" "(" Lit "," Lit "," Lit ")"
+
 syntax Problem := List{Clause,""}
 
 Now Clause represents a clause of a 3-sat problem, for example
@@ -61,7 +63,9 @@ One batch of productions produces ambiguous parses of any string which doesn't
 consistently unparse a single variable as either true ("+") or false ("-"):
 
 syntax InconsistentVar :=
+
    Any "+a" Any "-a" Any | Any "-a" Any "+a" Any
+
  | Any "+b" Any "-b" Any | Any "-b" Any "+b" Any
 
 A string that parses as Problem and not as InconsistentVar consistently assigned each
@@ -69,6 +73,7 @@ variable appearing in the problem either true or false, so the only remaining er
 exclude is an unsatisfied clause.
 
 syntax UnsatLit ::= "+-"VarId | "-+" VarId
+
 syntax UnsatClause ::= "clause" "(" UnsatLit, UnsatLit, UnsatLit ")"
 
 now with the start symbol
@@ -83,9 +88,7 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 
 The algorithm follows:
 
-
-
-flatten the term being unparsed without any parentheses or casts
+   flatten the term being unparsed without any parentheses or casts
 
 parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
 
