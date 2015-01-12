@@ -87,40 +87,41 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 
 The algorithm follows:
 
->flatten the term being unparsed without any parentheses or casts
+    flatten the term being unparsed without any parentheses or casts
 
->parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
+    parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
 
->perform a post-order traversal of the term being unparsed
+    perform a post-order traversal of the term being unparsed
 
->for each term you come to:
+    for each term you come to:
 
->  if the term is not in every path through the parse forest:
+      if the term is not in every path through the parse forest:
 
->    if the term is preferred over all paths not containing the term in the parse forest (i.e. based on priority, associativity, and prefer/avoid):
+        if the term is preferred over all paths not containing the term in the parse forest (i.e. based on priority, associativity, and prefer/avoid):
 
->      trim the parse forest of all such paths
+          trim the parse forest of all such paths
+ 
+          continue
 
->      continue
+        else if the term is at the root of an ambiguity in the parse forest:
 
->    else if the term is at the root of an ambiguity in the parse forest:
+          if all the other paths beginning at that root have a different sort than the term:
 
->      if all the other paths beginning at that root have a different sort than the term:
+            add a cast around the term
 
->        add a cast around the term
+            trim the parse forest of all other paths beginning at that root
 
->        trim the parse forest of all other paths beginning at that root
+            continue
 
->        continue
+          else:
 
->      else:
+            report algorithm failure: term is not unparsable
 
->        report algorithm failure: term is not unparsable
+        else:
 
->    else:
+          add a bracket around the term
 
->      add a bracket around the term
+          trim the parse forest of all paths that this bracket removes from the parse forest
 
->      trim the parse forest of all paths that this bracket removes from the parse forest
-
->      continue
+          continue
+      	
