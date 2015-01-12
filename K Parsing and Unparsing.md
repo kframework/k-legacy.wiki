@@ -1,8 +1,7 @@
 
-1. computational complexity
+1. computational complexity (by Brandon)
 
 Parsing a string is polynomial time in the size of the input string. Giving a bound on the size of the shortest string required to unparse a given input would put unparsing in some nondeterministic complexity class, but I don't know how to find such a bound.
-
 
 Putting a lower bound on the problem can be done taking advantage of ambiguity.
 Given a grammar and a term to unparse, if you can divide the grammar into an unambiguous grammar that produces your term, and remaining productions that couldn't produce the term (because of the labels assigned), then unparsing reduces to finding a string in the difference of those two context free grammars. That sounds like it might give undecidability.
@@ -68,3 +67,45 @@ now with the start symbol
 syntax Start ::= Problem | InconsistentVar | Any UnsatClause Any
 
 unparsing certain terms is equivalent to solving a 3-SAT problem.
+
+***
+
+2. Generalized algorithm for unparsing using brackets and casts (By Dwight)
+
+The algorithm follows:
+
+flatten the term being unparsed without any parentheses or casts
+
+parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
+
+perform a post-order traversal of the term being unparsed for each term you come to:
+
+  if the term is not in every path through the parse forest:
+
+    if the term is preferred over all paths not containing the term in the parse forest (i.e. based on priority, associativity, and prefer/avoid):
+
+      trim the parse forest of all such paths
+
+      continue
+
+    else if the term is at the root of an ambiguity in the parse forest:
+
+      if all the other paths beginning at that root have a different sort than the term:
+
+        add a cast around the term
+
+        trim the parse forest of all other paths beginning at that root
+
+        continue
+
+      else:
+
+        report algorithm failure: term is not unparsable
+
+    else:
+
+      add a bracket around the term
+
+      trim the parse forest of all paths that this bracket removes from the parse forest
+
+      continue
