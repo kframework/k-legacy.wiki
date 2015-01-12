@@ -88,13 +88,13 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 
 The algorithm follows:
 
-           flatten the term being unparsed without any parentheses or casts
+     flatten the term being unparsed without any parentheses or casts
 
-parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
+     parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
 
-perform a post-order traversal of the term being unparsed for each term you come to:
+     perform a post-order traversal of the term being unparsed for each term you come to:
 
-  if the term is not in every path through the parse forest:
+       if the term is not in every path through the parse forest:
 
     if the term is preferred over all paths not containing the term in the parse forest (i.e. based on priority, associativity, and prefer/avoid):
 
