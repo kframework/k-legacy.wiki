@@ -88,7 +88,7 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 
 The algorithm follows:
 
-   flatten the term being unparsed without any parentheses or casts
+           flatten the term being unparsed without any parentheses or casts
 
 parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
 
