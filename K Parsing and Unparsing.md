@@ -7,16 +7,25 @@ Putting a lower bound on the problem can be done taking advantage of ambiguity.
 Given a grammar and a term to unparse, if you can divide the grammar into an unambiguous grammar that produces your term, and remaining productions that couldn't produce the term (because of the labels assigned), then unparsing reduces to finding a string in the difference of those two context free grammars. That sounds like it might give undecidability.
 
 For a simple example, start with basic expressions.
+
 Start ::= Exp
+
 Exp ::= Int > Exp "*" Exp > Exp "+" Exp | "(" Exp ")" [bracket] 
+
 The string "1*(2+3*(4+5))" is legal input.
+
 We can prohibit that by changing the start symbol of the grammar to
+
 Start ::= Exp | Any "))" Any
+
 using a nonterminal Any that matches any string of characters, defined like
+
 Any ::= Token{.*}
+
 or maybe more explicitly as productions if we want to avoid regular expressions.
 
 The extra production makes the string "1*(2+3*(4+5))" ambiguous.
+
 To parse as an Exp, it could be written with an extra space "1*(2+3*(4+5) )".
 
 Now I'll finish by describing a concrete application of this idea to show that unparsing is at least NP-hard,
@@ -73,6 +82,8 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 2. Generalized algorithm for unparsing using brackets and casts (By Dwight)
 
 The algorithm follows:
+
+
 
 flatten the term being unparsed without any parentheses or casts
 
