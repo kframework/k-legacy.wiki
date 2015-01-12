@@ -1,6 +1,8 @@
-1. the computational complexity
+
+1. computational complexity
 
 Parsing a string is polynomial time in the size of the input string. Giving a bound on the size of the shortest string required to unparse a given input would put unparsing in some nondeterministic complexity class, but I don't know how to find such a bound.
+
 
 Putting a lower bound on the problem can be done taking advantage of ambiguity.
 Given a grammar and a term to unparse, if you can divide the grammar into an unambiguous grammar that produces your term, and remaining productions that couldn't produce the term (because of the labels assigned), then unparsing reduces to finding a string in the difference of those two context free grammars. That sounds like it might give undecidability.
