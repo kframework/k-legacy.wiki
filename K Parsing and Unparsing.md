@@ -87,14 +87,16 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 2. Generalized algorithm for unparsing using brackets and casts (By Dwight)
 
 The algorithm follows:
+｀
+flatten the term being unparsed without any parentheses or casts
 
-     flatten the term being unparsed without any parentheses or casts
+parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
 
-     parse the term to obtain a complete parse DAG including all ambiguities before applying priorities, associativities, and prefer/avoid.
+perform a post-order traversal of the term being unparsed 
 
-     perform a post-order traversal of the term being unparsed for each term you come to:
+for each term you come to:
 
-       if the term is not in every path through the parse forest:
+   if the term is not in every path through the parse forest:
 
     if the term is preferred over all paths not containing the term in the parse forest (i.e. based on priority, associativity, and prefer/avoid):
 
@@ -123,3 +125,4 @@ The algorithm follows:
       trim the parse forest of all paths that this bracket removes from the parse forest
 
       continue
+｀
