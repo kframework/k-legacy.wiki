@@ -1,4 +1,4 @@
-# General Introduction
+# The Problem
 
 Parsers and unparsers translate between concrete and abstract syntax. The concrete syntax used to represent expressions is usually ambiguous; ambiguities are resolved using operator precedence and parentheses. Internal representations are unambiguous but not suitable as concrete syntax.
 
