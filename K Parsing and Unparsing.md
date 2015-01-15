@@ -139,5 +139,16 @@ The algorithm follows:
 # Unparsing expressions with prefix and postfix operators (By Norman Ramsey) 
 ### General idea
 The unparsing method uses information about precedence, associativity, and “fixity” of operators to transform an internal form into a concrete syntax. The method works from the bottom up and from the inside out. In each expression, it finds the operator, and it considers the subexpressions and their positions, left or right, relative to the operator. It decides whether to parenthesize subexpressions by comparing precedence and associativity of the current operator with the precedences and associativities of the most loosely binding operators in the subexpressions. Operators that are “covered” by parentheses do not participate in the comparison. 
-### First Version: PARSING AND UNPARSING WITH INFIX OPERATORS
+### First Version: Parsing and unparsing with infix operators
 We do not want parentheses when: either the inner operator has higher precedence than the outer, or they have the same precedence and associativity and the associativity is to the left (right) if the inner is a left (right) child of the outer. 
+### Second Version: General, including prefix and postfix operators, as well as non-associative infix operators of arbitrary arity
+
+􏰊 If the inner operator has higher precedence, parentheses are not needed.
+
+􏰊 If a postfix operator appears to the left of an infix operator, it always applies to the preceding expression, and parentheses are not needed. Similarly when a prefix operator appears to the right
+of an infix operator.
+
+􏰊 In case of left child, if 􏰆left child has lower precedence than predecessor􏰆, then parentheses are needed, but if the two have the same precedence, then parentheses can be avoided, provided both are left-associative.
+A similar argument applies to the case of right child when both operators are right-associative.
+
+􏰊 Finally, in case of only child of a unary prefix or postfix operator, if the precedence of 􏰆child􏰚 is not greater than the precedence of predecessor􏰆, then parentheses can be avoided if and only if both operators have the same fixity, i.e., both are prefix operators or both are postfix operators. 
