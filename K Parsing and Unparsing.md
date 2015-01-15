@@ -3,6 +3,8 @@
 Parsers and unparsers translate between concrete and abstract syntax. The concrete syntax used to represent expressions is usually ambiguous; ambiguities are resolved using operator precedence and parentheses. Internal representations are unambiguous but not suitable as concrete syntax.
 
 The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x +􏰑 y with z, we cannot simply walk the tree and emit the concrete representation x +􏰑 y 􏰃* z; we must emit (􏰌x +􏰑 y􏰂) *􏰃 z instead.
+
+The unparsing problem does not have a unique solution; in general, there are many possible concrete syntaxes that, when parsed, reproduce the original internal representation. For example, we could choose a concrete syntax that parenthesizes every expression, as in 􏰌􏰌􏰌one version of our pretty printer. But this is unidiomatic and unreadable, we want to produce results without extra parentheses. Of course, it is very challenging to get a perfect unparser that omits every unnecessary parentheses, instead we can come up with a product that comes with tolerable amount of extra parentheses.
 ***
 
 # Computational Complexity (by Brandon)
@@ -135,4 +137,7 @@ The algorithm follows:
 
 ***
 # Unparsing expressions with prefix and postfix operators (By Norman Ramsey) 
+### General idea
+The unparsing method uses information about precedence, associativity, and “fixity” of operators to transform an internal form into a concrete syntax. The method works from the bottom up and from the inside out. In each expression, it finds the operator, and it considers the subexpressions and their positions, left or right, relative to the operator. It decides whether to parenthesize subexpressions by comparing precedence and associativity of the current operator with the precedences and associativities of the most loosely binding operators in the subexpressions. Operators that are “covered” by parentheses do not participate in the comparison. 
 ### First Version: PARSING AND UNPARSING WITH INFIX OPERATORS
+We do not want parentheses when: either the inner operator has higher precedence than the outer, or they have the same precedence and associativity and the associativity is to the left (right) if the inner is a left (right) child of the outer. 
