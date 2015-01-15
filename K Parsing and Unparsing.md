@@ -2,7 +2,7 @@
 
 Parsers and unparsers translate between concrete and abstract syntax. The concrete syntax used to represent expressions is usually ambiguous; ambiguities are resolved using operator precedence and parentheses. Internal representations are unambiguous but not suitable as concrete syntax.
 
-The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x 􏰑 y with z, we cannot simply walk the tree and emit the concrete representation x 􏰑 y 􏰃 z; we must emit 􏰌x 􏰑 y􏰂 􏰃 z instead.
+The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x +􏰑 y with z, we cannot simply walk the tree and emit the concrete representation x +􏰑 y 􏰃* z; we must emit (􏰌x +􏰑 y􏰂) *􏰃 z instead.
 ***
 
 # Computational Complexity (by Brandon)
@@ -134,4 +134,5 @@ The algorithm follows:
       	
 
 ***
-# Unparsing expressions with prefix and postfix operators (By Norman Ramsey)
+# Unparsing expressions with prefix and postfix operators (By Norman Ramsey) 
+### First Version: PARSING AND UNPARSING WITH INFIX OPERATORS
