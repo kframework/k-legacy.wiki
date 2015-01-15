@@ -1,4 +1,11 @@
-1. computational complexity (by Brandon)
+# General Introduction
+
+Parsers and unparsers translate between concrete and abstract syntax. The concrete syntax used to represent expressions is usually ambiguous; ambiguities are resolved using operator precedence and parentheses. Internal representations are unambiguous but not suitable as concrete syntax.
+
+The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x 􏰑 y with z, we cannot simply walk the tree and emit the concrete representation x 􏰑 y 􏰃 z; we must emit 􏰌x 􏰑 y􏰂 􏰃 z instead.
+***
+
+# Computational Complexity (by Brandon)
 
 Parsing a string is polynomial time in the size of the input string. Giving a bound on the size of the shortest string required to unparse a given input would put unparsing in some nondeterministic complexity class, but I don't know how to find such a bound.
 
@@ -83,7 +90,7 @@ unparsing certain terms is equivalent to solving a 3-SAT problem.
 
 ***
 
-2. Generalized algorithm for unparsing using brackets and casts (By Dwight)
+# Generalized algorithm for unparsing using brackets and casts (By Dwight)
 
 The algorithm follows:
 
@@ -127,4 +134,4 @@ The algorithm follows:
       	
 
 ***
-3. Unparsing expressions with prefix and postfix operators (By Norman Ramsey)
+# Unparsing expressions with prefix and postfix operators (By Norman Ramsey)
