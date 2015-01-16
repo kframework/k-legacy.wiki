@@ -9,13 +9,13 @@ It is the responsibility of the person submitting a change for code review to ad
 
 # Sample unit tests
 
-https://github.com/kframework/k/blob/master/src/javasources/KTool/test/org/kframework/backend/java/builtins/BuiltinIOOperationsTest.java
-https://github.com/kframework/k/blob/master/src/javasources/KTool/test/org/kframework/krun/ioserver/filesystem/portable/PortableFileSystemTest.java
+https://github.com/kframework/k/blob/master/java-backend/src/test/java/org/kframework/backend/java/builtins/BuiltinIOOperationsTest.java
+https://github.com/kframework/k/blob/master/kernel/src/test/java/org/kframework/krun/ioserver/filesystem/portable/PortableFileSystemTest.java
 
 # Sample end-to-end tests
 
-https://github.com/kframework/k/tree/master/tests/regression/java-rewrite-engine/strings
-https://github.com/kframework/k/tree/master/tests/regression/java-rewrite-engine/set
+https://github.com/kframework/k/tree/master/k-distribution/tests/regression/java-rewrite-engine/strings
+https://github.com/kframework/k/tree/master/k-distribution/tests/regression/java-rewrite-engine/set
 
 # Merging changes into master
 
