@@ -29,13 +29,13 @@ KORE essentially does two thinks:
 (1) it uses KAST for user-defined syntax; and
 (2) it desugars K's derived syntax; e.g., in KORE we write
 
-    syntax Sort ::= Production1
-    syntax Sort ::= Production2
+    syntax Sort ::= Production1 [ .KAttributes ]
+    syntax Sort ::= Production2 [ attributes ]
 
 instead of
 
     syntax Sort ::= Production1
-                  | Production2
+                  | Production2 [ attributes ]
 
 Being minimal, each of KORE's syntactic constructs is absolutely needed.
 Moreover, for each KORE syntactic construct there is precisely one K API construct,
