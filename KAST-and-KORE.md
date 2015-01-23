@@ -29,7 +29,7 @@ KORE essentially does two thinks:
 (1) it uses KAST for user-defined syntax; and
 (2) it desugars K's derived syntax; e.g., in KORE we write
 
-    syntax Sort ::= Production1 [ .KAttributes ]
+    syntax Sort ::= Production1 [ . ]
     syntax Sort ::= Production2 [ attributes ]
 
 instead of
