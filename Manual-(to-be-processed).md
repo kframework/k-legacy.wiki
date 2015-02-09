@@ -1319,6 +1319,17 @@ Is treated the same as the production
 syntax KItem ::= foo(K, K) [klabel(foo)]
 ```
 
+## Sort Annotations
+
+Annotating a term with ":Sort" translates to a semantic check, so the rule won't apply if the subterm does not have the expected sort.
+A variety of cast operators are just syntactic, changing how an expression parses into labels (which has a runtime effect only if a backend enforces some sort restrictions on how labels are used in terms during execution).
+The operators are `::` with synonym `<:>`, and `<:` and `:>`. They parse more or less as if there was for each sort a production
+
+> Sort ::= Sort "::Sort"
+> Sort ::= Sort "<:>Sort"
+> K ::= Sort "<:Sort"
+> Sort ::= K ":>Sort"
+
 ## KDoc
 
 To generate a pdf of a compiled K definition, run the command `kdoc` from within the directory in which the `-kompiled` directory is located. For more information on the options that can be specified to kdoc, run `kdoc --help`.
