@@ -50,6 +50,8 @@ With the second of these two code fragments, the /second/ of these two code chan
 
 Viewed in this context, the second is clearly cleaner code than the first. Obviously this is a toy example, but it represents a real issue in code. Imagine if we really wanted to make a change to a default value that was passed a hundred different times in a hundred different boilerplate method invocations? A disaster, that takes forever to write and is hard to code review. If we assume that code should be easy  to read and easy to change, then suddenly our code fails _both_ of these tests.
 
+NB: While this example attaches meaning to the `null` value, it is generally not a good practice. `null` should not represent unexceptional flow of the program. In this case, you might want to use an `java.util.Optional` for the `bar` field, and `Optional.empty()` for omitting the value. Regarding `null`, this is worth watching: http://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare
+
 # 3. Good code is self-explanatory
 
 This is the primary way that we as developers act to achieve the goal that **good code is easy to read**. Obviously some comments are fundamentally necessary, and commenting code is a great way of making it easier to understand. But not all code that is hard to read should be explained with a comment. Sometimes the question to ask is, why is the code hard to read?
