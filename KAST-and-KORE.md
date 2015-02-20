@@ -5,6 +5,8 @@ for questions that have not been moved here yet.__
 __Please also consult https://github.com/kframework/k/wiki/Design-of-the-new-compiler-parser
 if interested in how the translation to KORE is being planned.__
 
+**See the [KORE data structures guide](https://github.com/kframework/k/wiki/KORE-data-structures-guide) for the implementation of the concepts explained here.**
+
 # Overview
 
 KAST, abbreviating *K abstract syntax tree* or *K AST*, is a generic, abstract
