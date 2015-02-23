@@ -1,15 +1,19 @@
 Please read the [KAST and KORE guide](https://github.com/kframework/k/wiki/KAST-and-KORE) first. This page assumes you're already familiar with the details of KAST and KORE, and only provides information on their usage as data structures.
 
-The data structures are a programatic representation of [KORE's syntax](https://github.com/kframework/k/blob/master/kernel/src/test/resources/kast/kore.k) (the syntax may be a bit outdated until Radu merges from kast-in-k). Each production in the syntax has a corresponding KORE interface or class with a very similar name. There are types (interfaces or classes) corresponding to each sort. For KAST (inner KORE), the types have the same name as the sort, e.g., we have the `KList` type corresponding to the `KList` sort. For outer KORE, the types have the same name as the sorts, with the `K` prefix dropped. For the `KSentence` sort, we have the `Sentence` type. The constructor for the type associated with each production is specified by the `hook` attribute of the production.
+The data structures are a programatic representation of [KORE's syntax](https://github.com/kframework/k/blob/master/kernel/src/main/resources/kore.k) (the syntax may be a bit outdated until Radu merges from kast-in-k). Each production in the syntax has a corresponding Java interface or class with a very similar name. There are types (interfaces or classes) corresponding to each sort. For KAST (inner KORE), the types have the same name as the sort, e.g., we have the `KList` type corresponding to the `KList` sort. For outer KORE, the types have the same name as the sorts, with the `K` prefix dropped. For the `KSentence` sort, we have the `Sentence` type. The constructor for the type associated with each production is specified by the `hook` attribute of the production.
 
 *I know several people asked for JavaDoc, and I actually started working on them, but then realized that it is not such a good idea. Having JavaDoc allows me to describe a rather large API, which may contain bugs. Describing the API by hand, on the wiki, forces me to keep it small. Also, if the API is too large to be described in a wiki page, we have failed.*
 
 The KORE data structures live in `org.kframework.kore`. Before using any data structure, do the following static import:
 ```
-import static org.kframework.kore.Collections.*;
+import static org.kframework.Collections.*;
 ```
 
-## KAST (inner KORE)
+## Inner KORE (KAST + K-STUFF)
+
+In this section we describe the interfaces and the ADTs for the inner parts of KORE. Each sort in the K module (and its transitively included modules) has a corresponding Java interface with an identical name. The interfaces are described [here](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/kore/interface.scala) using Scala traits, which get compiled to Java interfaces. 
+
+The front-end, compilers, and various backends have their own implementations of the interfaces. Still, as each tool is required to accept the general interface as its input and generate data structures which implement the interfaces as output, various K-based tools can interact seamlessly. 
 
 We describe all KORE KAST types below. When the type is followed by a parameter list it means those parameters can be used to construct the type. Do not construct the types using `new`. Instead, use the factory methods enabled by the following import:
 ```
