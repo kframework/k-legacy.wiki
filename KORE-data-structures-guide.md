@@ -13,55 +13,44 @@ import static org.kframework.Collections.*;
 
 In this section we describe the interfaces and the ADTs for the inner parts of KORE. Each sort in the K module (and its transitively included modules) has a corresponding Java interface with an identical name. The interfaces are described [here](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/kore/interface.scala) using Scala traits, which get compiled to Java interfaces. 
 
-The front-end, compilers, and various backends have their own implementations of the interfaces. Still, as each tool is required to accept the general interface as its input and generate data structures which implement the interfaces as output, various K-based tools can interact seamlessly. 
+The front-end, compilers, and various backends have their own implementations of the interfaces. They can interact seamlessly as each tool is required to accept the general interface, not more specific classes, as its input and generate data structures which implement the interfaces as output. To this end, each tool is required to have an implementation of the [`Constructors`](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/kore/Constructors.scala) interface.
 
-We describe all KORE KAST types below. When the type is followed by a parameter list it means those parameters can be used to construct the type. Do not construct the types using `new`. Instead, use the factory methods enabled by the following import:
+Implementations of [`Constructors`](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/kore/Constructors.scala) are inner-KORE object factories. For convenience, 
+[KORE](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/kore/KORE.scala) provides a basic such constructor. Either instantiate `KORE` explicitly, or import a singleton version of it statically:
 ```
-import static org.kframework.kore.Constructors.*;
+import static org.kframework.kore.KORE.*;
 ```
 
-The following types are extensible:
-
-- `K` is the top of the hierarchy. Almost everything in KAST is a `K`.
-- `KItem extends K` 
-- `KLabel(String name)`
-- `KToken(Sort sort, String s) extends KItem`
-- `Sort(String name)`
-- `KCollection extends K` represents any `K` which has child terms.
-
-The following types are implementations, i.e. final classes:
-
-- `KString(String s)`
-- `KList(K... ks) extends KCollection`
-- `KApply(Klabel label, KList klist) extends KCollection, KItem`
-- `KUninterpretedToken` is a `K` token which has not been downtermed. Do not construct directly but via `KToken(...) ` as mentioned above.
-- `ConcreteKLabel extends KLabel` is a `KLabel` with no special signification. Again, do not construct directly but via `KLabel(...) ` as mentioned above.
-- `KSequence(K... ks) extends KCollection` 
-- `KVariable(String name) extends KItem`
-- `KRewrite(K left, K right) extends KCollection`
+The following factory methods are provided by all implementors of `Constructors`:
+```
+  KLabel KLabel(String name)
+  Sort Sort(String name)
+  KList KList<KK extends K>(java.util.List<KK> items)
+  KToken KToken(Sort sort, String s, Att att)
+  KApply KApply(KLabel klabel, KList klist, Att att)
+  KSequence KSequence<KK extends K>(java.util.List<KK> items, Att att)
+  KVariable KVariable(String name, Att att)
+  KRewrite KRewrite(K left, K right, Att att)
+  InjectedKLabel InjectedKLabel(KLabel klabel, Att att)
+```
 
 ### Accessors
 
-The data structures are immutable so there are no setter methods. All other properties of the data structures can be accessed using a getter which has exactly the same name as the parameter in the constructor (except `ks`s which are described below). E.g., the left side of a `KRewrite` object `r` can be accessed with `r.left()`.
+The data structures are immutable so there are no setter methods. By convention, all other properties of the data structures can be accessed using a getter which has exactly the same name as the parameter in the constructor (except `ks`s which are described below). E.g., the left side of a `KRewrite` object `r` can be accessed with `r.left()`.
+
+### `Att`ributes
+
+There is a non-`K` object [`Att(Set<K> attributes)`](https://github.com/cos/k/blob/simple-path/kore/src/main/scala/org/kframework/attributes/Att.scala) which holds the attributes for each `K`. All constructors of `K` types have take an `Att` as the last argument. 
+
+For now, the `Att` class is very basic. We'll make it smarter as the need arises. I don't want to make it more complex then necessary by trying to anticipate future uses.
 
 ### `KCollection`
 
 `KCollection` represents a `K` which has child `K`s. It provides for its extending classes the following methods:
 
 - `String mkString(String separator)` concatenates all elements with the gives separator and returns the resulting `String`.
-- `List<K> list()` of the children.
+- `List<K> items()` of the children.
 - `java.util.stream.Stream[K] stream()` of the children.
-- `Int size()`
-- `boolean isEmpty()`
-- `This map(Function<K, K>)`, where `This` is the type of the extending class (partial implementation because it requires hand-written code for each extending class -- due to limitations in the Java compiler).
-
-Any of the `KCollection` implementations above can also be constructed by passing in an `Iterable<K>` instead of a vararg list of arguments.
-
-### `Attributes`
-
-There is a non-`K` object `Attributes(Set<K> attributes)` which holds the attributes for each `K`. Almost all constructors of `K` types have an overloaded version which also takes an `Attributes` as the last argument. Futhermore, all `K`s have a `This copy(att: Attributes)` method which makes a copy of the `K` with new attributes. `This` is the type of the actual subclass of `K` being copied.
-
-For now, the `Attributes` class is very basic. We'll make it smarter as the need arises. I don't want to make it more complex then necessary by trying to anticipate future uses.
 
 ### Extending the KORE classes
 
@@ -69,13 +58,12 @@ The KORE classes were designed with extensibility in mind. The first list of typ
 
 ## KORE outer classes
 
-The KORE outer data structures live in `org.kframework.kore.outer`. To enable their constructors (factory methods), do:
+The KORE outer data structures live in `org.kframework.definition`. To enable their constructors (factory methods), do:
 ```
-import static org.kframework.kore.outer.Constructors.*;
+import static org.kframework.definition.Constructors.*;
 ```
 
-The KORE outer classes follow very, very closely the syntax in [kore.k](https://github.com/kframework/k/blob/master/kernel/src/test/resources/kast/kore.k) (
-NOTE: The master version of is slightly outdated and doesn't contain the hook attributes. See [this](https://github.com/kframework/k/blob/kast-in-K/samples/kast/kore.k) version until it is merged). The data structure associated with each production is named in the hook attribute of the production. All list-like productions (`assoc` but not `comm`) become immutable lists in the data structures. All set-like productions (`assoc comm`) become immutable sets in the data structures. To create an immutable data structure programmatically, take the original data structure call `immutable` on it, e.g., a `java.util.Set` `s` is transformed to an immutable data structure by calling `immutable(s)`.
+The KORE outer classes follow very, very closely the syntax in [kore.k](https://github.com/kframework/k/blob/master/kernel/src/test/resources/kast/kore.k). The data structure associated with each production is named in the hook attribute of the production. All list-like productions (`assoc` but not `comm`) become immutable lists in the data structures. All set-like productions (`assoc comm`) become immutable sets in the data structures. To create an immutable data structure programmatically, take the original data structure call `immutable` on it, e.g., a `java.util.Set` `s` is transformed to an immutable data structure by calling `immutable(s)`.
 
 To get a part of an outer structure, call the method named after that part. In general, the name is very intuitive (but we may try to find a way to annotate the `kore.k` syntax with the property names). E.g., to get the sentences of a module `m` call `m.sentences()`. It returns for now a Scala immutable data structure. Do not consider this data structure's API as part of the KORE API. Instead, consider it a an immutable black box of data. To use it, you need to convert it to whatever Java structure you like. If you want to iterate it, call `iterable` on it (e.g., `iterable(s)` where `s` is the immutable data structure, and you will get an `java.lang.Iterable<CorrectType>`. If you want to use the new Java 8 stream API, similarly, simply call `stream` on it.
 
