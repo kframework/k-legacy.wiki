@@ -50,17 +50,18 @@ syntax Strategy ::= Strategy "*"
 syntax Strategy ::= Strategy ";" Strategy
 
 syntax Value ::= Value "|" Value
-syntax Strategy ::= Strategy "*"
-syntax Strategy ::= Strategy ";" Strategy
 
-rule <s> (A | B)(T) => A(T) ~> [] | B(T) </s> when !isStrategyResult(A)
-rule <s> A | B => B ~> A | [] </s> when !isStrategyResult(B) /\ isEmptySet(A)
-rule <s> A | B => A </s> when isStrategyResult(A) /\ !isEmptySet(A)
-rule <s> A | B => setUnion(A, B) </s> when isStrategyResult(A) /\ isStrategyResult(B)
+rule <s> (A | B)(T) => A(T) | B(T) </s>
+
+rule <s> A | B => A ~> [] | B </s> when !isResult(A)
+rule <s> A | B => B ~> A | [] </s> when !isResult(B) /\ isEmptySet(A)
+rule <s> A | B => A </s> when isResult(A) /\ !isEmptySet(A)
+rule <s> A | B => setUnion(A, B) </s> when isResult(A) /\ isResult(B)
 rule <s> A* => A | A* </s>
-rule <s> A ; B => A ~> [] ; B </s> when !isStrategyResult(A)
-rule <s> A ~> [] ; B => A ; B </s> when isStrategyResult(A)
-rule <s> A ; B => B </s> when isStrategyResult(A)
+rule <s> (A ; B)(T) => B(A(T)) </s>
+
+rule <s> A(B(R)) => B(R) ~> A([]) </>
+rule <s> A(T) => #execute(A, T) </s> when isRule(A)
 ```
 
 
