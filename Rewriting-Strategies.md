@@ -22,12 +22,15 @@ rule eval: A + B => A +Int B when isResult(A) /\ isResult(B)
 
 The way this semantics is currently is executed by K is to simply execute any rule that could possibly apply in any order repeatedly, or, for optimization, hardwire (in Java) that certain rules must apply before others (e.g., all heating before the evaluation rule followed by all the cooling rule). This makes the system hard to change when we want a slightly different behavior, or want to customize the current behavior.
 
-The core idea of the proposal approach is to implement the rewrite strategy directly in K, and make it behave just like any other K semantic. The rewrite strategy for a particular program lives in a specially-designated top-level cell called `<S>`, which is added the the regular program configuration.
+The core idea of the proposal approach is to implement the rewrite strategy directly in K, and make it behave just like any other K semantic. The rewrite strategy for a particular program lives in a specially-designated top-level cell called `<s>`, which is added the the regular program configuration.
 
 In the proposal approach, this program above starts with the following configuration:
 ```
 <t>
  <k> a + b </k>
  <env> a -> 1, b-> 2 </env>
+ <s> ((heat1 | heat2)* ; eval ; (cool1 | cool2)*)* <s>
 </t>
 ```
+
+I've intentionally overlooked some details about how the initial strategy is generated, but we can easily assume we have ways to select particular rules for execution, e.g. `tag(heat) reduce |` would generate an `|` of all the rules tagged with `heat`.
