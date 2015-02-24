@@ -33,4 +33,17 @@ In the proposal approach, this program above starts with the following configura
 </t>
 ```
 
+No point in describe in words what the operators above do as their syntax and semantics is also given in K:
+```
+syntax Strategy ::= StrategyResult
+syntax Strategy ::= Strategy "|" Strategy
+syntax Strategy ::= Strategy "*"
+syntax Strategy ::= Strategy ";" Strategy
+rule <s> A | B => A ~> [] | B </s> when !isStrategyResult(A)
+rule <s> A | B => B ~> A | [] </s> when !isStrategyResult(B) /\ isStrategyResult(A)
+rule <s> A | B => setUnion(A, B) </s> when isStrategyResult(A) /\ isStrategyResult(B)
+rule <s> A * => A ~> A * </s>
+```
+
+
 I've intentionally overlooked some details about how the initial strategy is generated, but we can easily assume we have ways to select particular rules for execution, e.g. `tag(heat) reduce |` would generate an `|` of all the rules tagged with `heat`.
