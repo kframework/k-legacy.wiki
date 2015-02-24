@@ -33,15 +33,27 @@ In the proposal approach, this program above starts with the following configura
 </t>
 ```
 
-No point in describe in words what the operators above do as their syntax and semantics is also given in K:
+No point in describe in words what the operators above do as their syntax and semantics is also given in K. I'm giving here my view for execution strategies but others can devise their completely different approaches.
 ```
+// State is a hardwired sort (one of very few) representing a state of the system
+syntax State 
+
+// My strategy semantics has two main sorts: Value and Strategy
+syntax Value ::= Result | App
+syntax Result ::= ... set of State ...
+syntax App ::= Strategy "(" State ")"
+syntax Strategy // which is essentially a function from a State to a Value
+
 syntax Strategy ::= Rule
-syntax StrategyResult ::= ... set of states ...
-syntax Strategy ::= StrategyResult
 syntax Strategy ::= Strategy "|" Strategy
 syntax Strategy ::= Strategy "*"
 syntax Strategy ::= Strategy ";" Strategy
-rule <s> A | B => A ~> [] | B </s> when !isStrategyResult(A)
+
+syntax Value ::= Value "|" Value
+syntax Strategy ::= Strategy "*"
+syntax Strategy ::= Strategy ";" Strategy
+
+rule <s> (A | B)(T) => A(T) ~> [] | B(T) </s> when !isStrategyResult(A)
 rule <s> A | B => B ~> A | [] </s> when !isStrategyResult(B) /\ isEmptySet(A)
 rule <s> A | B => A </s> when isStrategyResult(A) /\ !isEmptySet(A)
 rule <s> A | B => setUnion(A, B) </s> when isStrategyResult(A) /\ isStrategyResult(B)
