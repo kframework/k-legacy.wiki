@@ -35,14 +35,16 @@ In the proposal approach, this program above starts with the following configura
 
 No point in describe in words what the operators above do as their syntax and semantics is also given in K. I'm giving here my view for execution strategies but others can devise their completely different approaches.
 ```
-// State is a hardwired sort (one of very few) representing a state of the system
+// The following sorts are hardwired:
 syntax State 
+syntax Rule
+syntax Result ::= ... a set of States, or a symbolic term ...
+syntax "#execute" "(" Rule "," Result ")" [hooked to executing the rule on the state]
 
 // My strategy semantics has two main sorts: Value and Strategy
+syntax Strategy // which is essentially a function from a State to a set of States
 syntax Value ::= Result | App
-syntax Result ::= ... set of State ...
 syntax App ::= Strategy "(" State ")"
-syntax Strategy // which is essentially a function from a State to a Value
 
 syntax Strategy ::= Rule
 syntax Strategy ::= Strategy "|" Strategy
