@@ -4,7 +4,7 @@ Rewriting strategies provide a way to restrict the execution of a rewrite system
 
 The approach proposed for K is different in the sense that it encodes the rewriting strategies entirely in the rewriting system itself. K's configuration abstraction mechanism makes this both possible and practical. We believe this approach is powerful enough to express very various uses of a rewrite system, from execution, including symbolic execution, to search, to debugging.
 
- So, for a very simple program, the configuration might look like this at the start of the execution:
+So, for a very simple program, the configuration might look like this at the start of the execution:
 ```
 <t>
  <k> a + b </k>
@@ -36,15 +36,15 @@ In the proposal approach, this program above starts with the following configura
 No point in describe in words what the operators above do as their syntax and semantics is also given in K. I'm giving here my view for execution strategies but others can devise their completely different approaches.
 ```
 // The following sorts are hardwired:
-syntax State 
 syntax Rule
-syntax Result ::= ... a set of States, or a symbolic term ...
-syntax "#execute" "(" Rule "," Result ")" [hooked to executing the rule on the state]
+syntax Term ::= ... a disjunction of ground configurations, or a symbolic term ...
+syntax Term ::= "#execute" "(" Rule "," Term ")" [hooked to executing the rule on the state]
 
+// From here on, everything is simply one possible strategy semantics. Users can choose their own.
 // My strategy semantics has two main sorts: Value and Strategy
 syntax Strategy // which is essentially a function from a State to a set of States
-syntax Value ::= Result | App
-syntax App ::= Strategy "(" State ")"
+syntax Value ::= Term | App
+syntax App ::= Strategy "(" Term ")"
 
 syntax Strategy ::= Rule
 syntax Strategy ::= Strategy "|" Strategy
@@ -55,15 +55,33 @@ syntax Value ::= Value "|" Value
 
 rule <s> (A | B)(T) => A(T) | B(T) </s>
 
-rule <s> A | B => A ~> [] | B </s> when !isResult(A)
-rule <s> A | B => B ~> A | [] </s> when !isResult(B) /\ isEmptySet(A)
-rule <s> A | B => A </s> when isResult(A) /\ !isEmptySet(A)
-rule <s> A | B => setUnion(A, B) </s> when isResult(A) /\ isResult(B)
+rule <s> A | B => A ~> [] | B </s> when !isTerm(A)
+rule <s> A | B => B </s> when !isTerm(B) /\ isFalse(A)
+rule <s> A | B => A </s> when isTerm(A) /\ !isFalse(A)
 rule <s> A* => A | A* </s>
-rule <s> (A ; B)(T) => B(A(T)) </s>
+rule <s> (A ; B)(T) => B(first(A(T))) </s> 
 
-rule <s> A(B(R)) => B(R) ~> A([]) </>
-rule <s> A(T) => #execute(A, T) </s> when isRule(A)
+syntax Term ::= "first" "(" Term ")"  [ hooked to selecting just one of the results ]
+rule <s> first(A) => A ~> first([]) </s> when !isTerm(A)
+
+rule <s> A(B(R)) => B(R) ~> A([]) </s>
+rule <s> T ~> B(T) </s> when isTerm(T)
+rule <s> A(T) => #execute(A, T) </s> when isRule(A) /\ isTerm(T)
+```
+
+For those of you familiar with the previous discussions on implementing strategies, you will notice that this approach lacks even the notion of `#blocked`. `#blocked` was an attribute which was usually false and because true only when no rule could be applied. It is not needed anymore as execution is now made explicit by `#execute`. If the rule cannot be executed on the given term, the function returns an empty set (or an empty `Or` for the symbolic engine).
+
+The strategy rules above, coupled with the strategy expression in the initial configuration, give exactly the superheating/supercooling semantics currently hardcoded in the engine.
+
+Furthermore, there is no need for a first class `search` anymore. It becomes just one particular strategy. The strategy semantics above is for execution, but we can easily adapt it to do search. We just replace a few of the semantic rules:
+```
+rule <s> A | B => A ~> [] | B </s> when !isTerm(A)
+rule <s> A | B => B ~> A | [] </s> when !isTerm(B)
+rule <s> A ~> [] | B => A | B </s> when isTerm(A)
+rule <s> B ~> A | [] => A | B </s> when isTerm(B)
+rule <s> A | B => Or(A, B) </s> when isTerm(A) /\ isTerm(B)
+
+rule <s> (A ; B)(T) => B(A(T)) </s>
 ```
 
 
