@@ -33,13 +33,13 @@ In the proposal approach, this program above starts with the following configura
 <t>
  <k> a + b </k>
  <env> a -> 1, b-> 2 </env>
- <s> ((heat1 | heat2)* ; eval ; (cool1 | cool2)*)* <s>
+ <s> ((heat1 | heat2)* ; eval ; (cool1 | cool2)*)* (#start) <s>
 </t>
 ```
 
-No point in describe in words what the operators above do as their syntax and semantics is also given in K. I'm giving here my view for execution strategies but others can devise their completely different approaches.
+`#start` is simply the initial configuration given above (a reference to itself, if you like). No point in describe in words what the other operators above do as their syntax and semantics is also given in K. I'm giving here my view for execution strategies but others can devise their completely different approaches.
 ```
-// The following sorts are hardwired:
+// The following sorts and functions are hardwired (everything else is configurable in K):
 syntax Rule
 syntax Term ::= ... a disjunction of ground configurations, or a symbolic term ...
 syntax Term ::= "#execute" "(" Rule "," Term ")" [hooked to executing the rule on the state]
@@ -90,5 +90,14 @@ rule <s> A | B => Or(A, B) </s> when isTerm(A) /\ isTerm(B)
 rule <s> (A ; B)(T) => B(A(T)) </s>
 ```
 
+Going beyond search, note that the above extends seamlessly to symbolic execution. The terms are not necessarily disjunctions of ground configuration, they can be disjunctions (or even not necessarily disjunctions) of symbolic configurations.
 
-I've intentionally overlooked some details about how the initial strategy is generated, but we can easily assume we have ways to select particular rules for execution, e.g. `tag(heat) reduce |` would generate an `|` of all the rules tagged with `heat`.
+### Debugging
+
+In the same way, debugging becomes simply one application of strategies. The debugger can have full control over the rewrite engine by altering the `<s>` cell. E.g., to try to execute the `heat1` rule above specifically, it can simply populate the `<s>` cell with `heat1(#start)`. Furthermore, using K's IO capabilities, and entire complex interactive rewriter could be designed this way.
+
+The debugger would also need a `#match` hooked function to return a specific substitution, which would still be represented in K.
+
+### Note
+
+I've intentionally overlooked some details about how the initial strategy is generated in practice, but we can easily assume we have helper functions to select particular rules for execution, e.g. `tag(heat) reduce |` would generate a `|` of all the rules tagged with `heat`.
