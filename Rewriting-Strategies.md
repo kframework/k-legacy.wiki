@@ -1,8 +1,12 @@
 (proposal)
 
+### Introduction
+
 Rewriting strategies provide a way to restrict the execution of a rewrite system to particular paths. There are several possible approaches implemented in various systems, more notably ELAN, Maude, and Stratego. 
 
 The approach proposed for K is different in the sense that it encodes the rewriting strategies entirely in the rewriting system itself. K's configuration abstraction mechanism makes this both possible and practical. We believe this approach is powerful enough to express very various uses of a rewrite system, from execution, including symbolic execution, to search, to debugging.
+
+### Example
 
 So, for a very simple program, the configuration might look like this at the start of the execution:
 ```
@@ -72,6 +76,8 @@ rule <s> A(T) => #execute(A, T) </s> when isRule(A) /\ isTerm(T)
 For those of you familiar with the previous discussions on implementing strategies, you will notice that this approach lacks even the notion of `#blocked`. `#blocked` was an attribute which was usually false and because true only when no rule could be applied. It is not needed anymore as execution is now made explicit by `#execute`. If the rule cannot be executed on the given term, the function returns an empty set (or an empty `Or` for the symbolic engine).
 
 The strategy rules above, coupled with the strategy expression in the initial configuration, give exactly the superheating/supercooling semantics currently hardcoded in the engine.
+
+### Search is just execution
 
 Furthermore, there is no need for a first class `search` anymore. It becomes just one particular strategy. The strategy semantics above is for execution, but we can easily adapt it to do search. We just replace a few of the semantic rules:
 ```
