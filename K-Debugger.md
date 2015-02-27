@@ -6,7 +6,7 @@ Currently K has a textual debugger, which has the following functionality:
 
 ## Future Direction
 
-The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier.
+The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier. (Prof. Rosu's [slides](https://www.dropbox.com/s/57fs3n6uxen0c5q/2015-01-01-K-Debugging.pptx?dl=0) describing the debugger's intended functionality)
 
 ### Design Overview
 
