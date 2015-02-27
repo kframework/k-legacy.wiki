@@ -70,7 +70,7 @@ Explore a particular transition in the execution graph.
 
 Sample invocation:
 ```
-show-graph -s <Node_id> <Node_id>
+show-transtion -s <Node_id> <Node_id>
 ```
 will result in something like:
 
