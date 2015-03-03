@@ -43,3 +43,5 @@ module LANG-SEMANTICS
 endmodule
 ```
 We can probably even avoid defining the "translate" operations and replace them with casts, but that is not the point here.
+
+Added by Radu: Here is a power point presentation that Grigore wrote in September '14 about how to create bubbles and parse them after wards. It offers a high level overview of how the K tool should parse programs and rules inside a definition [parsers.pptx](https://github.com/kframework/k/blob/b5e2fb9593f6c9dfc61a891748c0d4054b95d6d8/samples/kast/parsers.pptx?raw=true)
