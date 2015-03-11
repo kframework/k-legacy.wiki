@@ -1,5 +1,6 @@
 This page is a list of features that K users wish K to have...
 ### Builtin counter to Count how many transitions happened up until the current configuration
+### Builtin function to get the time in milliseconds since the epoch
 ### Configurable threads cells (and other multiples alike) sorting in krun Output 
 (Currently threads are sorted by alphabetical order of the contents of the the first cells in it, usually K cell, but users might want it to be ordered differently)
 * Dwight: If the thread ID cell is placed before the K cell within the thread cell,
@@ -12,3 +13,16 @@ Generally, the property language (here the language for atomic propositions) is 
 These two components MUST be sent to the Maude LTL model-checker by the backend tool. But no need to change configuration.
 In my opinion, these two components are required by any LTL model-checker built for K definitions.
 The labels are required only if you want to have an atomic proposition saying "the execution of the program reached the statement with the label L". 
+
+### Rules with precedence: To be able to give one rule more precedence than another, so that if both rules match, the one with higher precedence is executed.
+* Cosmin: Assigned to.
+
+### Assign default value to configuration variable(s). 
+* Currently we can pass in this value with krun -cVARNAME=Value, but it would be good to be able to set a default value to it inside the k file so that if I do only krun, it would use the default value, but if I do krun -cVAR=v, then v would overwrite the default value.
+
+* Andrei Arusoaie: proposed to have a 'default' attribute in the configuration for setting the default value
+
+* Radu: <a> $A ~> $B </a> how can I specify the default for both?
+How about <a> default($A:Sort, 'some term here') ~> default($B:Sort2, 'some other term') </a>
+I don't like the idea of putting the default value for a variable in the list of attributes for a cell. Considering separation of concerns, I don't see the connection between the two. That's why I'm proposing this special term with special semantics at the krun level.
+
