@@ -814,6 +814,23 @@ result in undefined behavior.
 
 During kompilation, some predefined information is needed in order to parse a definition. All this information is stored in files in the `/include` directory from the distribution. The `autoincluded.k` is the root file and it is always required, unless the `--no-prelude` option is provided. From that file, the `AUTO-INCLUDED-MODULE` is automatically added to all the user defined modules. The single exception is the separate syntax module (usually main module suffixed by `-SYNTAX`, or specified in the command line). In this case only the `AUTO-INCLUDED-MODULE-SYNTAX` module is added, which contains only a minimal amount of syntax usually required to define a programming language. The user can always extend this behavior by manually adding the required modules, but the program parser may be corrupted with unwanted syntactic productions.
 
+## Kompile: sort inference for variables, and disambiguation in rules.
+
+Rewrite rules, are by far the hardest part of a definition to parse. It combines at runtime the grammar of the defined language, and the grammar of K. This means the resulting grammar will most likely be ambiguous. The parser has some builtin disambiguation filters which try to find a parse which validate the following conditions:
+
+- `=>` (rewrite) is greedy (has the lowest priority)
+- `~>` has the lowest priority after rewrite
+- casting has the highest priority
+- named variables must have the same sort on every location.
+- for overloaded operators we consider only the most general production that fits in the current context. Two productions are considered to be overloaded iff all terminals match, and iff all non-terminal sorts are subsorted, or equal.
+
+The variable type inferencer tries to maximize the sorts for each variable in order to make the rule match as many cases as possible.
+Example:
+```
+rule A + B => A +Int B
+```
+Commonly found in definitions, is the semantics of addition. In the left hand side, A and B can have sort `Exp`, but on the right hand side can only be `Int`. The final sorts inferred by default will be `Int`. The default inferred sorts for variables, can be seen by running `kompile` with the `-w all` option.
+
 ## Kompile: Automatic keyword rejection
 
 To make defining languages easier and small for simple definitions, the terminals in productions are automatically rejected from being any lexical production.
