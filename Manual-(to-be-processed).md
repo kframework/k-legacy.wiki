@@ -1342,14 +1342,16 @@ syntax KItem ::= foo(K, K) [klabel(foo)]
 
 ## Sort Annotations
 
-Annotating a term with ":Sort" translates to a semantic check, so the rule won't apply if the subterm does not have the expected sort.
+Annotating a term with ":Sort" translates to a semantic check, so the rule won't apply if the subterm does not have the expected sort or subsort.
 A variety of cast operators are just syntactic, changing how an expression parses into labels (which has a runtime effect only if a backend enforces some sort restrictions on how labels are used in terms during execution).
-The operators are `::` with synonym `<:>`, and `<:` and `:>`. They parse more or less as if there was for each sort a production
-
-> Sort ::= Sort "::Sort"
-> Sort ::= Sort "<:>Sort"
-> K ::= Sort "<:Sort"
-> Sort ::= K ":>Sort"
+The operators are `::` with synonym `<:>`, `<:` and `:>`. They parse as if there was for each sort a production like:
+```
+Sort ::= Sort "::Sort"
+Sort ::= Sort "<:>Sort"
+K    ::= Sort "<:Sort"
+Sort ::= K    ":>Sort"
+```
+Note that syntactic casts like the first three above, are strictly type checked. They only accept productions of the exact sort specified. This makes it possible to disambiguate between productions even when subsorts are involved.
 
 ## KDoc
 
