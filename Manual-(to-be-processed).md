@@ -812,7 +812,7 @@ result in undefined behavior.
 
 ## Kompile: Adding adding files to a definition
 
-Is done using the `require` keyword, followed by a string with the path of the file, absolute, or relative to the current file. If the required file is not found in the relative path, then it is looked for in `/k/include` directory, where the framework stores the predefined builtin files. The names are solved by the JVM so relative paths should be portable on Windows, Linux, and OSX.
+Is done using the `require` keyword at the beginning of a file, followed by a string with the path of the file, absolute, or relative to the current file. If the required file is not found in the relative path, then it is looked for in `/k/include` directory, where the framework stores the predefined builtin files. The names are solved by the JVM so relative paths should be portable on Windows, Linux, and OSX.
 
 ## Kompile: Automatic module inclusion
 
