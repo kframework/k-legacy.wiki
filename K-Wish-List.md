@@ -26,3 +26,8 @@ The labels are required only if you want to have an atomic proposition saying "t
 How about <a> default($A:Sort, 'some term here') ~> default($B:Sort2, 'some other term') </a>
 I don't like the idea of putting the default value for a variable in the list of attributes for a cell. Considering separation of concerns, I don't see the connection between the two. That's why I'm proposing this special term with special semantics at the krun level.
 
+### Add strict kompilation mode so that all the inferred sorts for all the variables that appear in all rules are checked at runtime. 
+
+There are many people who prefer to define languages purely syntactically, that is, where each term that appears at any moment during the application of their rules parse correctly according to their defined grammar. For such people, allowing a term of a certain sort on a position where a different sort is expected during rewriting indicates a serious problem, one that they would like to be aware of. For example, if in their definition they have sorts Exp and Val then they add closures to Val but forget to subsort Val to Exp, then they would be happy to see their computations get stuck with terms of the form closure(...) 7. That would be a good reminder for them that they should add Exp ::= Val.
+
+* Grigore: I therefore propose a strict kompilation mode, where all the inferred sorts for all the variables that appear in all rules are checked at runtime. We may go even further with this, and have a kompiler step which adds these runtime checks to any K definition, based entirely on the declared sorts in the productions corresponding to KLabels.
