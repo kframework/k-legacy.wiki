@@ -810,6 +810,10 @@ Currently the compilation process assumes that all KLabels having 'is' as a pref
 Therefore users defining their own labels should be aware of this and understand that defining and using an isXXX label which is not related to a sort XXX will 
 result in undefined behavior.
 
+## Kompile: Adding adding files to a definition
+
+Is done using the `require` keyword, followed by a string with the path of the file, absolute, or relative to the current file. If the required file is not found in the relative path, then it is looked for in `/k/include` directory, where the framework stores the predefined builtin files. The names are solved by the JVM so relative paths should be portable on Windows, Linux, and OSX.
+
 ## Kompile: Automatic module inclusion
 
 During kompilation, some predefined information is needed in order to parse a definition. All this information is stored in files in the `/include` directory from the distribution. The `autoincluded.k` is the root file and it is always required, unless the `--no-prelude` option is provided. From that file, the `AUTO-INCLUDED-MODULE` is automatically added to all the user defined modules. The single exception is the separate syntax module (usually main module suffixed by `-SYNTAX`, or specified in the command line). In this case only the `AUTO-INCLUDED-MODULE-SYNTAX` module is added, which contains only a minimal amount of syntax usually required to define a programming language. The user can always extend this behavior by manually adding the required modules, but the program parser may be corrupted with unwanted syntactic productions.
