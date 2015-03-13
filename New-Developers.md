@@ -14,7 +14,7 @@ If you want to be able to trigger and cancel builds on Jenkins, for example if t
 
 # Download the code and set up your environment
 
-Follow the instructions [here](Git Faq) to set up git on your machine. Then follow the instructions [here](../tree/master/src/README.md) to set up K on your machine.
+Follow the instructions [here](Git Faq) to set up git on your machine. Then follow the instructions [here](../../blob/master/README.md) to set up K on your machine.
 
 # Get a task to work on!
 
