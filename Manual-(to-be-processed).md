@@ -810,7 +810,7 @@ Currently the compilation process assumes that all KLabels having 'is' as a pref
 Therefore users defining their own labels should be aware of this and understand that defining and using an isXXX label which is not related to a sort XXX will 
 result in undefined behavior.
 
-## Kompile: Adding adding files to a definition
+## Kompile: Adding files to a definition
 
 Is done using the `require` keyword at the beginning of a file, followed by a string with the path of the file, absolute, or relative to the current file. If the required file is not found in the relative path, then it is looked for in `/k/include` directory, where the framework stores the predefined builtin files. The names are solved by the JVM so relative paths should be portable on Windows, Linux, and OSX.
 
@@ -1342,16 +1342,20 @@ syntax KItem ::= foo(K, K) [klabel(foo)]
 
 ## Sort Annotations
 
-Annotating a term with ":Sort" translates to a semantic check, so the rule won't apply if the subterm does not have the expected sort or subsort.
-A variety of cast operators are just syntactic, changing how an expression parses into labels (which has a runtime effect only if a backend enforces some sort restrictions on how labels are used in terms during execution).
-The operators are `::` with synonym `<:>`, `<:` and `:>`. They parse as if there was for each sort a production like:
+Annotating a term with `:Sort` translates to a semantic check, so the rule won't apply if the subterm does not have the expected sort or subsort.
+
+There are other sort annotations which are purely syntactic and only affect how the parsed terms are being statically type checked. To change the sort of a production, the suffix `:>Sort` can be used. The inner term can have any sort, but the production can be placed anywhere `Sort` is expected: `A:>Exp + B` will allow A to have any sort, but B has to be a subsort of Exp.
+
+The dual is `<:Sort` and forces the inner production to have **exactly** the type specified (no subsorts). This can be useful sometimes when ambiguous productions have related sorts. For example, a common ambiguity in K is related to overloaded lists where we have `Exps ::= List{Exp,","}` and `Ids ::= List{Id,","}`. Also we have the subsort `Ids < Exps`. For the following input: `(A, B)<:Exps`, both productions will be considered, but we can annotate the expression with the desired sort to choose the desired production.
+
+Combining the two behaviors can be done with the production `::Sort` or `<:>Sort`. In practice these annotations are productions of the form:
 ```
 Sort ::= Sort "::Sort"
 Sort ::= Sort "<:>Sort"
 K    ::= Sort "<:Sort"
 Sort ::= K    ":>Sort"
 ```
-Note that syntactic casts like the first three above, are strictly type checked. They only accept productions of the exact sort specified. This makes it possible to disambiguate between productions even when subsorts are involved.
+and have the highest priority of all productions (`A + B:Sort` will apply only to `B`).
 
 ## KDoc
 
