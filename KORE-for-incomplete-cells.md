@@ -1,4 +1,4 @@
-This page describes an internal representation of cells used when parsing rules written with concrete syntax, before the compiler passes that complete terms to represent the cell structure described at [[KAST and KORE|KAST-and-KORE]]. This is probably not available to users writing in KORE syntax, so it's only of interest to K developers.
+This page describes an internal representation of cells as they can be written in concrete syntax, for internal use before the compiler rules that fix terms to respect the cell structure productions as described at [[KAST and KORE|KAST-and-KORE]]. This is probably not available to users writing in KORE syntax, so it's only of interest to K developers.
 
 A few things separate the cell syntax users can write with full syntax from the productions used to declare configurations in KORE.
 
