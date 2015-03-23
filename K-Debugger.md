@@ -98,7 +98,7 @@ select -s <node_id>
 
 ## Future Direction
 
-The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier. (Prof. Rosu's [slides](https://www.dropbox.com/s/57fs3n6uxen0c5q/2015-01-01-K-Debugging.pptx?dl=0) describing the debugger's intended functionality)
+The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier. (Prof. Rosu's [slides](resources/debugger/2015-01-01-K-Debugging.pptx) describing the debugger's intended functionality)
 
 ### Design Overview
 
