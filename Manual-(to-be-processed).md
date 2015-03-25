@@ -668,7 +668,7 @@ We may want an additional include tag, maybe `import`, which would include also 
 
 ```exclude = ""``` actually means excluding EVERYTHING.
 
-`exclude` is simply a pattern that is searched in full file paths.
+`exclude` is simply a pattern that is searched in FULL FILE PATHS.
 The `exclude` string it's not a glob or regex pattern, it's just a character string.
 
 Since there was also someone else confused by this, I think it's a good idea to either change this behavior or improve help message.
