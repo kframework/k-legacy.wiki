@@ -1360,3 +1360,6 @@ and have the highest priority of all productions (`A + B:Sort` will apply only t
 ## KDoc
 
 To generate a pdf of a compiled K definition, run the command `kdoc` from within the directory in which the `-kompiled` directory is located. For more information on the options that can be specified to kdoc, run `kdoc --help`.
+
+## Symbolic Execution
+To execute a program symbolically using unification instead of pattern-matching, simply add the `--symbolic-execution` flag to krun.
