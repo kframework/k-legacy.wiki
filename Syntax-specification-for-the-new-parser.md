@@ -34,6 +34,30 @@ By default, all productions that are not a subsort, or are annotated with bracke
 
 The regular expression language can be found here: [Regex Language](http://www.brics.dk/automaton/doc/index.html), with two additions: negative lookahead `(?!X)` and negative lookbehind `(?<!X)`.
 
+### Declarative disambiguation filters
+Just like in the SDF implementation, we have priorities, associativity and prefer/avoid to help with disambiguation.
+Example:
+```
+syntax Exp ::= Exp "*" Exp [klabel(Mul), left]
+             > left:
+               Exp "+" Exp [klabel(Plus), left]
+             | Exp "-" Exp [klabel(Minus), left]
+syntax left Mul
+syntax left Plus Minus
+syntax priority Mul > Plus Minus
+```
+- ***priority*** - is a relation between two distinct productions, and it tells the parser what ASTs to eliminate.
+For example, `1+2*3` would produce the ambiguous parse `amb(Plus(1, Mul(2, 3)), Mul(Plus(1, 2), 3))`. Saying that `Mul > Plus` means that `Plus` is not allowed to be a direct child of `Mul`. This check is applied only for the outermost non-terminals, so productions like `Exp ::= Exp "[" Exp "]"` are safe to parse (no error would be produced).
+- ***associativity*** - can be specified for productions of the same type, or with the same priority. The disambiguation filter is very similar with the priority filter, except it disallows certain terms from appearing in the leftmost or rightmost side. Available options are: `left`, `right` and `non-assoc`.
+- ***prefer/avoid*** - filters ambiguities at the top, after parsing has been completed. Compared to associativity and priorities, this is a safe filter, in the sense that it will not return a parse error if it finds an error in the parse forest. It can be used to solve, for example, the _dangling else_ problem:
+```
+syntax Stmt ::= "if" Exp "then" Stmt             [klabel(if)]
+              | "if" Exp "then" Stmt "else" Stmt [klabel(ife), avoid]
+```
+The following input `if A then if B then C else D` would produce the ambiguous tree:<br/> `amb(if(A, ife(B, C, D)), ife(A, if(B, C), D))`. The `avoid` attribute will tell the parser to eliminate the second branch, and the correct one, where _else_ is associated with the innermost _if_, remains.
+
+There are two ways to specify priorities and associativity: one is inline, between productions, and the second is as a separate sentence, where the klabel or tags used on productions can be used as references.
+
 ### Future work/questions
 ***Whitespace***<br/>
 Currently whitespace/layout is added by default, and reproduce the C-style comments: `//...` and `/*...*/`.
