@@ -1363,3 +1363,10 @@ To generate a pdf of a compiled K definition, run the command `kdoc` from within
 
 ## Symbolic Execution
 To execute a program symbolically using unification instead of pattern-matching, simply add the `--symbolic-execution` flag to krun.
+
+## Rule Auditing
+
+To determine why a particular rule (for example, one at line 50 of file.k), did not apply at a particular numbered rewrite step, (for example, step 100), you can use the following command:
+```
+krun <program> --audit-file file.k --audit-line 50 --audit-step 100
+```
