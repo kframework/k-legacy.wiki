@@ -10,7 +10,7 @@ As part of this, Dwight will assign new incoming issues to k-oncall as needed, a
 4. Resolve issues tagged with "enhancement" and "question"
 5. Resolve issues tagged with "enhancement".
 
-Tasks 4 and 5 should probably not be attempted at this point. We may instead choose to eventually set up a prioritization of enhancements based on bimonthly review of the issue backlog. However, tasks 1-3 are your responsibility as oncall and your effectiveness will be judged based on how effectively you can reduce your issue overhead during the week you are on call.
+Tasks 4 and 5 should probably not be attempted at this point. We may instead choose to eventually set up a prioritization of enhancements based on bimonthly review of the issue backlog. However, tasks 1-3 are your responsibility as oncall and your effectiveness will be judged based on how effectively you can reduce your issue overhead during the week you are on call. You should anticipate that this will take up the majority of your time for the week in question, at least until our issue backlog has become smaller.
 
 # Resolving Issues
 
