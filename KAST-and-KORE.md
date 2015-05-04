@@ -48,7 +48,7 @@ the K API, which corresponds to writing KORE definitions but skipping their pars
 
 #KORE
 
-The syntax of KORE, defined using K, can be found [HERE](https://github.com/kframework/k/blob/master/kernel/src/main/resources/kore.k).
+The syntax of KORE, defined using K, can be found in two files, [HERE](https://github.com/kframework/k/blob/master/k-distribution/include/builtin/kast.k) and [HERE](https://github.com/kframework/k/blob/master/k-distribution/include/builtin/e-kore.k).
 KORE defines a core subset of K, with the property that any K definition can be
 mechanically translated to a definition using only KORE.
 An additional property of KORE is that we do not want to lose anything from
