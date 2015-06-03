@@ -1370,3 +1370,7 @@ To determine why a particular rule (for example, one at line 50 of file.k), did 
 ```
 krun <program> --audit-file file.k --audit-line 50 --audit-step 100
 ```
+
+## Macro side-conditions
+
+When we add the appropriate check, it will be an error for macros to have side conditions.
