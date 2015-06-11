@@ -48,7 +48,7 @@ the K API, which corresponds to writing KORE definitions but skipping their pars
 
 #KORE
 
-The syntax of KORE, defined using K, can be found [HERE](https://github.com/kframework/k/blob/master/kernel/src/main/resources/kore.k).
+The syntax of KORE, defined using K, can be found in two files, [HERE](https://github.com/kframework/k/blob/master/k-distribution/include/builtin/kast.k) and [HERE](https://github.com/kframework/k/blob/master/k-distribution/include/builtin/e-kore.k).
 KORE defines a core subset of K, with the property that any K definition can be
 mechanically translated to a definition using only KORE.
 An additional property of KORE is that we do not want to lose anything from
@@ -226,22 +226,22 @@ With the above, we can mechanically translate the KOOL configuration above into 
 
 ```
 syntax TopCell      ::= "<T>" Threads Store Busy Terminated In Out NextLoc Classes "</T>"  [topcell, color="red"]
-                      | "initTop"  [initializer]
-rule initTop => <T> initThreads initStore initBusy initTerminated initIn initOut initNextLoc initClasses </T>  [macro]
+                      | initTop(Map)  [initializer]
+rule initTop(Init:Map) => <T> initThreads(Init) initStore initBusy initTerminated initIn initOut initNextLoc initClasses </T>  [macro]
 
 syntax Threads      ::= "<threads>" ThreadBag "<threads>"  [cell, color="orange"]
-                      | "initThreads"  [initializer]
-rule initThreads => <threads> .ThreadBag </threads>  [macro]
+                      | initThreads(Map)  [initializer]
+rule initThreads(Init:Map) => <threads> initThread(Init) </threads>  [macro]
 
 syntax ThreadBag    ::= Thread | ".ThreadBag" | ThreadBag ThreadBag  [assoc, comm, unit(.ThreadBag)]
 
 syntax Thread       ::= "<thread>" KCell Control EnvCell Holds ThreadId "</thread>"  [cell, color="yellow"]
-                      | "initThread"  [initializer]
-rule initThread => <thread> initKCell initControl initEnvCell initHolds initThreadId </threads>  [macro]
+                      | initThread(Map)  [initializer]
+rule initThread(Init:Map) => <thread> initKCell(Init) initControl initEnvCell initHolds initThreadId </threads>  [macro]
 
 syntax KCell        ::= "<k>" K "</k>"  [maincell, color="green"]
-                      | "initKCell"  [initializer]
-rule initKCell => <k> ($PGM:Stmts ~> execute) </k>
+                      | initKCell(Map)  [initializer]
+rule initKCell(Init:Map) => <k> (Init[$PGM]:Stmts ~> execute) </k>
 
 syntax Control      ::= "<control>" FStack XStack Return CrntObj "</contol>"  [cell, color="cyan"]
                       | "initControl"  [initializer]

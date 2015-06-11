@@ -668,7 +668,7 @@ We may want an additional include tag, maybe `import`, which would include also 
 
 ```exclude = ""``` actually means excluding EVERYTHING.
 
-`exclude` is simply a pattern that is searched in full file paths.
+`exclude` is simply a pattern that is searched in FULL FILE PATHS.
 The `exclude` string it's not a glob or regex pattern, it's just a character string.
 
 Since there was also someone else confused by this, I think it's a good idea to either change this behavior or improve help message.
@@ -1360,3 +1360,17 @@ and have the highest priority of all productions (`A + B:Sort` will apply only t
 ## KDoc
 
 To generate a pdf of a compiled K definition, run the command `kdoc` from within the directory in which the `-kompiled` directory is located. For more information on the options that can be specified to kdoc, run `kdoc --help`.
+
+## Symbolic Execution
+To execute a program symbolically using unification instead of pattern-matching, simply add the `--symbolic-execution` flag to krun.
+
+## Rule Auditing
+
+To determine why a particular rule (for example, one at line 50 of file.k), did not apply at a particular numbered rewrite step, (for example, step 100), you can use the following command:
+```
+krun <program> --audit-file file.k --audit-line 50 --audit-step 100
+```
+
+## Macro side-conditions
+
+When we add the appropriate check, it will be an error for macros to have side conditions.
