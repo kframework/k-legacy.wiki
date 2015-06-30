@@ -11,7 +11,7 @@ Before starting the full description, here are the main differences between K wi
 ### Syntax specification for the new parser
 The new parser takes as input only productions, which are a sequence of terminals, non-terminal, and regular-expressions. Examples:
 <br/>
-`syntax Exp ::= "if" Exp "then" Exp "(?!else)"` // if_then, not followed by else <br/>
+`syntax Exp ::= "if" Exp "then" Exp r"(?!else)"` // if_then, not followed by else <br/>
 `syntax Id ::= r"(?<![A-Za-z0-9\\_])[A-Za-z\\_][A-Za-z0-9\\_]*" [token, autoReject]` <br/>
 `syntax BubbleItem ::= r"[^ \t\n\r]" [token, reject2("rule|syntax|endmodule|configuration|context")]`
 
