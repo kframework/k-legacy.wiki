@@ -373,7 +373,8 @@ rule <control><xstack>(. => C)...</xstack>C</control>
 would expand into
 
 ```
-rule `<control>`(C1,<xstack>`.List => control_cell_fragment(C1,noXStack,C2,C3)`...</xstack>,C2,C3)
+rule <control>C1::FStack <xstack>`.List => control_cell_fragment(C1,noXStack,C2,C3)`...</xstack>
+              C2::Resturn C3::CrntObj</control>
 ```
 
 # Kuestions
