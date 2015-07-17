@@ -96,13 +96,13 @@ select -s <node_id>
 
 
 
-## Future Direction
+## KORE Based Debugger, and future improvements.
 
 The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier. (Prof. Rosu's [slides](files/debugger/2015-01-01-K-Debugging.pptx) describing the debugger's intended functionality)
 
 ### Design Overview
 
-The debugger will consists of one main API, which will interact with the broader Rewrite Engine's API. Deciding the functionality of the APIs is high in priority.
+The design of the debugger infrastructure is based on the concept of having well defined, relatively stable, and exhaustively documented interfaces for the debugger and the rewriter. The new debugger design expects any classes implementing the debugger interface to interact with other parts of framework using only the well defined rewriter/parser/KORE APIs. The new KORE based debugger now has a well documented interface, and a class that implements the interface, strictly conforming to the standards described in the above mentioned slides. 
 
 ### Rewrite Engine API
 
