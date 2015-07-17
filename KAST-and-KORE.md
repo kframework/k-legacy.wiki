@@ -367,14 +367,14 @@ of the parent cell label, and occurances of the cell fragment variable outside a
 will exapnd into uses of the label of the cell fragment sort.
 
 ```
-rule <control><fstack>(. => C)...</fstack>C</control>
+rule <control><xstack>(. => C)...</xstack>C</control>
 ````
 
 would expand into
 
 ```
-rule <control><fstack>(. => control_cell_fragment(noFStack,C1,C2,C3))...</fstack>
-         C1::XStack C2::Return C3::CrntObj</control>
+rule <control>C1::FStack <xstack>(. => control_cell_fragment(C1,noXStack,C2,C3))...</xstack>
+         C2::Return C3::CrntObj</control>
 ```
 
 # Kuestions
