@@ -349,6 +349,34 @@ Note that all the rules above were tagged as `macro`.
 That means that they will be applied statically, at kompile time,
 so `krun` will still receive one large, flat configuration holding references to configuration variables that can be instantiated by `krun`.  BTW: these configuration *variables* are in fact *constants*.
 
+### Cell fragments
+
+Cell fragments sorts are implemented as a modified copy of the cell which makes each child optional.
+
+```
+syntax ControlCellFragment ::= FStackOpt XStackOpt ReturnOpt CrntObjOpt [onlylabel,klabel(control_cell_fragment)]
+syntax FStackOpt ::= "noFStack" | FStack
+syntax XStackOpt ::= "noXStack" | XStack
+syntax ReturnOpt ::= "noReturn" | Return
+syntax CrntObjObt ::= "noCrntObj" | CrntObj
+```
+
+The compiler uses this to implement rules matching cell fragments by expanding cell fragment
+variables appearing under a parent cell into separate variables in the appropriate arguments
+of the parent cell label, and occurances of the cell fragment variable outside any variable
+will exapnd into uses of the label of the cell fragment sort.
+
+```
+rule <control><fstack>(. => C)...</fstack>C</control>
+````
+
+would expand into
+
+```
+rule <control><fstack>(. => control_cell_fragment(noFStack,C1,C2,C3))...</fstack>
+         C1::XStack C2::Return C3::CrntObj</control>
+```
+
 # Kuestions
 
 ## What does the `token` attribute do?
