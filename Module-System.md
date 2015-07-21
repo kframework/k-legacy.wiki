@@ -30,6 +30,17 @@ endmodule
 ```
 The module expression `X + Y` can also be used when building the module `P` on the fly and its particular name is not needed; for example, when parsing.
 The semantics of `P` above is then the *pushout* of the inclusions `Z -> X` and `Z -> Y`.
+Without going into category theory, this pushout can be constructed algorithmically as follows:
+
+* Each symbol (Sort or KLabel) `z` in `Z` will be referred to as `z@Z` (we have not fully agreed on using the `@` notation for this, so this is still open) everywhere in `Z`, `X`, `Y`, and `P`
+* Each symbol `x` in `X` but not in `Z` will be referred to as `x@X` in both `X` and `P`
+* Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
+* In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`.
+
+In other words, all symbols are fully qualified with their defining modules.
+In the frontend we will, of course, do some module inference, so that people will not have to tag symbols with their defining modules most of the time, but there are situations where inference cannot disambiguate.
+For example, in the fourth case above, if one just writes `s` in `P` then an ambiguous parsing/inference error will be reported.
+But any of `z`, `x`, or `y` can be inferred their modules in `P`. 
 
 # 
 
