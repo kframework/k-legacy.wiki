@@ -6,6 +6,30 @@ The theoretical foundations are based on categorical pushouts and colimits, and 
 
 K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
+Specifically, consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
+```
+module X
+  import Z
+...
+endmodule
+```
+and
+```
+module Y
+  import Z
+...
+endmodule
+```
+As shown in the Wikipedia page linked to above, in general we can also rename symbols in `Z` as we import them in `X` and `Y`, but for simplicity assume ordinary inclusion of `Z` in `X` and `Y`.
+Now suppose that we want to aggregate `X` and `Y` in a module `P`, that is,
+```
+module P
+  import X
+  import Y
+endmodule
+```
+The module expression `X + Y` can also be used when building the module `P` on the fly and its particular name is not needed; for example, when parsing.
+The semantics of `P` above is then the *pushout* of the inclusions `Z -> X` and `Z -> Y`.
 
 # 
 
