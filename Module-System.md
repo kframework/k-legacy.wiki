@@ -6,7 +6,7 @@ The theoretical foundations are based on categorical pushouts and colimits, and 
 
 K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
 
-# Pushouts
+### Pushouts
 
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
 Specifically, consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
