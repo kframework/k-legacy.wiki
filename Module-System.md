@@ -1,6 +1,9 @@
 This page will eventually explain the K module system.
 The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
 * [Abstract Semantics for K Module Composition](http://dx.doi.org/10.1016/j.entcs.2014.05.007)
+* [Composing Hidden Information Modules over Inclusive Institutions](http://dx.doi.org/10.1007/978-3-540-39993-3_7)
+K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
+The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
 
 # 
 
