@@ -20,8 +20,8 @@ That is, for any other such set `(Q, j1, j2)` for which the following diagram co
 
 As with all universal constructions, the pushout, if it exists, is unique up to a unique [isomorphism](https://en.wikipedia.org/wiki/Isomorphism).
 
-
-Specifically, consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
+In our case of K, the pushout concept above gets materialized as follows.
+Consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
 ```
 module X
   import Z
@@ -35,7 +35,7 @@ module Y
 ...
 endmodule
 ```
-As shown in the Wikipedia page linked to above, in general we can also rename symbols in `Z` as we import them in `X` and `Y`, but for simplicity assume ordinary inclusion of `Z` in `X` and `Y`.
+As shown in the [pushout Wikipedia page](https://en.wikipedia.org/wiki/Pushout_(category_theory)), in general we can also rename symbols (i.e., sorts and operations (or K labels)) in `Z` as we import them in `X` and `Y`, but for simplicity assume ordinary inclusion of `Z` in `X` and `Y`.
 Now suppose that we want to aggregate `X` and `Y` in a module `P`, that is,
 ```
 module P
@@ -43,14 +43,14 @@ module P
   import Y
 endmodule
 ```
-The module expression `X + Y` can also be used when building the module `P` on the fly and its particular name is not needed; for example, when parsing.
+The module expression `X + Y` can also be used when building the module `P` on the fly and its particular name is not needed; for example, when parsing (`#parse(X+Y, "string")`).
 The semantics of `P` above is then the *pushout* of the inclusions `Z -> X` and `Z -> Y`.
 Without going into category theory, this pushout can be constructed algorithmically as follows:
 
 * Each symbol (Sort or KLabel) `z` in `Z` will be referred to as `z@Z` (we have not fully agreed on using the `@` notation for this, so this is still open) everywhere in `Z`, `X`, `Y`, and `P`
 * Each symbol `x` in `X` but not in `Z` will be referred to as `x@X` in both `X` and `P`
 * Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
-* In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`.
+* In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
 
 In other words, all symbols are fully qualified with their defining modules.
 In the frontend we will, of course, do some module inference, so that people will not have to tag symbols with their defining modules most of the time, but there are situations where inference cannot disambiguate.
