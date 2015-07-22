@@ -8,18 +8,8 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
 
 ### Pushouts
 
-<script type="text/javascript"
-  src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
-
-$$
-abc \rightarrow def
-$$
-
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
-Intuitively, a pushout tells us how to merge two objects that share some common parts in a consistent and minimal way: given two morphisms $f : Z \rightarrow X$ and `g : Z -> X`, their pushout is a pair of morphisms 
-
-Explicitly, the pushout of the morphisms ''f'' and ''g'' consists of an object ''P'' and two morphisms ''i''<sub>1</sub> : ''X'' &rarr; ''P'' and ''i''<sub>2</sub> : ''Y'' &rarr; ''P'' for which the following diagram [[commutative diagram|commutes]]:
+Intuitively, a pushout tells us how to merge two objects/modules/entities that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout consists of an object `P` and two morphisms `i1 : X -> P` and `i2 : Y -> P` for which the following diagram [commutes](https://en.wikipedia.org/wiki/Commutative_diagram):
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Categorical_pushout.svg/125px-Categorical_pushout.svg.png)
 
