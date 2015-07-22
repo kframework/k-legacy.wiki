@@ -78,7 +78,7 @@ Specifically, we can tag *any K string* with a module, for example `KStr@Module`
 Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KStr` is `Sym`.
 Before we can discuss this notation in its full generality, we first need to discuss how to extend a module syntax with K syntax in order to parse terms that use combined syntax.
 
-### Module Klosure: M*
+### M*: The Klosure of Module M
 
 A K module allows users to define syntax that can be used to parse not only programs to be analyzed, but also terms that combine the user-defined syntax with K syntax.
 These are needed to state a configuration pattern that one wants to reach in some `krun` commands, and also
