@@ -132,7 +132,7 @@ For example, the following are all possible now (K brackets are not needed every
 `_+_`@INT*(X:`Int@INT`,`1@INT`) = same like the X+1 above, but in fully desugared KAST notation
 ```
 
-### Example 1: Language Translation
+### Example: Language Translation
 
 With a module system with appropriate kualification, it is possible to easily define language translators in K.
 For example, suppose that we want to define a translator from C to Java.
@@ -149,6 +149,79 @@ Note that K's sort inferencer allowed us to not write any sorts for the variable
 The rule above is totally equivalent to the following more kualified one:
 ```
     rule translate(`E1+E2:Exp`@C*) => `translate(E1:Exp@C)+translate(E2)`@Java
+```
+
+### Example: Using Different Syntax for Parsing and Semantics
+
+We learned the hard way that for larger programming language we need a different and typically less mathematically appealing syntax for parsing than for the semantics.
+That's because one wants to generate an efficient parser for parsing programs so that it can handle large programs, while the parser needed to parse the semantics needs not be that efficient, because the rules tend to be small, but needs to be parse mathematically meaningful structures.
+For example, one may want to parse comma-separated lists `Exps` of expressions `Exp` using a grammar where an `Exps` is either empty `""` or a sequence of zero or more `Exp ","` (i.e., an expression followed by comma) followed by an `Exp`.
+This syntax allows for an efficient LR(1) parser, but it is mathematically meaningless; indeed, we do not want to give semantics to the syntactic category corresponding to sequences of zero or more `Exp ","`.
+Instead, what we want for the semantics is to define `Exps` as an associative list that extends `Exp` and has a visible unit `.Exps`, because this will allow us to write rules performing associative matching on lists of expressions and not having to cover the one-expression list as a special case.
+Specifically, we would like to define something like the following:
+```
+module EXPS-SHARED
+  import EXP
+  // here we define syntax that is shared both
+  // by the parser and the semantics
+endmodule
+
+module EXPS-PARSING  // syntax good for parsing
+  import EXPS-SHARED
+  syntax Exps ::= "" | ExpCommas Exp
+  syntax ExpCommas ::= "" | Exp "," ExpCommas
+endmodule
+
+module EXPS-SYNTAX  // syntax good for semantics
+  import EXPS-SHARED
+  syntax Exps ::= Exp | ".Exps" | Exps "," Exps   [assoc, unit(.Exps)]
+endmodule
+
+module EXPS-SUGARING
+  import EXPS-PARSING
+  import EXPS-SYNTAX
+  syntax Exps@EXPS-SYNTAX ::= tr(Exps@EXPS-PARSING)  [function]
+  rule tr(`  `:Exps) => .Exps
+  rule tr(ECs E) => tr(ECs), E
+  rule tr(`  `:ExpComma) => .Exps
+  rule tr(E,ECs) => E,tr(ECs)
+endmodule
+
+module LANGUAGE-SHARED
+  import EXPS-SHARED
+  // shared syntax, say including sort Pgm for programs
+  ...
+endmodule
+
+module LANGUAGE-PARSING  // all language syntax used for parsing programs
+  import LANGUAGE-SHARED + EXPS-PARSING
+  ...
+endmodule
+
+module LANGUAGE-SYNTAX  // all mathematical syntax used for parsing/giving semantics
+  import LANGUAGE-SHARED + EXPS-SYNTAX
+  ...
+endmodule
+
+module LANGUAGE-SUGARING
+  import EXPS-SUGARING + LANGUAGE-PARSING + LANGUAGE-SYNTAX
+  syntax Pgm ::= tr(Pgm)  [function]
+  // defining a translator of syntax as desired, which would use tr on Exps
+endmodule
+
+module LANGUAGE
+  import LANGUAGE-SYNTAX  // so only the mathematical syntax is imported
+  configuration
+    <T>
+      <k>
+        #rewrite(tr(#parse($PGM, LANGUAGE-PARSING, Pgm)), LANGUAGE-SUGARING)
+      </k>
+      <state> .Map </state>
+    </T>
+
+  // now we can unambiguously refer to Exps as assoc lists, as we want them to
+  // be in the semantics; we will never see Exps from EXP-PARSING here
+endmodule
 ```
 
 ### Thoughts on Notation
