@@ -8,7 +8,7 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
 
 ### Pushouts
 
-The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
+Like in many other languages that are serious about their module system, such as OBJ, Maude, ML, SpecWare, etc., the main categorical operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)), or more generally that of a [colimit](https://en.wikipedia.org/wiki/Limit_(category_theory)).
 Intuitively, a pushout tells us how to merge two objects (in our case modules) that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout consists of an object `P` and two morphisms `i1 : X -> P` and `i2 : Y -> P` for which the following diagram [commutes](https://en.wikipedia.org/wiki/Commutative_diagram):
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Categorical_pushout.svg/125px-Categorical_pushout.svg.png)
@@ -55,6 +55,9 @@ Without going into category theory, this pushout can be constructed algorithmica
 In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
 This applies to both sorts and operations (or K labels).
 
+The above was discussed in terms of pushouts only for simplicity, which involves only three modules, but in practice we have complex graphs of module imports.
+Their semantics becomes in this case the [colimt](https://en.wikipedia.org/wiki/Limit_(category_theory)) of the graph, which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
+
 ### KORE versus Frontend
 
 All symbols will be fully qualified in KORE with the module in which they were introduced.
@@ -65,22 +68,285 @@ This is, again, valid for KORE definitions.
 So in KORE definitions each symbol name will already tell you where the symbol was declared!
 So one less API method needed.
 
+In the Full K frontend, things will be a bit more complicated, because we want users to just write the symbol name `Sym` and have the frontend infer the module that it is coming from.
+That is, the fronend will attempt to infer a unique module `M` so that `Sym@M` makes sense, and if not possible, it will issue an error or a warning.
+Of course, users will also be given the option to qualify symbols with module names in order to disambiguate.
+For example, if they write `Sym@M` then the frontend will start searching for `Sym` starting with module `M`, and if module `M0` is found unambiguously to have defined symbol `Sym`, then `Sym@M` will be replaced with `Sym@M0` in the generated KORE.
 
+Due to its parsing capabilities, K allows us to go one step further.
+Specifically, we can tag *any K string* with a module, for example `KStr@Module`, which tells K to parse `KStr` using `Module`.
+Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KStr` is `Sym`.
+Before we can discuss the general notation, we first need to discuss how to extend a module syntax with K syntax in order to parse combined terms.
 
-In the frontend we will, of course, do some module inference, so that people will not have to tag symbols with their defining modules most of the time, but there are situations where inference cannot disambiguate.
-For example, in the fourth case above, if one just writes `s` in `P` then an ambiguous parsing/inference error will be reported.
-But any of `z`, `x`, or `y` can be inferred their modules in `P`. 
-
-# 
+### K[[Module]]
 
 # Qualified Sorts
-
-All sorts will be fully qualified in KORE with the module in which they were introduced. For example, if module M1 introduces sort Exp for the first time, and then modules M2 and M3 both import M1 and add more stuff to Exp, and then module M4 imports M2 and M3 and does more with Exp, then in all these 4 modules, in KORE, the Exp sort will actually be M1.Exp.  On the other hand, if there is no M1 but only M2 and M3 each introducing their own sort Exp and M4 imports both M2 and M3, then M2 will refer to its Exp as M2.Exp, M3 will refer to its Exp sort as M3.Exp, and M4 will refer to the two *distinct* Exp sorts as M2.Exp and M3.Exp.
-
-The above is, again, valid for KORE definitions.  So in KORE definitions the sort name will already tell you where the sort was declared!  So one less complex API method needed.  Of course, at the level of Full K, in the frontend, things will be a bit more complicated, because we want users to just write Exp.  The front end will attempt to infer a unique module name M so that M.Exp makes sense, and if not possible, it will issue an error.  Of course, users will also be given the option to tag sorts with module names in order to disambiguate.  For example, if they write M.Exp then the frontend will start searching for Exp starting with module M, and if module M0 is found unambiguously to have defined sort Exp, then M.Exp will be replaced with M0.Exp in the generated KORE.
 
 The main reason for the feature above is to allow us to define language translators in K.  For example, I may want to define a translator from C to Java.  In that case, I have to define a module that imports both C and Java.  Now if C and Java happen to each have a sort named Exp, then we are in trouble.  We do not want to have to modify any of the existing semantics in order to define a translator from one to the other.  With the above, we can now write something like this:
 
     syntax Java.Exp ::= "translate" C.Exp
 
 The only tricky issue here is whether we can re-declare a sort Exp in a module M2 that imports a module M1 which already declares sort Exp.  I think we should simply disallow that, because otherwise things can get too complicated; I don't think we really need this generality.  Also, one is supposed to know what one imports, so one should not override an imported sort name "by mistake".
+
+### Thoughts on Notation
+
+We currently think of using the notation `Term@Module` for deferring the parsing of `Term` to module
+`K[Module]`
+
+We had several whiteboard discussions in the past, but no concrete syntax has been agreed upon.
+
+Since we want things to stay stable for awhile, we have to make a wise choice.  I'd like to hear some
+>>> opinions, but please do so asap, because this is holding RV from advancing its NASA
+>>> project.  If we do not hear from you then we will choose something that we think makes
+>>> sense and move on with it, but note that it will be very hard to change it afterwards.
+>>>
+>>> There seem to be all sorts of different notations for that in different languages
+>>> (https://en.wikipedia.org/wiki/Namespace), for example:
+>>> namespace.localname
+>>> namespace::localname
+>>> namespace/localname
+>>> namespace localname
+>>> namespace:localname
+>>> namespace-localname
+>>> So the choice is not obvious.
+>>>
+>>> Additionally, we have to also blend in smoothly with our other notations in K, for example:
+>>> Term:Sort
+>>> Term::Sort
+>>> X.Y which can parse as "X applied to .K applied to Y"
+>>>
+>>> Here are the formal requirements :)
+>>>
+>>> Let localname@namespace be some particular notation (modulo replacing @ with
+>>> anything we want, and modulo swapping the namespace and the localname).  Then the
+>>> following should parse unambiguously and should make sense to humans, where INT
+>>> is a module containing a sort Int with tokens 1, 2, ..., and a binary  infix operation +
+>>> (for the sake of the argument, suppose that there is another module EXP that also
+>>> defines its own binary infix +):
+>>>
+>>> 1@INT         = token 1 of INT
+>>> `_+_`@INT       = KLabel _+_ corresponding to INT's +
+>>> `_+_`@EXP        = KLabel _+_ corresponding to EXP's +
+>>> `X+1`@INT       = term X+1 parsed with INT
+>>> `_+_`@INT(X,1)    = same like the above, but in KAST notation with the KLabel fully desugared
+>>> `_+_(X,1)`@INT    = same like the above, but in KAST notation to be parsed within the INT module
+>>> `X+1`:Int             = runtime cast to sort Int, possibly ambiguous if Int defined in multiple modules
+>>> `X+1`:Int@INT    = same like the above, but with Int non-ambiguous (assuming @ binds tighter than :)
+>>> `` `X+1`:Int ``@INT    = parsing `X+1`:Int  in module INT
+>>> `_+_`@INT(X:Int@INT,1@INT)    = same like the X+1 above, but in fully desugared KAST notation (as I believe it will be stored in the .kore file)
+>>>
+>>> Some of the grouping backticks above are probably unnecessary, but I put them all to
+>>> avoid making that an issue here, because that is really not the issue.  The issue is to choose
+>>> some good notation for localname@namespace.  Please propose suggestions (and also try to
+>>> argue for them).
+
+>>> On Jul 8, 2015, at 1:10 PM, Dwight Guth <dwight.guth@runtimeverification.com> wrote:
+>>>
+>>> Now that you suggest it, value@namespace isn't actually that bad a choice. It's a character that isn't that commonly used in programming language syntaxes, is reasonably intuitive (people will recognize it as namespacing analogous to email addresses), and collides with no non-user K syntax. We can even go one step further and tell people to disambiguate between a programming language @ and the K @ using whitespace: ie, similarly to how there must be no whitespace between : and Int in X:Int, we can declare @INT as a single terminal, thus requiring that there be no space between @ and INT in X:Int@INT, which would allow for easy disambiguation in line with existing annotations.
+
+>> ________________________________________
+>> From: Radoi, Cosmin A
+>> Sent: Saturday, July 11, 2015 10:44 PM
+>> To: Dwight Guth; Rosu, Grigore
+>> Cc: k-list@cs.illinois.edu
+>> Subject: Re: [k-list] design issue: name spaces
+>>
+>> My personal preference would be “.” if we can parse it unambiguously (Radu?). “:” can be tricky because it may introduce an ambiguity for a human reading the code: `_+_`:INT and `_+_`:Int. It we stick with the capitalized module convention (I’m not a particularly big fan, but it is here already) then at least this is not an issue.
+>>
+>> The choice of character will also influence the localname-namespace order. To follow current conventions, if we go with “.”,  “namespace.localname” is better. If we go with “:” (or “@“), “localname:namespace” is probably better.
+>>
+>> Also, if we allow parsing each .k file using a different syntax of the K language (we could do this easily by some annotation at the beginning of the file (e.g., //parser=myFunckyVersionOfTheKSyntax.k), then users can easily choose a different syntax if they dislike the standard.
+
+> From: Radoi, Cosmin A
+> Sent: Sunday, July 12, 2015 12:40 PM
+> To: Rosu, Grigore
+> Cc: Dwight Guth; k-list@cs.illinois.edu
+> Subject: Re: [k-list] design issue: name spaces
+>
+> No, it would be:
+>
+> `_+_`:INT
+> `X+1`:INT
+> `_+_`:INT(X:INT.Int, INT.1)
+>
+> We have three entities: the object (or term, or klabel), the type (or sort, or local name), and the namespace. From your question, I gather that you consider terms as local names.
+>
+> So there is only the question of how to specify the namespace. I think most languages make a sharp distinction between the object and the type, with the namespace only clarifying the type. Taking this approach, and retaining :/::/… for typing, your examples would become:
+>
+> 1:INT         = token 1 of INT — Cosmin: which would mean: “1” has some type in module INT, parse it and infer the type. It is basically the same as saying 1:INT.<infer here>
+> `_+_`:INT       = KLabel _+_ corresponding to INT’s +
+> `_+_`:EXP        = KLabel _+_ corresponding to EXP’s +
+> `X+1`:INT       = term X+1 parsed with INT
+> `_+_`:INT(X,1)    = same like the above, but in KAST notation with the KLabel fully desugared
+> `_+_(X,1)`:INT    = same like the above, but in KAST notation to be parsed within the INT module
+> `X+1`:Int             = runtime cast to sort Int, possibly ambiguous if Int defined in multiple modules
+> `X+1`:INT.Int    = same like the above, but with Int non-ambiguous (assuming @ binds tighter than :)
+> `` `X+1`:Int ``:INT    = parsing `X+1`:Int  in module INT — Cosmin: this is now equivalent to the above
+> `_+_`:INT(X:INT.Int,1:INT.Int)    = same like the X+1 above, but in fully desugared KAST notation (as I believe it will be stored in the .kore file)
+>
+> This approach blurs the distinction between typing with a sort in a module and parsing with a module. Do you still want that distinction? We had a long discussion about this at RV but I don’t remember the conclusion — or whether we simply gave up. I think Grigore, Brandon, and Radu were there.
+>
+> Cosmin
+
+> On Jul 12, 2015, at 12:36 PM, Rosu, Grigore <grosu@illinois.edu> wrote:
+>
+>> No, it would be:
+>>
+>> `_+_`:INT
+>> `X+1`:INT
+>> `_+_`:INT(X:INT.Int, INT.1)
+>
+> I find this notation quite confusing.  Mistype the module name INT with Int and you get something else.  Also, Term:Sort means "check at runtime that Term has Sort", while Term:Module means "parse Term with Module", in spite of having the same notation.
+>
+>> We had a long discussion about this at RV but I don’t remember the conclusion — or whether we simply gave up.
+>
+> We agreed on the very important issue of having name spaces.  The particular syntax is
+> less important and we have not nailed it down then, which is why I sent my message.
+>
+>> I think most languages make a sharp distinction between the object and the type, with the namespace only clarifying the type.
+>
+> Well, I think K has stronger requirements than most languages, in that it is meant to support whatever other languages support, plus more.  So it is OK to come up with something more general and stronger, even if that means that we will end up with a novel syntax for it.
+>
+> Compared to other languages making distinction between objects and types, in K both the objects (terms) and the types (sorts) live in the same universe of "strings that need to be parsed" (some of them in two stages).  With that general picture in mind, I think we only need one construct, simply saying in what module the particular string needs to be parsed.  With the notation I proposed, String@Module.  The same applies for everything, which makes it easy to remember: to sorts, to labels, to terms, etc.  Also, in terms of implementation it should be trivial: String@Module is nothing but #parse(String,Module).
+>
+> I do not have a strong opinion about any particular notation right now; "@" was an adhoc choice for the sake of having something.  What I'd like to insist though, and quite strongly, is to come up with something uniform and general, and not try to tweak some notation that exists in some other languages and this way ending up with an unintuitive meaning in some cases, or unnecessarily many cases that we or our users need to remember.
+>
+> Grigore
+
+
+On Sun, Jul 12, 2015 at 4:25 PM, Radoi, Cosmin A <cos@illinois.edu> wrote:
+
+Yes, using such a notation basically blurs the distinction between typing and specifying the parsing module. The question is whether  this distinction should exist, and, even if it should, is it important enough that the average K user makes it. What I don’t remember from our discussion is whether we agreed to continue having the ability to parse something with a particular module in isolation. I remember Brandon having some objections. Basically, the question was whether term@moduleM should mean that the term is parsed with only the syntax of moduleM (i.e., in isolation from the current, including, module), or with the entire syntax but making sure its sort is from moduleM. I remember we leaned towards the latter, but I’m not sure (I think the main argument for this was that the term may have subterms which have not been yet defined in moduleM). If we did, then I’m not sure we can really retain the concept of “parsing” in a particular module, thus being left with only sorting/typing.
+
+I agree we shouldn’t butcher K for the safe of conformity. I’m just worried that rewriting in general and K in particular seem to be a hard pill to swallow. It has some impact in the research community — but many/most people still do ugly direct AST manipulation — and it has almost no impact on industry at large. I may be wrong, but I think its potential is much/much greater. The problem is that any extra perceived eccentricity reduces its chances of becoming popular.
+
+Cosmin
+
+
+------------------
+
+> Largest sort of what?
+
+The set of sorts different from K's that a given term can have forms a partial order set, where the partial order is given by the subsort relation; pick the parsing that gives you the largest element of  that poset.
+
+> In this case I conclude we have an overloaded operation and I eliminate the smaller of the two.
+
+How you implement the principle above is your choice.  If you want our feedback on the implementation, let us know.  Otherwise I'm assuming that you are implementing it correctly.
+
+So, are we in agreement that there is no ambiguity left in 
+
+    rule I1 + I2 => (I1 + I2)::Int
+
+?
+
+As a side note, the above rule work as shown because INT comes with parentheses as bracket.  If it didn't have those then one could write (what I's actually prefer to write myself):
+
+    rule I1 + I2 => `I1 + I2`::Int
+
+Grigore
+ 
+ 
+From: Radu Mereuta [headness13@gmail.com]
+Sent: Tuesday, July 14, 2015 10:11 AM
+To: Rosu, Grigore
+Cc: Moore, Brandon Michael; Radoi, Cosmin A; k-list@cs.illinois.edu
+Subject: Re: [k-list] design issue: name spaces
+
+Largest sort of what?
+
+The ambiguity from the left hand side would be something like this:
+amb(_+_:Exp*Exp->Exp(I1, I2)
+       _+_:Int*Int->Int(I1, I2))
+
+I have 3 sorts in the productions.
+
+So what I currently do, is define a POSet relation between productions based on these factors:
+- the two productions have the same klabel
+- all NT and terminals are on the same position
+- sorts from one production can be <= to sorts from the second production.
+
+In this case I conclude we have an overloaded operation and I eliminate the smaller of the two.
+
+
+On Tue, Jul 14, 2015 at 9:59 AM, Rosu, Grigore <grosu@illinois.edu> wrote:
+Radu,
+
+You are right, my example did not really need a module-space to disambiguate, sort disambiguation suffices.  But the module-space would still be useful when you add things to sort Int outside of the module INT and you do not want to use those for parsing.  Then I re-enforce my previous claim that most users are not going to see the notation we will come up with for name/module-spacing.
+
+Regarding you other, orthogonal point:
+
+> I'm not sure exactly how it should be handled, because the overloaded operators disambiguation
+> step won't handle this case since we have different labels on the productions. One ugly thing
+> we could do to disambiguate it properly would be:
+>
+> rule I1:>Exp + I2:>Exp => (I1 + I2):INT
+
+Please no, this look horrible!  I thought that we agreed, long ago, to always choose the largest non-KItem sort for any term which is not explicitly cast.  So in rule 
+
+   rule I1 + I2 => (I1 + I2)::Int
+
+The first I1+I2 should parse to Exp > Int, so _+_:Exp*Exp->Exp will be chosen, while for the explicitly cast (I1 + I2)::Int we's choose _+_:Int*Int->Int.
+
+Grigore
+ 
+ 
+From: Radu Mereuta [headness13@gmail.com]
+Sent: Tuesday, July 14, 2015 9:21 AM
+To: Rosu, Grigore
+Cc: Moore, Brandon Michael; Radoi, Cosmin A; k-list@cs.illinois.edu
+
+Subject: Re: [k-list] design issue: name spaces
+
+Let me try and understand what should happen when you write: 
+
+ rule I1 + I2 => (I1 + I2)@INT
+
+I assume you will write this in a module called TEST
+
+module TEST
+imports BUILTIN-INT
+ syntax Exp ::= Exp "+" Exp | Int
+ rule I1 + I2 => (I1 + I2)@INT
+endmodule
+
+Right now we include BUILTIN-INT in order to parse _+Int_
+So you could be able to disambiguate the right hand side just by annotating the term with the correct sort:
+ rule I1 + I2 => (I1 + I2):INT
+
+The left will still be ambiguous. I'm not sure exactly how it should be handled, because the overloaded operators disambiguation step won't handle this case since we have different labels on the productions. One ugly thing we could do to disambiguate it properly would be:
+
+ rule I1:>Exp + I2:>Exp => (I1 + I2):INT
+
+This would force the left hand side variables to be seen as Exp by the _+_:Exp, and invalidate any parse with _+_:Int
+
+
+
+
+On Tue, Jul 14, 2015 at 9:09 AM, Rosu, Grigore <grosu@illinois.edu> wrote:
+I agree with Brandon's suggestion.  Nevertheless, it is useful for all of us to be in synch with the general notation upfront, because whatever that ends up being is what I think we should also use for terms and sorts.
+
+Grigore
+ 
+ 
+From: k-list-bounces@cs.uiuc.edu [k-list-bounces@cs.uiuc.edu] on behalf of Moore, Brandon Michael [bmmoore@illinois.edu]
+Sent: Tuesday, July 14, 2015 8:52 AM
+To: Radu Mereuta; Radoi, Cosmin A
+Cc: k-list@cs.illinois.edu
+Subject: Re: [k-list] design issue: name spaces
+
+I think annotating a subterm with a module can be implemented on top of
+the existing parser as a disambiguation filter, but if you are worried about
+the complexity it might be best to first implement the part of the proposals
+that allow disambiguating label and sort names.
+
+Brandon
+
+From: k-list-bounces@cs.uiuc.edu [k-list-bounces@cs.uiuc.edu] on behalf of Radu Mereuta [headness13@gmail.com]
+Sent: Monday, July 13, 2015 4:12 PM
+To: Radoi, Cosmin A
+Cc: k-list@cs.illinois.ed
+Subject: Re: [k-list] design issue: name spaces
+
+To clarify a few things. When you say `parse(InputString, ParsingModule, StartSort)` you whant he syntax from the ParsingModule, and everything that is included in that one. The current module where you are calling from, has nothing to do with parsing. If I want to parse a program, I want to specify exactly what I want for my language, and nothing else.
+
+Regarding the syntax, from a parsing perspective, I don't have a preference at the moment. We just have to try a few different approaches and see how it looks in the code. It's kind of hard to anticipate what kind of problems we may find until we have a working prototype and test a few examples.
