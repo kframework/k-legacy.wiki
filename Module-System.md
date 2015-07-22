@@ -153,8 +153,8 @@ The rule above is totally equivalent to the following more kualified one:
 
 ### Example: Using Different Syntax for Parsing and Semantics
 
-We learned the hard way that for larger programming language we need a different and typically less mathematically appealing syntax for parsing than for the semantics.
-That's because one wants to generate an efficient parser for parsing programs so that it can handle large programs, while the parser needed to parse the semantics needs not be that efficient, because the rules tend to be small, but needs to be parse mathematically meaningful structures.
+We learned the hard way that for larger programming languages we need a different and typically less mathematically appealing syntax for parsing than for the semantics.
+That's because we want to generate efficient parsers for parsing programs, so that they can handle large programs, while the parsers needed to parse the semantics need not be that efficient, because the rules tend to be small, but need to be able to parse mathematically meaningful structures.
 For example, one may want to parse comma-separated lists `Exps` of expressions `Exp` using a grammar where an `Exps` is either empty `""` or a sequence of zero or more `Exp ","` (i.e., an expression followed by comma) followed by an `Exp`.
 This syntax allows for an efficient LR(1) parser, but it is mathematically meaningless; indeed, we do not want to give semantics to the syntactic category corresponding to sequences of zero or more `Exp ","`.
 Instead, what we want for the semantics is to define `Exps` as an associative list that extends `Exp` and has a visible unit `.Exps`, because this will allow us to write rules performing associative matching on lists of expressions and not having to cover the one-expression list as a special case.
@@ -223,6 +223,10 @@ module LANGUAGE
   // be in the semantics; we will never see Exps from EXP-PARSING here
 endmodule
 ```
+The methodology above may look complicated at first sight, but what it is
+important here is that it is possible to do all the above, and that
+happens thanks to the kualification.
+Since defining lists 
 
 ### Thoughts on Notation
 
