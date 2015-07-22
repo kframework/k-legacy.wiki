@@ -12,6 +12,9 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
   src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
 </script>
 
+$$
+abc \rightarrow def
+$$
 
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
 Intuitively, a pushout tells us how to merge two objects that share some common parts in a consistent and minimal way: given two morphisms $f : Z \rightarrow X$ and `g : Z -> X`, their pushout is a pair of morphisms 
