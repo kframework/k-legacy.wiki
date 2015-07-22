@@ -127,7 +127,7 @@ For example, the following are all possible now (K brackets are not needed every
 `X+1`:`Int@INT*`           = same like the above, but with Int non-ambiguous
 `` `X+1`:Int ``@INT*       = parsing `X+1`:Int  in module INT*
 `_+_`@INT*(X:`Int@INT`,`1@INT`) = same like the X+1 above, but in fully desugared KAST notation
-
+```
 
 # Qualified Sorts
 
