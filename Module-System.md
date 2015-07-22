@@ -13,7 +13,7 @@ Intuitively, a pushout tells us how to merge two objects that share some common 
 
 Explicitly, the pushout of the morphisms ''f'' and ''g'' consists of an object ''P'' and two morphisms ''i''<sub>1</sub> : ''X'' &rarr; ''P'' and ''i''<sub>2</sub> : ''Y'' &rarr; ''P'' for which the following diagram [[commutative diagram|commutes]]:
 
-:[[Image:Categorical pushout.svg|125px]]
+:[[Image:Categorical pushout.png|125px]]
 
 Moreover, the pushout (''P'', ''i''<sub>1</sub>, ''i''<sub>2</sub>) must be [[universal property|universal]] with respect to this diagram. That is, for any other such set (''Q'', ''j''<sub>1</sub>, ''j''<sub>2</sub>) for which the following diagram commutes, there must exist a unique ''u'' : ''P'' &rarr; ''Q'' also making the diagram commute:
 
