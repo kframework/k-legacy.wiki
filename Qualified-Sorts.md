@@ -1,5 +1,5 @@
-This page is obsolete.
-See [[Module System]] instead.
+__This page is obsolete and should be removed soon.
+See [[Module System]] instead.__
 
 # Qualified Sorts
 
