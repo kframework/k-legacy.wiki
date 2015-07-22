@@ -11,6 +11,17 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
 Intuitively, a pushout tells us how to merge two objects that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout is a pair of morphisms 
 
+Explicitly, the pushout of the morphisms ''f'' and ''g'' consists of an object ''P'' and two morphisms ''i''<sub>1</sub> : ''X'' &rarr; ''P'' and ''i''<sub>2</sub> : ''Y'' &rarr; ''P'' for which the following diagram [[commutative diagram|commutes]]:
+
+:[[Image:Categorical pushout.svg|125px]]
+
+Moreover, the pushout (''P'', ''i''<sub>1</sub>, ''i''<sub>2</sub>) must be [[universal property|universal]] with respect to this diagram. That is, for any other such set (''Q'', ''j''<sub>1</sub>, ''j''<sub>2</sub>) for which the following diagram commutes, there must exist a unique ''u'' : ''P'' &rarr; ''Q'' also making the diagram commute:
+
+:[[Image:Categorical pushout (expanded).svg|225px]]
+
+As with all universal constructions, the pushout, if it exists, is unique up to a unique [[isomorphism]].
+
+
 Specifically, consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
 ```
 module X
