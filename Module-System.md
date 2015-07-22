@@ -76,9 +76,23 @@ For example, if they write `Sym@M` then the frontend will start searching for `S
 Due to its parsing capabilities, K allows us to go one step further.
 Specifically, we can tag *any K string* with a module, for example `KStr@Module`, which tells K to parse `KStr` using `Module`.
 Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KStr` is `Sym`.
-Before we can discuss the general notation, we first need to discuss how to extend a module syntax with K syntax in order to parse combined terms.
+Before we can discuss the general notation, we first need to discuss how to extend a module syntax with K syntax in order to parse terms that use combined syntax.
 
-### K{Module}
+### Module Klosure: M*
+
+A K module allows users to define syntax that can be used to parse not only programs to be analyzed, but also terms that combine the user-defined syntax with K syntax.
+These are needed to state a configuration pattern that one wants to reach in some `krun` commands, and also
+in K rules.
+Indeed, the K rules allow us to mix user-defined syntax with K syntax, such as in this rule giving the semantics of assignment in IMP:
+```
+    rule <k> X:Id = I:Int; => . ...</k>  <state>... X |-> `_ => I` ...</state>
+```
+The assignment in the `<k/>` cell `_=_;` and the binding in the `<state/>` cell `_\->_` use concrete user-defined syntax, but everything else is K-specific syntax: the sorted variables `X:Id` and `I:Int`, the ellipses `...`, the rewrite symbol `=>`, the `.`, etc.
+To parse such terms, the K frontend needs to extend any module `M` with K-specific syntax and disambiguation rules.
+This is a rather complex process that we do not describe here.
+Here we only introduce the terminology *module klosure* for the operation above, and write it `M*` when applied to module `M`.
+Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
+
 
 # Qualified Sorts
 
