@@ -6,7 +6,7 @@ The theoretical foundations are based on categorical pushouts and colimits, and 
 
 K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
 
-### Pushouts
+### M1 + M2: The Pushout of M1 and M2
 
 Like in many other languages that are serious about their module system, such as OBJ, Maude, ML, SpecWare, etc., the main categorical operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)), or more generally that of a [colimit](https://en.wikipedia.org/wiki/Limit_(category_theory)).
 Intuitively, a pushout tells us how to merge two objects (in our case modules) that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout consists of an object `P` and two morphisms `i1 : X -> P` and `i2 : Y -> P` for which the following diagram [commutes](https://en.wikipedia.org/wiki/Commutative_diagram):
