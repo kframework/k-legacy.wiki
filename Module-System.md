@@ -54,6 +54,9 @@ Without going into category theory, this pushout can be constructed algorithmica
 
 In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
 This applies to both sorts and operations (or K labels).
+Note that, by design, we disallow re-declaring a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
+The K team believes that this additional generality is not worth the complexity that it would add to the module system.
+Also, practical experience with using K to define many languages tells us that it is critical to be fully aware of all the symbols that one imports, so one is not expected to override an imported symbol "by mistake".
 
 The above was discussed in terms of pushouts only for simplicity, which involves only three modules, but in practice we have complex graphs of module imports.
 Their semantics becomes in this case the [colimt](https://en.wikipedia.org/wiki/Limit_(category_theory)) of the graph, which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
@@ -129,13 +132,24 @@ For example, the following are all possible now (K brackets are not needed every
 `_+_`@INT*(X:`Int@INT`,`1@INT`) = same like the X+1 above, but in fully desugared KAST notation
 ```
 
-# Qualified Sorts
+### Example 1: Language Translation
 
-The main reason for the feature above is to allow us to define language translators in K.  For example, I may want to define a translator from C to Java.  In that case, I have to define a module that imports both C and Java.  Now if C and Java happen to each have a sort named Exp, then we are in trouble.  We do not want to have to modify any of the existing semantics in order to define a translator from one to the other.  With the above, we can now write something like this:
-
-    syntax Java.Exp ::= "translate" C.Exp
-
-The only tricky issue here is whether we can re-declare a sort Exp in a module M2 that imports a module M1 which already declares sort Exp.  I think we should simply disallow that, because otherwise things can get too complicated; I don't think we really need this generality.  Also, one is supposed to know what one imports, so one should not override an imported sort name "by mistake".
+With a module system with appropriate kualification, it is possible to easily define language translators in K.
+For example, suppose that we want to define a translator from C to Java.
+Without kualification, we would have to define a module that imports both C and Java.
+Now if C and Java happen to each have a sort named `Exp`, which is quite likely, then we would be in trouble because two syntactic categories meant to be disjoint would get collapsed.
+Of course, We do not want to have to modify any of the existing semantics of C or Java in order to define a translator from one to the other.
+Thanks to kualification, we can now write something like this:
+```
+    syntax Exp@Java ::= translate(Exp@C)  [function]
+    rule translate(E1+E2) => translate(E1)+translate(E2)
+    ...
+```
+Note that K's sort inferencer allowed us to not write any sorts for the variables `E1` and `E2` above.
+The rule above is totally equivalent to the following more kualified one:
+```
+    rule translate(`E1+E2:Exp`@C*) => `translate(E1:Exp@C)+translate(E2)`@Java
+```
 
 ### Thoughts on Notation
 
