@@ -1,3 +1,6 @@
+This page is obsolete.
+See [[Module System]] instead.
+
 # Qualified Sorts
 
 Sorts introduced in distinct modules will now be distinct sorts.
