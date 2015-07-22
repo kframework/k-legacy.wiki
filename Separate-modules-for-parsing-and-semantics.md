@@ -1,3 +1,8 @@
+__This page is obsolete and should be removed soon.
+See [[Module System]] instead.
+Make sure we add a link to [parsers.pptx](https://github.com/kframework/k/blob/b5e2fb9593f6c9dfc61a891748c0d4054b95d6d8/samples/kast/parsers.pptx?raw=true) somewhere on [[Module System]].__
+
+
 _mostly copied from Grigore's email -- will eventually become an in-depth description of using separate modules for parsing and semantics_
 
 As we move to more and more tricky and complex languages, if we want people to use the K parser to parse programs in their languages (instead of external parsers), then we have to give them full freedom in how they write their grammars for parsing, without constraints imposed by what can be nicely handled semantically.  For example, it is common to parse comma-separated expression lists with a grammar as follows:
