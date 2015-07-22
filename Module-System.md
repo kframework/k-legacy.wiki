@@ -52,7 +52,22 @@ Without going into category theory, this pushout can be constructed algorithmica
 * Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
 * In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
 
-In other words, all symbols are fully qualified with their defining modules.
+In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
+This applies to both sorts and operations (or K labels).
+
+### KORE versus Frontend
+
+All symbols will be fully qualified in KORE with the module in which they were introduced.
+Here is another example, to consolidate the concept.
+If module `M1` introduces symbol (sort or KLabel) `Sym` for the first time, and then modules `M2` and `M3` both import `M1` and add more stuff to `Sym`, and then module `M4` imports `M2` and `M3` and does more with `Sym`, then in all these 4 modules, in KORE, `Sym` will actually be `Sym@M1`.
+On the other hand, if there is no `M1` but only `M2` and `M3` each introducing their own symbol `Sym` and `M4` imports both `M2` and `M3`, then `M2` will refer to its `Sym` as `Sym@M2`, `M3` will refer to its `Sym` as `Sym@M3`, and `M4` will refer to the two *distinct* `Sym` symbols as `Sym@M2` and `Sym@M3`, respectively.
+
+The above is, again, valid for KORE definitions.
+So in KORE definitions the symbol name will already tell you where the symbol was declared!
+So one less complex API method needed.
+
+
+
 In the frontend we will, of course, do some module inference, so that people will not have to tag symbols with their defining modules most of the time, but there are situations where inference cannot disambiguate.
 For example, in the fourth case above, if one just writes `s` in `P` then an ambiguous parsing/inference error will be reported.
 But any of `z`, `x`, or `y` can be inferred their modules in `P`. 
@@ -60,8 +75,6 @@ But any of `z`, `x`, or `y` can be inferred their modules in `P`.
 # 
 
 # Qualified Sorts
-
-Sorts introduced in distinct modules will now be distinct sorts.
 
 All sorts will be fully qualified in KORE with the module in which they were introduced. For example, if module M1 introduces sort Exp for the first time, and then modules M2 and M3 both import M1 and add more stuff to Exp, and then module M4 imports M2 and M3 and does more with Exp, then in all these 4 modules, in KORE, the Exp sort will actually be M1.Exp.  On the other hand, if there is no M1 but only M2 and M3 each introducing their own sort Exp and M4 imports both M2 and M3, then M2 will refer to its Exp as M2.Exp, M3 will refer to its Exp sort as M3.Exp, and M4 will refer to the two *distinct* Exp sorts as M2.Exp and M3.Exp.
 
