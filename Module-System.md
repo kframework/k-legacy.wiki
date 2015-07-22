@@ -9,15 +9,16 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
 ### Pushouts
 
 The main categorical operation operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)).
-Intuitively, a pushout tells us how to merge two objects/modules/entities that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout consists of an object `P` and two morphisms `i1 : X -> P` and `i2 : Y -> P` for which the following diagram [commutes](https://en.wikipedia.org/wiki/Commutative_diagram):
+Intuitively, a pushout tells us how to merge two objects (in our case modules) that share some common parts in a consistent and minimal way: given two morphisms `f : Z -> X` and `g : Z -> X`, their pushout consists of an object `P` and two morphisms `i1 : X -> P` and `i2 : Y -> P` for which the following diagram [commutes](https://en.wikipedia.org/wiki/Commutative_diagram):
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Categorical_pushout.svg/125px-Categorical_pushout.svg.png)
 
-Moreover, the pushout (''P'', ''i''<sub>1</sub>, ''i''<sub>2</sub>) must be [[universal property|universal]] with respect to this diagram. That is, for any other such set (''Q'', ''j''<sub>1</sub>, ''j''<sub>2</sub>) for which the following diagram commutes, there must exist a unique ''u'' : ''P'' &rarr; ''Q'' also making the diagram commute:
+Moreover, the pushout `(P, i1, i2)` must be minimal, or [universal](https://en.wikipedia.org/wiki/Universal_property), with respect to this diagram.
+That is, for any other such set `(Q, j1, j2)` for which the following diagram commutes, there must exist a unique `u : P -> Q` also making the diagram commute:
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Categorical_pushout_%28expanded%29.svg/225px-Categorical_pushout_%28expanded%29.svg.png)
 
-As with all universal constructions, the pushout, if it exists, is unique up to a unique [[isomorphism]].
+As with all universal constructions, the pushout, if it exists, is unique up to a unique [isomorphism](https://en.wikipedia.org/wiki/Isomorphism).
 
 
 Specifically, consider modules `Z`, `X`, `Y`, such that `Z` is imported by both `X` and `Y`, that is,
