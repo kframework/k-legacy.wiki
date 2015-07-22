@@ -78,7 +78,7 @@ Specifically, we can tag *any K string* with a module, for example `KStr@Module`
 Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KStr` is `Sym`.
 Before we can discuss the general notation, we first need to discuss how to extend a module syntax with K syntax in order to parse combined terms.
 
-### K[[Module]]
+### K{Module}
 
 # Qualified Sorts
 
