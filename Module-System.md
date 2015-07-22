@@ -93,8 +93,40 @@ This is a rather complex process that we do not describe here.
 Here we only introduce the terminology *module klosure* for the operation above, and write it `M*` when applied to module `M`.
 Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
 
+### Module Algebra
+
+The two module operations above, sum (or pushout, or aggregation, or colimit) and klosure, give us a very simply language to construct modules from other modules.
+In the future, we should explore the mathematical laws of this module algebra, such as
+```
+    M included in M*    (extensive)
+    M** = M*   (idempotent)
+    M1 included in M2 implies M1* included in M2*   (increasing)
+    (M1 + M2)* = (M1* + M2*)*
+    ...
+```
+The first three properties above state that klosure is indeed a [closure operator](https://en.wikipedia.org/wiki/Closure_operator).
+For now, assume that this simple module algebra is implemented in the K frontend, that is, that one can write any such module expression over existing modules and the K frontend will provide the resulting module.
+Note that for efficiency reasons, K will likely not flatten the module structure internally.
+
 ### Kualification
 
+The general notation for module qualification in K is then `KString@ModuleExpression`.
+If `KString` is just a symbol (sort of KLabel) and `ModuleExpression` is just a module name, then we obtain the basic symbol qualification notation explained above, which will be fully applied when translating to KORE, so that KORE definitions will never need to search for a symbol.
+But the notation is a lot more general.
+For example, the following are all possible now (K brackets are not needed everywhere below, but we write them to avoid any ambiguity or distractions due to ambiguities):
+```
+1@INT                      = token 1 of INT
+`1+2`@INT                  = expression 1+2 to be parsed in INT
+`1 ~> []+2`@INT*           = the K term 1 ~> []+2 to be parsed in the klosure of INT, INT*
+`X+1`@INT*                 = term X+1 parsed with INT* (we cannot parse with INT, because of X)
+`_+_`@INT*                 = KLabel _+_ corresponding to INT*'s +  (we can now rename the ugly _+Int_ with _+_)
+`_+_`@EXP*                 = KLabel _+_ corresponding to EXP*'s +
+`_+_`@INT*(X,1)            = same like the above, but in KAST notation with the KLabel fully desugared
+`_+_(X,1)`@INT*            = same like the above, but in KAST notation to be parsed within the INT module
+`X+1`:Int                  = runtime cast to sort Int, possibly ambiguous if Int defined in multiple modules
+`X+1`:`Int@INT*`           = same like the above, but with Int non-ambiguous
+`` `X+1`:Int ``@INT*       = parsing `X+1`:Int  in module INT*
+`_+_`@INT*(X:`Int@INT`,`1@INT`) = same like the X+1 above, but in fully desugared KAST notation
 
 
 # Qualified Sorts
