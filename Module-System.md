@@ -162,13 +162,12 @@ Specifically, we would like to define something like the following:
 ```
 module EXPS-SHARED
   import EXP
-  // here we define syntax that is shared both
-  // by the parser and the semantics
 endmodule
 
 module EXPS-PARSING  // syntax good for parsing
   import EXPS-SHARED
-  syntax Exps ::= "" | ExpCommas Exp
+  syntax Exps ::= ExpsAux  [klabel(wrapperExps)]  // we need an explicit inclusion label
+  syntax ExpsAux ::= "" | ExpCommas Exp
   syntax ExpCommas ::= "" | Exp "," ExpCommas
 endmodule
 
@@ -180,10 +179,12 @@ endmodule
 module EXPS-SUGARING
   import EXPS-PARSING
   import EXPS-SYNTAX
-  syntax Exps@EXPS-SYNTAX ::= tr(Exps@EXPS-PARSING)  [function]
-  rule tr(`  `:Exps) => .Exps
+  syntax Exps ::= tr(ExpsAux)    [function]
+                | tr(ExpCommas)  [function]
+  rule wrapper(Ea:ExpsAux) => tr(Ea)  [macro]
+  rule tr(`  `:ExpsAux) => .Exps
   rule tr(ECs E) => tr(ECs), E
-  rule tr(`  `:ExpComma) => .Exps
+  rule tr(`  `:ExpCommas) => .Exps
   rule tr(E,ECs) => E,tr(ECs)
 endmodule
 
@@ -203,10 +204,9 @@ module LANGUAGE-SYNTAX  // all mathematical syntax used for parsing/giving seman
   ...
 endmodule
 
-module LANGUAGE-SUGARING
+module LANGUAGE-SUGARING  // all desired sugaring
   import EXPS-SUGARING + LANGUAGE-PARSING + LANGUAGE-SYNTAX
-  syntax Pgm ::= tr(Pgm)  [function]
-  // defining a translator of syntax as desired, which would use tr on Exps
+  ...
 endmodule
 
 module LANGUAGE
@@ -214,7 +214,7 @@ module LANGUAGE
   configuration
     <T>
       <k>
-        #rewrite(tr(#parse($PGM, LANGUAGE-PARSING, Pgm)), LANGUAGE-SUGARING)
+        #rewrite(#parse($PGM, LANGUAGE-PARSING, PGM), LANGUAGE-SUGARING)
       </k>
       <state> .Map </state>
     </T>
@@ -223,10 +223,35 @@ module LANGUAGE
   // be in the semantics; we will never see Exps from EXP-PARSING here
 endmodule
 ```
-The methodology above may look complicated at first sight, but what it is
+The methodology above may look complicated at first sight, but what is
 important here is that it is possible to do all the above, and that
 happens thanks to the kualification.
-Since defining lists 
+We just showed how to define lists above, but the same methodology can be used
+for many other parsing problems.
+For example, parsing in stages, like in C (first parse `a*b;` as statement, then
+decide whether it is `*b` of type if `a` or multiplication based on where `a` is
+declared as a typedef or not).
+However, since defining lists is quite a common operation, the frontend provides
+a very convenient notational sugar for lists.
+Instead of doing all the above separation between the syntax for parsing versus
+the syntax for semantics, users can simply use the notation `Exps ::= List{Exp,","}`
+when defining their expressions:
+```
+module EXPS
+  import EXP
+  syntax Exps ::= List{Exp,","}
+endmodule
+
+module LANGUAGE-SYNTAX
+  import EXPS
+  ...
+endmodule
+```
+or even simply define `Exps` directly in LANGUAGE-SYNTAX or in LANGUAGE as
+`List{Exp,","}`.
+The frontend will automatically generate all the modules above and perform
+all the necessary separation of syntax.
+
 
 ### Thoughts on Notation
 
