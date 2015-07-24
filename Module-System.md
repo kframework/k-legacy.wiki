@@ -1,4 +1,4 @@
-empty ` a ` string ``a``
+empty `  ` string ``a``
 
 Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
 
