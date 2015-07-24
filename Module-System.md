@@ -1,3 +1,5 @@
+empty '' string
+
 Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
 
 * `` `Grouped together into one K string, using single backtick as brackets` ``
