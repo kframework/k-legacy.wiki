@@ -264,6 +264,8 @@ The frontend will automatically generate all the modules above and perform
 all the necessary separation of syntax.
 
 **Note:** Interestingly, it seems that this example should work just fine even without kualification.
+That is, there was no need to use `@` anywhere in this example.
+All was needed was access to `#rewrite` and `#parse` with appropriate modules that were not necessarily imported in the current module.
 
 ### Thoughts on Notation
 
