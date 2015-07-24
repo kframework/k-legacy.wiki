@@ -1,3 +1,8 @@
+Reminders:
+* 
+
+---
+
 This page will eventually explain the K module system.
 The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
 
@@ -164,7 +169,7 @@ module EXPS-SHARED
   import EXP
 endmodule
 
-module EXPS-PARSING  // syntax good for parsing
+module EXPS-PROGRAMS  // syntax good for parsing programs
   import EXPS-SHARED
   syntax Exps ::= ExpsAux  [klabel(wrapperExps)]  // we need an explicit inclusion label
   syntax ExpsAux ::= "" | ExpCommas Exp
@@ -177,7 +182,7 @@ module EXPS-SYNTAX  // syntax good for semantics
 endmodule
 
 module EXPS-SUGARING
-  import EXPS-PARSING
+  import EXPS-PROGRAMS
   import EXPS-SYNTAX
   syntax Exps ::= tr(ExpsAux)    [function]
                 | tr(ExpCommas)  [function]
@@ -194,8 +199,8 @@ module LANGUAGE-SHARED
   ...
 endmodule
 
-module LANGUAGE-PARSING  // all language syntax used for parsing programs
-  import LANGUAGE-SHARED + EXPS-PARSING
+module LANGUAGE-PROGRAMS  // all language syntax used for parsing programs
+  import LANGUAGE-SHARED + EXPS-PROGRAMS
   ...
 endmodule
 
@@ -205,7 +210,7 @@ module LANGUAGE-SYNTAX  // all mathematical syntax used for parsing/giving seman
 endmodule
 
 module LANGUAGE-SUGARING  // all desired sugaring
-  import EXPS-SUGARING + LANGUAGE-PARSING + LANGUAGE-SYNTAX
+  import EXPS-SUGARING + LANGUAGE-PROGRAMS + LANGUAGE-SYNTAX
   ...
 endmodule
 
@@ -214,13 +219,13 @@ module LANGUAGE
   configuration
     <T>
       <k>
-        #rewrite(#parse($PGM, LANGUAGE-PARSING, PGM), LANGUAGE-SUGARING)
+        #rewrite(#parse($PGM, LANGUAGE-PROGRAMS, PGM), LANGUAGE-SUGARING)
       </k>
       <state> .Map </state>
     </T>
 
   // now we can unambiguously refer to Exps as assoc lists, as we want them to
-  // be in the semantics; we will never see Exps from EXP-PARSING here
+  // be in the semantics; we will never see Exps from EXPS-PROGRAMS here
 endmodule
 ```
 The methodology above may look complicated at first sight, but what is
