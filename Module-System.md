@@ -240,10 +240,8 @@ The methodology above may look complicated at first sight, but what is
 important here is that it is possible to do all the above, and that
 happens thanks to the kualification.
 We just showed how to define lists above, but the same methodology can be used
-for many other parsing problems.
-For example, parsing in stages, like in C (first parse `a*b;` as statement, then
-decide whether it is `*b` of type if `a` or multiplication based on where `a` is
-declared as a typedef or not).
+for many other complex parsing problems.
+For example, parsing in stages, like in K (first parse a module using the fixed K syntax in order to extract the user-defined syntax, at the same time parsing the contents of rules as K strings, and then parse these K strings using the K syntax extended with the user-defined syntax extracted from the module syntax).
 However, since defining lists is quite a common operation, the frontend provides
 a very convenient notational sugar for lists.
 Instead of doing all the above separation between the syntax for parsing versus
