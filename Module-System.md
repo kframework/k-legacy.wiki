@@ -195,7 +195,7 @@ module EXPS-SUGARING
   syntax Exps ::= tr(ExpsAux)    [function]
                 | tr(ExpCommas)  [function]
   rule wrapper(Ea:ExpsAux) => tr(Ea)  [macro]
-  rule tr(`  `:ExpsAux) => .Exps
+  rule tr(`  `:ExpsAux) => .Exps   // recall that `  ` is the K empty string
   rule tr(ECs E) => tr(ECs), E
   rule tr(`  `:ExpCommas) => .Exps
   rule tr(E,ECs) => E,tr(ECs)
