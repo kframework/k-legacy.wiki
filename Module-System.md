@@ -111,7 +111,7 @@ Note that, for performance reasons, the K frontend in fact implements several ki
 
 ### Module Algebra
 
-The two module operations above, sum (or pushout, or aggregation, or colimit) and klosure, give us a very simply language to construct modules from other modules.
+The two module operations above, sum (or pushout, or aggregation, or colimit) and klosure, give us a very simple language to construct modules from other modules.
 In the future, we should explore the mathematical laws of this module algebra, such as
 ```
     M included in M*    (extensive)
