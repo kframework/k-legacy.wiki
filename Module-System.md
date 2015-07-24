@@ -1,8 +1,9 @@
-Before proceeding, recall that we have decided to use the relatively well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
+Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
 * `` `Grouped together into one K string, using single backtick as brackets` ``
 * ``` ``Grouped text containing a backtick (`); use double backtick brackets`` ```
-
-
+* ``` `` ` `` ``` represents K string containaing a single backtick (the backtick delimiters surrounding a K string may include spaces — one after the opening, one before the closing, allowing you to place literal backtick characters at the beginning or end of a K string)
+* `` `  ` `` represents empty K string
+* ``` `` `foo` `` ``` represents a K string inside a K string
 
 ---
 
