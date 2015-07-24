@@ -1,6 +1,6 @@
 Before proceeding, recall that we have decided to use the relatively well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
-* `` `This is all grouped together into one K string, using single backtick as brackets` ``
-* ``` ``This grouped text contains a backtick (`); just use double backticks as brackets`` ```
+* `` `Grouped together into one K string, using single backtick as brackets` ``
+* ``` ``Grouped text containing a backtick (`); use double backtick brackets`` ```
 
 
 
