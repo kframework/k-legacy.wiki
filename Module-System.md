@@ -2,8 +2,8 @@ Before proceeding, recall that we have decided to use the well-established [Mark
 * `` `Grouped together into one K string, using single backtick as brackets` ``
 * ``` ``Grouped text containing a backtick (`); use double backtick brackets`` ```
 * ``` `` ` `` ``` represents K string containaing a single backtick (the backtick delimiters surrounding a K string may include spaces — one after the opening, one before the closing, allowing you to place literal backtick characters at the beginning or end of a K string)
-* `` `  ` `` represents empty K string
 * ``` `` `foo` `` ``` represents a K string inside a K string
+* `` `  ` `` represents empty K string (two white spaces between backticks)
 
 ---
 
