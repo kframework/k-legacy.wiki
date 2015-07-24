@@ -1,13 +1,13 @@
-Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping code/text, which only requires one character, the backtick, and some simple conventions.  For example:
+Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping K code, which only requires one character, the backtick, and some simple conventions.  For example:
 
-* `` `Grouped together into one K string, using single backtick as brackets` ``
-* ``` ``Grouped text containing a backtick (`); use double backtick brackets`` ```
+* `` `Grouped together, using single backtick as brackets` ``
+* ``` ``Grouped but containing a backtick (`); use double backtick brackets`` ```
 
-The backtick delimiters surrounding a K string may include spaces--one after the opening, one before the closing--allowing us to place literal backtick characters at the beginning or end of a K string
+The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick characters at the beginning or end of a K code region
 
-* ``` `` ` `` ``` represents K string containaing a single backtick
-* ``` `` `foo` `` ``` represents a K string inside a K string
-* `` `  ` `` represents empty K string (two white spaces between backticks)
+* ``` `` ` `` ``` represents K code containaing a single backtick
+* ``` `` `foo` `` ``` represents K code inside K code
+* `` `  ` `` represents empty K code (two white spaces between backticks)
 
 ---
 
@@ -90,8 +90,8 @@ Of course, users will also be given the option to qualify symbols with module na
 For example, if they write `Sym@M` then the frontend will start searching for `Sym` starting with module `M`, and if module `M0` is found unambiguously to have defined symbol `Sym`, then `Sym@M` will be replaced with `Sym@M0` in the generated KORE.
 
 Due to its parsing capabilities, K allows us to go one step further.
-Specifically, we can tag *any K string* with a module, for example `KStr@Module`, which tells K to parse `KStr` using `Module`.
-Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KStr` is `Sym`.
+Specifically, we can tag any K code region with a module, for example `KCode@Module`, which tells K to parse `KCode` using `Module`.
+Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KCode` is `Sym`.
 Before we can discuss this notation in its full generality, we first need to discuss how to extend a module syntax with K syntax in order to parse terms that use combined syntax.
 
 ### M*: The Klosure of Module M
@@ -126,8 +126,8 @@ Note that for efficiency reasons, K will likely not flatten the module structure
 
 ### Kualification
 
-The general notation for module qualification in K is then `KString@ModuleExpression`.
-If `KString` is just a symbol (sort of KLabel) and `ModuleExpression` is just a module name, then we obtain the basic symbol qualification notation explained above, which will be fully applied when translating to KORE, so that KORE definitions will never need to search for a symbol.
+The general notation for module qualification in K is then `KCode@ModuleExpression`.
+If `KCode` is just a symbol (sort of KLabel) and `ModuleExpression` is just a module name, then we obtain the basic symbol qualification notation explained above, which will be fully applied when translating to KORE, so that KORE definitions will never need to search for a symbol.
 But the notation is a lot more general.
 For example, the following are all possible now (K brackets are not needed everywhere below, but we write them to avoid any ambiguity or distractions due to ambiguities):
 ```
@@ -241,7 +241,7 @@ important here is that it is possible to do all the above, and that
 happens thanks to the kualification.
 We just showed how to define lists above, but the same methodology can be used
 for many other complex parsing problems.
-For example, parsing in stages, like in K (first parse a module using the fixed K syntax in order to extract the user-defined syntax, at the same time parsing the contents of rules as K strings, and then parse these K strings using the K syntax extended with the user-defined syntax extracted from the module syntax).
+For example, parsing in stages, like in K (first parse a module using the fixed K syntax in order to extract the user-defined syntax, at the same time parsing the contents of rules as string bubbles, and then parse these bubbles using the K syntax extended with the user-defined syntax extracted from the module syntax).
 However, since defining lists is quite a common operation, the frontend provides
 a very convenient notational sugar for lists.
 Instead of doing all the above separation between the syntax for parsing versus
@@ -267,7 +267,7 @@ all the necessary separation of syntax.
 
 ### Thoughts on Notation
 
-As discussed above, we are currently thinking of using the notation `KString@ModuleExpression` for deferring the parsing of `KString` to module `ModuleExpression` (which may or may not be a klosure).
+As discussed above, we are currently thinking of using the notation `KCode@ModuleExpression` for deferring the parsing of `KCode` to module `ModuleExpression` (which may or may not be a klosure).
 This was Grigore's proposal, which is not meant to be already decided but rather some particular choice in order to move on with the design of the module system.
 We had several whiteboard discussions in the K team about this topic, but no concrete notation has been agreed upon.
 There seem to be all sorts of different notations for that in different languages (https://en.wikipedia.org/wiki/Namespace), for example:
@@ -290,7 +290,7 @@ Cosmin was not OK with it initially:
 My personal preference would be “.” if we can parse it unambiguously (Radu?). `:` can be tricky because it may introduce an ambiguity for a human reading the code: `` `_+_`:INT `` and `` `_+_`:Int ``. If we stick with the capitalized module convention (I’m not a particularly big fan, but it is here already) then at least this is not an issue.
 The choice of character will also influence the localname-namespace order. To follow current conventions, if we go with `.`,  `namespace.localname` is better. If we go with `:` (or `@`), `localname:namespace` is probably better. Also, if we allow parsing each `.k` file using a different syntax of the K language (we could do this easily by some annotation at the beginning of the file (e.g., //parser=myFunckyVersionOfTheKSyntax.k), then users can easily choose a different syntax if they dislike the standard.
 
-But there were some notational inconsistencies when lifting the notation to whole KStrings and module expressions, and then he did not continue the argument.  Cosmin, feel free to continue to defend you notation if you want to, but we have to move on with this soon.
+But there were some notational inconsistencies when lifting the notation to K code regions and module expressions, and then he did not continue the argument.  Cosmin, feel free to continue to defend you notation if you want to, but we have to move on with this soon.
 
 Radu and Brandon had some comments, but had no specific opinion or proposal.
 One interesting side observation came out of Radu's comments, namely that we do not really need module kualification in order to rename `_+Int_` to `_+_`, because we can always do this:
