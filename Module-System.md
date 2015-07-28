@@ -30,7 +30,7 @@ To demonstrate the strength of grouping with a small example, consider the follo
     syntax Entities ::= "people" | "things"
     syntax Rule ::= Entities "rule" Entities
 ```
-and suppose that we want to add a K rewrite rule stating that `things rule people` rewrites to "people rule things`.
+and suppose that we want to add a K rewrite rule stating that `things rule people` rewrites to `people rule things`.
 Writing the rule naively like
 ```
     rule things rule people => people rule things
