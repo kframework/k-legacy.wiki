@@ -16,7 +16,7 @@ Specifically, in K we use the well-established [MarkDown convention](http://dari
 
 The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick characters at the beginning or end of a K code region
 
-* ``` `` ` `` ``` represents K code containaing a single backtick
+* ``` `` ` `` ``` represents K code containaing a single character, a backtick
 * ``` `` `foo` `` ``` represents K code inside K code
 * `` `  ` `` represents empty K code (two white spaces between backticks)
 
