@@ -18,7 +18,7 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 
 * ``` `` ` `` ``` represents K code containaing a single character, a backtick
 * ``` `` `foo` `` ``` represents K code inside K code
-* `` `  ` `` represents empty K code (two white spaces between backticks)
+* `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
 
 ### M1 + M2: The Pushout of M1 and M2
 
