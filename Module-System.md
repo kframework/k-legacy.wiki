@@ -20,6 +20,11 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 * ``` `` `foo` `` ``` represents K code inside K code
 * `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
 
+How does K parse such backtick-surrounded code regions?
+As you know by now, K's parsing is rather tricky and it happens in layers.
+One simple way to think about parsing K code regions is that it happens in two layers: first, a MarkDown parser will parse the regions generically as "K code bubble of some sort which we don't know yet", and then the K parser will take the bubble and the context in which it appears and will complete the parsing.
+
+
 ### M1 + M2: The Pushout of M1 and M2
 
 Like in many other languages that are serious about their module system, such as OBJ, Maude, ML, SpecWare, etc., the main categorical operation that models K's intended module semantics below is that of a [pushout](https://en.wikipedia.org/wiki/Pushout_(category_theory)), or more generally that of a [colimit](https://en.wikipedia.org/wiki/Limit_(category_theory)).
