@@ -1,4 +1,15 @@
-Before proceeding, recall that we have decided to use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping K code, which only requires one character, the backtick, and some simple conventions.  For example:
+This page will eventually explain the K module system.
+The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
+
+* [Abstract Semantics for K Module Composition](http://dx.doi.org/10.1016/j.entcs.2014.05.007)
+* [Composing Hidden Information Modules over Inclusive Institutions](http://dx.doi.org/10.1007/978-3-540-39993-3_7)
+
+K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
+
+### K Code Grouping
+
+Before proceeding, we first explain how code can be grouped in K.
+Specifically, in K we use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping, which only requires one character, the backtick, and some simple conventions.  For example:
 
 * `` `Grouped together, using single backtick as brackets` ``
 * ``` ``Grouped but containing a backtick (`); use double backtick brackets`` ```
@@ -8,16 +19,6 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 * ``` `` ` `` ``` represents K code containaing a single backtick
 * ``` `` `foo` `` ``` represents K code inside K code
 * `` `  ` `` represents empty K code (two white spaces between backticks)
-
----
-
-This page will eventually explain the K module system.
-The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
-
-* [Abstract Semantics for K Module Composition](http://dx.doi.org/10.1016/j.entcs.2014.05.007)
-* [Composing Hidden Information Modules over Inclusive Institutions](http://dx.doi.org/10.1007/978-3-540-39993-3_7)
-
-K does not provide parametric modules, or support for hiding, or renaming yet, but it will eventually.
 
 ### M1 + M2: The Pushout of M1 and M2
 
