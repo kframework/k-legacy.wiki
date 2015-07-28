@@ -100,9 +100,8 @@ Without going into category theory, this pushout can be constructed algorithmica
 
 In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
 This applies to both sorts and operations (or K labels).
-Note that, by design, we disallow re-declaring a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
-The K team believes that this additional generality is not worth the complexity that it would add to the module system.
-Also, practical experience with using K to define many languages tells us that it is critical to be fully aware of all the symbols that one imports, so one is not expected to override an imported symbol "by mistake".
+Therefore, by design, it is impossible to re-declare (my mistake or not) a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
+That is, it is impossible to have both `Sym@M1` and `Sym@M2` when `M2` imports `M1`.
 
 The above was discussed in terms of pushouts only for simplicity, which involves only three modules, but in practice we have complex graphs of module imports.
 Their semantics becomes in this case the [colimt](https://en.wikipedia.org/wiki/Limit_(category_theory)) of the graph, which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
