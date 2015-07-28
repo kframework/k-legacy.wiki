@@ -20,10 +20,6 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 * ``` `` `foo` `` ``` represents K code inside K code
 * `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
 
-How does K parse such backtick-surrounded code regions?
-As you know by now, K's parsing is rather tricky and it happens in layers.
-One simple way to think about parsing K code regions is that it happens in two layers: first, a MarkDown parser will parse the regions generically as "K code bubble of some sort which we don't know yet", and then the K parser will take the bubble and the context in which it appears and will complete the parsing.
-
 For example, if a user defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
 To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
 ```
@@ -50,6 +46,11 @@ Thanks to nesting of grouping, we can write the rule non-ambiguously as follows:
     rule `` `things => people` rule `people => things` ``
 ```
 
+How does K parse such backtick-surrounded code regions?
+As you know by now, K's parsing is rather tricky and it happens in layers.
+One simple way to think about parsing K code regions is that it happens in layers.
+That is, the K parser first uses a MarkDown parser to parse the top-level regions generically as "K code bubble of some sort which I don't care about yet", and then recursively parses the bubble using information inferred from the context and passing information to the context.
+As shown below, the user has a way to change the default behavior and specifically tell K what syntax to use for parsing code bubbles.
 
 ### M1 + M2: The Pushout of M1 and M2
 
