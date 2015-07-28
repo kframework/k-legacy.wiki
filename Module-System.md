@@ -9,7 +9,7 @@ K does not provide parametric modules, or support for hiding, or renaming yet, b
 ### K Code Grouping
 
 Before proceeding, we first explain how code can be grouped in K.
-Specifically, in K we use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping, which only requires one character, the backtick, and some simple conventions.  For example:
+Specifically, in K we use the well-established [MarkDown convention](http://daringfireball.net/projects/markdown/syntax#code) for grouping, which only requires one reserved character, the backtick `` ` ``, and some simple conventions.  For example:
 
 * `` `Grouped together, using single backtick as brackets` ``
 * ``` ``Grouped but containing a backtick (`); use double backtick brackets`` ```
