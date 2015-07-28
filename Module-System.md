@@ -24,6 +24,24 @@ How does K parse such backtick-surrounded code regions?
 As you know by now, K's parsing is rather tricky and it happens in layers.
 One simple way to think about parsing K code regions is that it happens in two layers: first, a MarkDown parser will parse the regions generically as "K code bubble of some sort which we don't know yet", and then the K parser will take the bubble and the context in which it appears and will complete the parsing.
 
+For example, if one defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the object language's `rule`.
+For the same of the argument, consider the following artificial example syntax
+```
+    syntax Objects ::= "people" | "things"
+    syntax Rule ::= Objects "rule" Objects
+```
+and suppose that we want to add a K rewrite rule stating that `things rule people` rewrites to "people rule things`.
+Writing the rule naively like
+```
+    rule things rule people => people rule things
+```
+may or may not work, depending on how one sets the priorities of the various constructs, but even if it works it can be hard to read and confusing.
+With K grouping, one can help the parser and the human as follows:
+```
+    rule `things rule people` => `people rule things`
+```
+
+
 
 ### M1 + M2: The Pushout of M1 and M2
 
