@@ -103,8 +103,7 @@ This applies to both sorts and operations (or K labels).
 Therefore, by design, it is impossible to re-declare (my mistake or not) a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
 That is, it is impossible to have both `Sym@M1` and `Sym@M2` when `M2` imports `M1`.
 
-The above was discussed in terms of pushouts only for simplicity, which involves only three modules, but in practice we have complex graphs of module imports.
-Their semantics becomes in this case the [colimt](https://en.wikipedia.org/wiki/Limit_(category_theory)) of the graph, which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
+The above three-module example was discussed in terms of pushouts for simplicity, but in practice we have complex graphs of module imports whose semantics then generalizes from pushouts to [colimts](https://en.wikipedia.org/wiki/Limit_(category_theory)), which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
 
 ### KORE versus Frontend
 
