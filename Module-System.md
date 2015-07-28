@@ -36,11 +36,19 @@ Writing the rule naively like
     rule things rule people => people rule things
 ```
 may or may not work, depending on how one sets the priorities of the various constructs, but even if it works it can be hard to read and confusing.
-With K grouping, one can help the parser and the human as follows:
+With K grouping, one can help the parser and the human reading the rule as follows:
 ```
     rule `things rule people` => `people rule things`
 ```
-
+Further, one may want to rewrite `things` to `people` and `people` to `things` locally, that is, to write `` `things => people` rule `people => things` ``, but now it would be really ambiguous to naively write
+```
+    rule `things => people` rule `people => things`
+```
+because K has no chance to guess that the second `rule` is the user-defined one and not K's.
+thanks to nesting of grouping, we can write the rule non-ambiguously as follows:
+```
+    rule `` `things => people` rule `people => things` ``
+```
 
 
 ### M1 + M2: The Pushout of M1 and M2
