@@ -47,7 +47,7 @@ Thanks to nesting of grouping, we can write the rule non-ambiguously as follows:
 ```
 
 How does K parse such backtick-surrounded code regions?
-As you know by now, K's parsing is rather tricky and it happens in layers.
+As you know it by now, K's parsing is rather tricky and it happens in layers.
 One simple way to think about parsing K code regions is that it happens in layers.
 That is, the K parser first uses a MarkDown parser to parse the top-level regions generically as "K code bubble of some sort which I don't care about yet", and then recursively parses the bubble using information inferred from the context and passing information to the context.
 As shown below, the user has a way to change the default behavior and specifically tell K what syntax to use for parsing code bubbles.
