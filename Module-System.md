@@ -107,7 +107,7 @@ The above three-module example was discussed in terms of pushouts for simplicity
 
 ### KORE versus Frontend
 
-All symbols will be fully qualified in KORE with the module in which they were introduced.
+All symbols will be fully qualified in KORE with the module in which they were introduced, as explained above.
 Here is another example, to consolidate the concept.
 If module `M1` introduces symbol (sort or KLabel) `Sym` for the first time, and then modules `M2` and `M3` both import `M1` and add more stuff to `Sym`, and then module `M4` imports `M2` and `M3` and does more with `Sym`, then in all these 4 modules, in KORE, `Sym` will actually be `Sym@M1`.
 On the other hand, if there is no `M1` but only `M2` and `M3` each introducing their own symbol `Sym` and `M4` imports both `M2` and `M3`, then `M2` will refer to its `Sym` as `Sym@M2`, `M3` will refer to its `Sym` as `Sym@M3`, and `M4` will refer to the two *distinct* `Sym` symbols as `Sym@M2` and `Sym@M3`, respectively.
