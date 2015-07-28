@@ -100,8 +100,9 @@ Without going into category theory, this pushout can be constructed algorithmica
 
 In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
 This applies to both sorts and operations (or K labels).
-Therefore, by design, it is impossible to re-declare (my mistake or not) a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
+Therefore, by design, it is impossible to re-declare (by mistake or intentionally) a symbol `Sym` in a module `M2` that imports a module `M1` which already declares `Sym`.
 That is, it is impossible to have both `Sym@M1` and `Sym@M2` when `M2` imports `M1`.
+In particular, the KLabels associated to productions of `M2` are different from the KLabels associated to productions defined in `M1`.
 
 The above three-module example was discussed in terms of pushouts for simplicity, but in practice we have complex graphs of module imports whose semantics then generalizes from pushouts to [colimts](https://en.wikipedia.org/wiki/Limit_(category_theory)), which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
 
@@ -111,6 +112,7 @@ All symbols will be fully qualified in KORE with the module in which they were i
 Here is another example, to consolidate the concept.
 If module `M1` introduces symbol (sort or KLabel) `Sym` for the first time, and then modules `M2` and `M3` both import `M1` and use `Sym`, and then module `M4` imports `M2` and `M3` and also uses `Sym`, then in all these 4 modules, in KORE, `Sym` will actually be `Sym@M1`.
 On the other hand, if there is no `M1` but only `M2` and `M3` each introducing their own symbol `Sym` and `M4` imports both `M2` and `M3`, then `M2` will refer to its `Sym` as `Sym@M2`, `M3` will refer to its `Sym` as `Sym@M3`, and `M4` will refer to the two *distinct* `Sym` symbols as `Sym@M2` and `Sym@M3`, respectively.
+Recall that, in KORE, each syntax production has an explicit KLabel associated to it (referred to as the "symbol" associated to that production) which is different from the KLabels of all productions occurring in its imported modules.
 This is, again, the case for KORE definitions.
 Therefore, in KORE each symbol name will already tell you where it was declared!
 So one less API method needed.
