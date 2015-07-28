@@ -25,7 +25,7 @@ As you know by now, K's parsing is rather tricky and it happens in layers.
 One simple way to think about parsing K code regions is that it happens in two layers: first, a MarkDown parser will parse the regions generically as "K code bubble of some sort which we don't know yet", and then the K parser will take the bubble and the context in which it appears and will complete the parsing.
 
 For example, if one defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the object language's `rule`.
-To demonstrate the strength of grouping with a small examples, consider the following purposely artificial example syntax
+To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
 ```
     syntax Objects ::= "people" | "things"
     syntax Rule ::= Objects "rule" Objects
