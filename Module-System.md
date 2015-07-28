@@ -50,7 +50,7 @@ How does K parse such backtick-surrounded code regions?
 As you know it by now, K's parsing is rather tricky and it is performed in stages.
 One simple way to think about parsing K code regions is that it happens as a separate step.
 That is, the K parser first uses a MarkDown parser to parse the top-level regions generically as "K code bubble of some sort which I don't care about yet", and then recursively parses the bubble using information inferred from the context and at the same time passing information to the context, to mutually help each other.
-As shown below, K allows you to change this default behavior by specifically telling K what particular syntax to use for parsing each code bubble.
+As shown below, K allows you to change this default behavior by specifying what particular syntax to use for parsing each code bubble.
 
 ### M1 + M2: The Pushout of M1 and M2
 
