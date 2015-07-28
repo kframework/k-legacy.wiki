@@ -45,7 +45,7 @@ Further, one may want to rewrite `things` to `people` and `people` to `things` l
     rule `things => people` rule `people => things`
 ```
 because K has no chance to guess that the second `rule` is the user-defined one and not K's.
-thanks to nesting of grouping, we can write the rule non-ambiguously as follows:
+Thanks to nesting of grouping, we can write the rule non-ambiguously as follows:
 ```
     rule `` `things => people` rule `people => things` ``
 ```
