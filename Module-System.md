@@ -98,10 +98,20 @@ Without going into category theory, this pushout can be constructed algorithmica
 * Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
 * In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
 
-In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols; by "introduced" we here mean that the symbol does not occur in any imported module.
+In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
+Note that K provides no special syntax for "introducing" a symbol in a module.
+One simply uses the symbol in the module and, if the same symbol has not been used in any of the imported modules then the symbol is considered "introduced" by the module.
 This applies to both sorts and operations (or KLabels).
 Therefore, by design, it is impossible to redefine a symbol `Sym` in a module `M2` that imports a module `M1` which already defines `Sym`; i.e., in this case it is impossible to have both `Sym@M1` and `Sym@M2`.
 Of course, this does not preclude `M2` from defining new productions that refer to sorts or that have KLabels declared in `M1`.
+
+Some users may complain that K's policy to not override symbols is too strong.
+Note, however, that unlike in object-oriented programming where object instances are created dynamically and in that context dynamic dispatch makes full practical sense and at the same time works well with compositonal reasoning, in K a language semantics is constructed statically, by putting together all the syntax and the semantic rules of the composing modules in a consistent way.
+When importing an existing module, its syntax and semantics become an intrinsic part of the importing module.
+At our knowledge, there is still no compositional parsing framework.
+Besides, K translates to various backend languages, some of which without support for module compositionality.
+Consequently, in the end, a K definition can be thought of as a large and flat module, putting together all the syntax and all the semantics of the imported modules.
+This operation is much cleaner to implement and less ambiguous for users if each symbol is unique throughout the entire K definition.
 
 The above three-module example was discussed in terms of pushouts for simplicity, but in practice we have complex graphs of module imports whose semantics then generalizes from pushouts to [colimts](https://en.wikipedia.org/wiki/Limit_(category_theory)), which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
 
