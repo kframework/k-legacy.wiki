@@ -164,7 +164,7 @@ Specifically, we can tag any K code region with a module, for example `KCode@Mod
 Then the above situations where symbols are tagged with their defining module fall as a special case of this general notation, where `KCode` is `Sym`.
 Before we can discuss this notation in its full generality, we first need to discuss how to extend a module syntax with K syntax in order to parse terms that use combined syntax.
 
-### M*: The Klosure of Module M
+### M*: The K Closure, or Klosure, of Module M
 
 A K module allows users to define syntax that can be used to parse not only programs to be analyzed, but also terms that combine the user-defined syntax with K syntax.
 These are needed to state a configuration pattern that one wants to reach in some `krun` commands, and also
@@ -178,7 +178,7 @@ To parse such terms, the K frontend needs to extend any module `M` with K-specif
 For example, special K-related sorts are added, such as `KItem`, `KList`, etc., and syntactic constructs for them, as well as subsort and priority relationships with user-defined sorts and operations, among others.
 This is a rather complex process that we do not describe here.
 
-Here we only introduce the terminology *module klosure* for the operation above, and write it `M*` when applied to module `M`.
+Here we only introduce the terminology module *K closure*, or more simply *klosure*, for the operation above, and write it `M*` when applied to module `M`.
 Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
 Also, note that since K needs to internally distinguish its special syntax from user-defined syntax, it is expected that all the K special syntax is hooked through appropriate attributes when merged within `M*`, such as (note: these will likely change):
 ```
