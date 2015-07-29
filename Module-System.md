@@ -104,6 +104,35 @@ One simply uses the symbol in the module and, if the same symbol has not been us
 This applies to both sorts and operations (or KLabels).
 Therefore, by design, it is impossible to redefine a symbol `Sym` in a module `M2` that imports a module `M1` which already defines `Sym`; i.e., in this case it is impossible to have both `Sym@M1` and `Sym@M2`.
 Of course, this does not preclude `M2` from defining new productions that refer to sorts or that have KLabels declared in `M1`.
+For example:
+```
+module INT
+  syntax Int ::= ...
+               | Int "+" Int
+endmodule
+
+module EXP
+  import INT
+  syntax Int ::= size(Exp)      // same Int sort of INT
+  syntax Exp ::= Int            // same Int sort of INT
+               | Exp "+" Exp    // different KLabel from the one in INT
+endmodule
+```
+Note that the `_+_` in `EXP` has nothing to do with the `_+_` in INT.
+The frontend of K by default assigns these productions different KLabels, for example
+(but subject to change, because the exact naming conventions of KLabels are still under discussion) `_+_:Int*Int->Int` and, respectively, `_+_:Exp*Exp->Exp`.
+It is still possible to enforce K to assign the same KLabel to both operations, but one has to do this explicitly:
+```
+module INT
+  syntax Int ::= Int "+" Int  [klabel(myplus)]
+endmodule
+
+module EXP
+  import INT
+  syntax Exp ::= Exp "+" Exp [klabel(myplus)]
+endmodule
+```
+Now because of the "unique symbol" convention described above, the two productions will have the same KLabel, `myplus`, which is qualified to `myplus@INT` when translated to KORE.
 
 Some users may complain that K's policy to not override symbols is too strong.
 Note, however, that unlike in object-oriented programming where object instances are created dynamically and in that context dynamic dispatch makes full practical sense and at the same time works well with compositonal reasoning, in K a language semantics is constructed statically, by putting together all the syntax and the semantic rules of the composing modules in a consistent way.
