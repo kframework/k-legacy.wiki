@@ -335,3 +335,7 @@ module EXP
   // I1+I2 in the LHS parses as Exp+Exp, due to the max-sort convention
 endmodule
 ```
+
+### Old Slides Explaining Parsing in K
+
+These slides, [parsers.pptx](https://github.com/kframework/k/blob/b5e2fb9593f6c9dfc61a891748c0d4054b95d6d8/samples/kast/parsers.pptx?raw=true), were proposed by Grigore in 2013 as a first cut to the complex parsing philosophy of K.
