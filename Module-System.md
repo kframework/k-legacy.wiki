@@ -206,6 +206,9 @@ In the future, we should explore the mathematical laws of this module algebra, s
 ```
 The first three properties above state that klosure is indeed a [closure operator](https://en.wikipedia.org/wiki/Closure_operator).
 For now, assume that this simple module algebra is implemented in the K frontend, that is, that one can write any such module expression over existing modules and the K frontend will provide the resulting module.
+In order for properties like the above to hold, K needs to know which special syntax has been added by itself as part of a klosure operation and which was defined by the user.
+This is where the hooks added to the special syntax help, because thanks to them K can distinguish between the two kinds of syntax, even if a user decides to change the syntax of K.
+
 Note that for efficiency reasons, K will likely not flatten the module structure internally.
 
 ### Kualification
