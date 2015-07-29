@@ -174,10 +174,20 @@ Indeed, the K rules allow us to mix user-defined syntax with K syntax, such as i
     rule <k> X:Id = I:Int; => . ...</k>  <state>... X |-> `_ => I` ...</state>
 ```
 The assignment in the `<k/>` cell `_=_;` and the binding in the `<state/>` cell `_|->_` use concrete user-defined syntax, but everything else is K-specific syntax: the sorted variables `X:Id` and `I:Int`, the ellipses `...`, the rewrite symbol `=>`, the `.`, etc.
-To parse such terms, the K frontend needs to extend any module `M` with K-specific syntax and disambiguation rules.
+To parse such terms, the K frontend needs to extend any module `M` with K-specific syntax (and disambiguation).
+For example, special K-related sorts are added, such as `KItem`, `KList`, etc., and syntactic constructs for them, as well as subsort and priority relationships with user-defined sorts and operations, among others.
 This is a rather complex process that we do not describe here.
+
 Here we only introduce the terminology *module klosure* for the operation above, and write it `M*` when applied to module `M`.
 Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
+Also, note that since K needs to internally distinguish its special syntax from user-defined syntax, it is expected that all the K special syntax is hooked through appropriate attributes when merged within `M*`, such as (note: these will likely change):
+```
+    syntax KTop [hook(kTopSort)]
+    syntax KTop ::= UserSort [hook(kSubsortingToTop("UserSort"))]
+```
+These hooks not only help K properly build its module klosures, especially when they are build iteratively (e.g., `(M1* + M2)*`), but more importantly allow sophisticated users of K to change the syntax of K if the current syntax turns out to be in conflict with their language's syntax or if they simply don't like it.
+
+Module klosures can be used not only for parsing, implicitly as explained below in combination with kualification or explicitly with operations of the form `#parse(M*,string,sort)`, but also for rewriting...
 
 ### Module Algebra
 
