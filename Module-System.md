@@ -187,7 +187,11 @@ Also, note that since K needs to internally distinguish its special syntax from 
 ```
 These hooks not only help K properly build its module klosures, especially when they are build iteratively (e.g., `(M1* + M2)*`), but more importantly allow sophisticated users of K to change the syntax of K if the current syntax turns out to be in conflict with their language's syntax or if they simply don't like it.
 
-Module klosures can be used not only for parsing, implicitly as explained below in combination with kualification or explicitly with operations of the form `#parse(M*,string,sort)`, but also for rewriting...
+One interesting observation here (thanks Dwight!) is that while module klosures are useful for parsing, using kualification like explained shortly or using operations of the form ``#parse(INT*, `1 ~> []+2`, Int)``, they do not seem to give us any additional power in terms of rewriting.
+That's because rewriting takes place already in the klosure `M*` of the module `M` even if we write it `#rewrite(M,...)`.
+Writing `#rewrite(M*,...)` means that we rewrite with `M**`, which as discussed below is `M*`.
+
+Kuestion: Would it make sense to have a rewrite operation that does not apply the klosure of the module automatically?  That could (probably) make sense, for example, when implementing K in K, specifically when implementing the klosure operation in K.
 
 ### Module Algebra
 
