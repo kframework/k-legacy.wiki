@@ -1374,3 +1374,19 @@ krun <program> --audit-file file.k --audit-line 50 --audit-step 100
 ## Macro side-conditions
 
 When we add the appropriate check, it will be an error for macros to have side conditions.
+
+## Streaming Cell Contents
+
+Here is a high-level design of the IO capabilities of K:
+
+1) Cells can be linked to streams, which can come from stdin, stdout, sockets, files, etc., and in general from any URIs.
+This link-age of a cell to a stream is the only thing that the user has to do, and that is done when the configuration is defined.
+
+2) Rules can match (or read) or write items in those cells, just like in any other cells.
+When a rule matches (or reads), a term of a certain sort in a streamed cell, for example, the parser will be invoked to read an appropriate sequence of characters from the streamed cell.
+When a rule writes a term of a certain sort to a streamed cell, then the pretty-printer will be invoked to stream than term as a sequence of characters.
+
+No, this is not doomed to be slow!
+It will be slow only if implemented naively.
+There is no reason to not "parse" primitive values in an input stream using the fastest POSIX or whatever specialized library functions are available on the current platform, and similarly for writing things to cells.
+If one wants to read an expression of sort `Exp` or a program of sort `Pgm`, well, that's a different story, and things can be slower in that case (it depends of the complexity of the grammar; see, for example, our paper on monitoring CFG specifications: http://fsl.cs.illinois.edu/index.php/Efficient_Monitoring_of_Parametric_Context-Free_Patterns).
