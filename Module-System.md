@@ -249,10 +249,17 @@ This is where the hooks added to the special syntax help, because thanks to them
 
 Note that for efficiency reasons, K will likely not flatten the module structure internally.
 
-### Kualification
+### Kualification: Parse in Module
 
-The general notation for module qualification in K is then `KCode@ModuleExpression`.
-If `KCode` is just a symbol (sort of KLabel) and `ModuleExpression` is just a module name, then we obtain the basic symbol qualification notation explained above, which will be fully applied when translating to KORE, so that KORE definitions will never need to search for a symbol.
+Before we start discussing the notion of *kualification*, or *parsing in module*, we want to remind the user that using the user-defined concrete language syntax when defining the K semantics of the language is nothing more than a convenience.
+Indeed, one can always use KLabels and the KAST prefix notation instead of concrete syntax, such as `if_then_else_(B,S1,S2)` instead `if B then S1 else S2`, and one will never have any parsing ambiguity problems with their semantics.
+With this in mind, qualifying only symbols (KLabels and sorts) with their modules as explained above, i.e., `Sym@M`, is sufficient.
+This is also exactly what happens in KORE.
+Nevertheless, K allows concrete user-defined syntax to be used in the semantics, and thus mix it with K syntax, in order to make semantics more human readable, understandable, and appealing even to non-experts (PL experts are used to working with abstract syntax).
+In the same spirit, we extend module qualification from symbols to any term.
+
+The general notation for module qualification in K is `KCode@ModuleExpression`.
+If `KCode` is just a symbol (sort or KLabel) and `ModuleExpression` is just a module name, then we obtain the basic symbol qualification notation explained above, which will be fully applied when translating to KORE, so that KORE definitions will never need to search for a symbol.
 But the notation is a lot more general.
 For example, the following are all possible now (K brackets are not needed everywhere below, but we write them to avoid any ambiguity or distractions due to ambiguities):
 ```
@@ -269,6 +276,10 @@ For example, the following are all possible now (K brackets are not needed every
 `` `X+1`:Int ``@INT*       = parsing `X+1`:Int  in module INT*
 `_+_`@INT*(X:`Int@INT`,`1@INT`) = same like the X+1 above, but in fully desugared KAST notation
 ```
+Besides the more general and compact notation that captures symbol qualification as special case, the parse-in-module operation allows for more efficient and controllable parsing and disambiguation than using normal sort casting.
+Consider, for example, `` `X+1`@INT* `` vs. `` `X+1`:Int ``.
+The module `INT*` has only one `+` operation, so parsing it is very fast and non-ambiguous.
+On the other hand, the module containing `` `X+1`:Int `` may have many overloaded `+` operations that could slow down parsing or even yield ambiguities that cannot be easily solved unless the user provides more sort information (e.g., `X:Int`).
 
 ### Example: Language Translation
 
