@@ -210,7 +210,7 @@ To parse such terms, the K frontend needs to extend any module `M` with K-specif
 For example, special K-related sorts are added, such as `KItem`, `KList`, etc., and syntactic constructs for them, as well as subsort and priority relationships with user-defined sorts and operations, among others.
 This is a rather complex process that we do not describe here.
 
-Here we only introduce the terminology module *K closure*, or more simply *klosure*, for the operation above, and write it `M*` when applied to module `M`.
+Here we only introduce the terminology of a *module K closure*, or more simply *klosure*, for the operation above, and write it `M*` when applied to module `M`.
 Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
 Also, note that since K needs to internally distinguish its special syntax from user-defined syntax, it is expected that all the K special syntax is hooked through appropriate attributes when merged within `M*`, such as (note: these will likely change):
 ```
