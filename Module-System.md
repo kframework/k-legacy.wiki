@@ -211,13 +211,13 @@ For example, special K-related sorts are added, such as `KItem`, `KList`, etc., 
 This is a rather complex process that we do not describe here.
 
 Here we only introduce the terminology of a *module K closure*, or more simply *klosure*, for the operation above, and write it `M*` when applied to module `M`.
-Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command lines, but here we do not distinguish between them.
+Note that, for performance reasons, the K frontend in fact implements several kinds of klosures, each involving only certain extensions of `M` as needed by different situations and command line options, but here we do not distinguish between them.
 Also, note that since K needs to internally distinguish its special syntax from user-defined syntax, it is expected that all the K special syntax is hooked through appropriate attributes when merged within `M*`, such as (note: these will likely change):
 ```
     syntax KTop [hook(kTopSort)]
     syntax KTop ::= UserSort [hook(kSubsortingToTop("UserSort"))]
 ```
-These hooks not only help K properly build its module klosures, especially when they are build iteratively (e.g., `(M1* + M2)*`), but more importantly allow sophisticated users of K to change the syntax of K if the current syntax turns out to be in conflict with their language's syntax or if they simply don't like it.
+These hooks not only help K properly build its module klosures, especially when they are built iteratively (e.g., `(M1* + M2)*`), but more importantly allow sophisticated users of K to change the syntax of K if the current syntax turns out to be in conflict with their language's syntax or if they simply don't like it.
 
 One interesting observation here (thanks Dwight!) is that while module klosures are useful for parsing, using kualification like explained shortly or using operations of the form ``#parse(INT*, `1 ~> []+2`, Int)``, they do not seem to give us any additional power in terms of rewriting.
 That's because rewriting takes place already in the klosure `M*` of the module `M` even if we write it `#rewrite(M,...)`.
