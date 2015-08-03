@@ -297,7 +297,7 @@ Thanks to kualification, we can now write something like this:
 Note that K's sort inferencer allowed us to not write any sorts for the variables `E1` and `E2` above.
 The rule above is totally equivalent to the following more kualified one:
 ```
-    rule translate(`E1+E2:Exp`@C*) => `translate(E1:Exp@C)+translate(E2)`@Java
+    rule translate(`E1+E2:Exp`@C*) => `translate(E1:Exp@C)+translate(E2)`:Exp@Java
 ```
 
 ### Example: Using Different Syntax for Parsing and Semantics
