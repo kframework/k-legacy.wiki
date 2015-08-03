@@ -127,15 +127,31 @@ endmodule
 
 module EXP
   import INT
-  syntax Int ::= size(Exp)      // same Int sort of INT
-  syntax Exp ::= Int            // same Int sort of INT
+  syntax Int ::= size(Exp)      // old Int sort of INT, new Exp sort
+  syntax Exp ::= Int            // old Int sort of INT
                | Exp "+" Exp    // different KLabel from the one in INT
 endmodule
 ```
-Note that the `_+_` in `EXP` has nothing to do with the `_+_` in INT.
-The frontend of K by default assigns these productions different KLabels, for example
-(but subject to change, because the exact naming conventions of KLabels are still under discussion) `_+_:Int*Int->Int` and, respectively, `_+_:Exp*Exp->Exp`.
-It is still possible to enforce K to assign the same KLabel to both operations, but one has to do this explicitly:
+Note that the `_+_` in `EXP` has nothing to do with the `_+_` in INT, in spite of the fact that `Exp` has `Int` as a subsort.
+In other words, unlike languages like OBJ and Maude, K does not adhere by default to the [order-sorted algebra](http://dx.doi.org/10.1016/0304-3975(92)90302-V) paradigm.
+Our reasons are mostly pragmatic, and not theoretical, being driven by effectiveness of translations of K definitions to various backends that do not provide support for order-sortedness.
+Also, order-sortedness comes with a performance degradation, because it requires to compute the least sort of a term at runtime, in addition to often confusing (pre-)regularity error reports, especially in combination with associative and commutative operations, because the existence of a least sort for a term require the overloaded operation symbols to obey a condition called regularity.
+For example, with the above grammar, `1 + 2` is ambiguous in K as either `Int` or `Exp`, while it is an `Int` in Obj and Maude.
+Indeed, the latter languages allow by default operations to be overloaded both at parse time and at runtime, each term being computed the least sort at runtime, so `1 + 2` is an integer and the `+` is inferred to be the variant on `Int` defined in module `INT`.
+The least sort calculations accumulate during the rewriting of a term, making matching slower; in our experiments, we found that computing the least-sorts of terms can take up to 5% of the total time required to rewrite a term.
+
+Therefore, in K, apparently related productions like above are considered totally different by default.
+This is achieved at compile time, where the frontend of K by default assigns different KLabels to different productions, for example (but subject to change, because the exact naming conventions of KLabels are still under discussion) `_+_:Int*Int->Int` and, respectively, `_+_:Exp*Exp->Exp`.
+This has the apparent drawback that users have to write explicit rules to down terms to lower sorts; for example, in a module like `EXP` above, one may want to have a rule
+```
+    rule I1 + I2 => `I1 + I2`::Int
+```
+saying that the `+` on expressions is reduced to the "library" `+` on integers when its arguments become integers.
+Recall that K does sort inference and that `Term::sort` tells K to parse `Term` as sort `Sort`, so the right-hand side `+` can only be the one in `INT`, and the sorts of `I1` and `I2` can only be `Int` in that case.
+While writing such rules may look inconvenient at first sight, especially because in the order-sorted world you do not have to write them, we have found that such an inconvenience is acceptable when designing programming languages, because it is relatively well-accepted in this domain that there is an explicit transition from a language operation applied on evaluated arguments to an invocation of a library or mathematical function on those arguments.
+Additionally, we found it practically inconvenient when designing the syntax of a programming language to have its desired syntax be unexpectedly captured by library functions which just happened to have the same name (like the user-defined `+` above on `Exp` being captured by the library `+` in `INT`); considering that there are potentially hundreds or even thousands of library functions, to avoid such problems in a previous version of K where symbols were overloaded, we had to assign rather strange names to library operations with a low chance of being overloaded by a user-desired syntax, such as `+Int`, `andBool`, etc.
+
+It is still possible to enforce K to assign the same KLabel to two distinct productions/operations, but one has to do this explicitly:
 ```
 module INT
   syntax Int ::= Int "+" Int  [klabel(myplus)]
@@ -147,16 +163,18 @@ module EXP
 endmodule
 ```
 Now because of the "unique symbol" convention described above, the two productions will have the same KLabel, `myplus`, which is qualified to `myplus@INT` when translated to KORE.
+Note, however, that no least-sort calculations are performed by K at runtime, the user being fully in charge of adding the necessary sort-membership side conditions to their rules.
+We do not encourage beginners to the use overloaded symbols.
 
-Some users may complain that K's policy to not override symbols is too strong.
-Note, however, that unlike in object-oriented programming where object instances are created dynamically and in that context dynamic dispatch makes full practical sense and at the same time works well with compositonal reasoning, in K a language semantics is constructed statically, by putting together all the syntax and the semantic rules of the composing modules in a consistent way.
+One may also criticize K's reluctance to overriding symbols from an object-oriented perspective.
+Note, however, that unlike in object-oriented programming where object instances are created dynamically and in that context dynamic dispatch makes full practical sense and at the same time works well with compositional reasoning, in K a language semantics is constructed statically, by putting together all the syntax and the semantic rules of the composing modules in a consistent way.
 When importing an existing module, its syntax and semantics become an intrinsic part of the importing module.
 At our knowledge, there is still no compositional parsing framework.
 Besides, K translates to various backend languages, some of which without support for module compositionality.
 Consequently, in the end, a K definition can be thought of as a large and flat module, putting together all the syntax and all the semantics of the imported modules.
 This operation is much cleaner to implement and less ambiguous for users if each symbol is unique throughout the entire K definition.
 
-The above three-module example was discussed in terms of pushouts for simplicity, but in practice we have complex graphs of module imports whose semantics then generalizes from pushouts to [colimts](https://en.wikipedia.org/wiki/Limit_(category_theory)), which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
+The above abstract three-module example was discussed in terms of pushouts for simplicity, but in practice we have complex graphs of module imports whose semantics then generalizes from pushouts to [colimts](https://en.wikipedia.org/wiki/Limit_(category_theory)), which can be algorithmically computed either as a sequence of pushouts, like OBJ and Maude do, or directly as SpecWare does.
 
 ### KORE versus Frontend
 
