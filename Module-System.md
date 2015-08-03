@@ -14,11 +14,12 @@ Specifically, in K we use the well-established [MarkDown convention](http://dari
 * `` `Grouped together, using single backtick as brackets` ``
 * ``` ``Grouped but containing a backtick (`); use double backtick brackets`` ```
 
-The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick characters at the beginning or end of a K code region
+The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick or white-space characters at the beginning or end of a K code region:
 
-* ``` `` ` `` ``` represents K code containaing a single character, a backtick
-* ``` `` `foo` `` ``` represents K code inside K code
+* ``` `` ` `` ``` represents K code containaing a single character symbol, a backtick
+* ``` `` `foo` `` ``` represents K code `` `foo` `` inside K code
 * `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
+* `` `   ` `` represents one-space K code (there are three spaces between the backticks)
 
 For example, if a user defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
 To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
