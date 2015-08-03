@@ -30,8 +30,12 @@ To place white-spaces at the beginning or end of a K code region, use the same s
 ` 
 ```
 
-For example, if a user defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
-To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
+Our current syntax specification formalism of K does not allow us to define grammars containing white spaces, so we do not discuss these any further here.
+
+Let us discuss an example showing the importance and strength of grouping.
+Suppose that a user defines a language which contains a keyword `rule`, which happens to be the same as K's `rule` keyword.
+The she needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
+Consider the following small and purposely artificial syntax
 ```
     syntax Entities ::= "people" | "things"
     syntax Rule ::= Entities "rule" Entities
