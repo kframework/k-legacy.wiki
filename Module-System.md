@@ -14,20 +14,21 @@ Specifically, in K we use the well-established [MarkDown convention](http://dari
 * `` `Grouped together, using single backtick as brackets` ``
 * ``` ``Grouped but containing a backtick (`); use double backtick brackets`` ```
 
-The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick or white-space characters at the beginning or end of a K code region:
+The backtick delimiters surrounding a K code region may include spaces--one after the opening, one before the closing--allowing us to place literal backtick at the beginning or end of a K code region:
 
 * ``` `` ` `` ``` represents K code containaing a single character symbol, a backtick
 * ``` `` `foo` `` ``` represents K code `` `foo` `` inside K code
-* `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
-* `` `   ` `` represents one-space K code (there are three spaces between the backticks; github's MD viewer does not show all three of them, for some reason)
 
-5 spaces
+To place white-spaces at the beginning or end of a K code region, use the same space rule above, placing precisely one space after the opening and precisely one space before the closing backticks, and then whatever you wish in-between, including white-spaces:
 
+* `` `  ` `` represents empty K code (there are two white spaces between the backticks; github's viewer only shows one in inlined-grouped text, like here, although it shows them properly on block-grouped text)
+* `` `   ` `` represents one-space K code (there are three spaces between the backticks; github's MD viewer shows only one of them in inlined-grouped text)
+* the following represents a four white-space K code: one-character space, followed by one return, followed by one-character space followed by a return, and one-character space again; this time we use github's block-grouped text:
 ```
-a   b
+` 
+ 
+` 
 ```
-
-here
 
 For example, if a user defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
 To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
