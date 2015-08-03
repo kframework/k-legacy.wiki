@@ -34,7 +34,7 @@ Our current syntax specification formalism of K does not allow us to define gram
 
 Let us discuss an example showing the importance and strength of grouping.
 Suppose that a user defines a language which contains a keyword `rule`, which happens to be the same as K's `rule` keyword.
-The she needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
+Then she needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
 Consider the following small and purposely artificial syntax
 ```
     syntax Entities ::= "people" | "things"
