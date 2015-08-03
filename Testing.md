@@ -19,11 +19,11 @@ https://github.com/kframework/k/tree/master/k-distribution/tests/regression/java
 
 # Merging changes into master
 
-It is your responsibility as a developer to make sure the test suite is run and all tests pass prior to a commit. Jenkins will facilitate this, however it is ultimately your responsibility. If you commit a change that breaks the build without code reviewing it first, you will be asked to provide a very clear explanation for why it happened, because code review is a simple expectation on all commits. If you do it a second time, your commit access will be revoked.
+It is your responsibility as a developer to make sure the test suite is run and all tests pass prior to a commit. This project is set up to automatically run `mvn verify` with Jenkins on pull requests, however it is ultimately your responsibility. If you merge a change that breaks master without code reviewing it first, you will be asked to provide a very clear explanation for why it happened, because code review is a simple expectation on all commits. If you do it a second time, your commit access will be revoked.
 
 ## Jenkins use case
 
-Suppose you are creating a pull request and you want to test your changes. This should happen automatically if you are a member of the kframework organization and you submit a pull request. Jenkins will then update the status of the pull request to tell you whether the tests pass or fail. It will also automatically retest if you push new commits into the pull request. However, things do not always work completely as planned. Sometimes the Jenkins script has a bug, sometimes the plugin we use is buggy. Therefore, Jenkins exposes the following manual commands.
+Suppose you are creating a pull request and you want to test your changes. This should happen automatically if you are a member of the kframework organization and you submit a pull request. Our Jenkins instance at http://office.runtimeverification.com:8080/rv-jenkins/job/k-framework-pull-requests/ will then update the status of the pull request to tell you whether the tests pass or fail. It will also automatically retest if you push new commits into the pull request. However, things do not always work completely as planned. Sometimes the Jenkins script has a bug, sometimes the plugin we use is buggy. Therefore, Jenkins exposes the following manual commands.
 
 ### Jenkins Comment Interface
 
