@@ -110,8 +110,8 @@ Without going into category theory, this pushout can be constructed algorithmica
 * Each symbol (Sort or KLabel) `z` in `Z` will be referred to as `z@Z` (we have not fully agreed on using the `@` notation for this, so this is still open) everywhere in `Z`, `X`, `Y`, and `P`
 * Each symbol `x` in `X` but not in `Z` will be referred to as `x@X` in both `X` and `P`
 * Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
-* In case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
 
+As a consequence of the rules above, in case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
 In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
 Note that K provides no special syntax for "introducing" a symbol in a module.
 One simply uses the symbol in the module and, if the same symbol has not been used in any of the imported modules then the symbol is considered "introduced" by the module.
