@@ -23,7 +23,9 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 
 5 spaces
 
-```a   b```
+```
+a   b
+```
 
 here
 
