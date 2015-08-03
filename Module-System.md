@@ -287,7 +287,7 @@ With a module system with appropriate kualification, it is possible to easily de
 For example, suppose that we want to define a translator from C to Java.
 Without kualification, we would have to define a module that imports both C and Java.
 Now if C and Java happen to each have a sort named `Exp`, which is quite likely, then we would be in trouble because two syntactic categories meant to be disjoint would get collapsed.
-Of course, We do not want to have to modify any of the existing semantics of C or Java in order to define a translator from one to the other.
+Of course, we do not want to have to modify any of the existing semantics of C or Java in order to define a translator from one to the other.
 Thanks to kualification, we can now write something like this:
 ```
     syntax Exp@Java ::= translate(Exp@C)  [function]
