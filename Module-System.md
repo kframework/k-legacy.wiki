@@ -22,6 +22,7 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 * `` `   ` `` represents one-space K code (there are three spaces between the backticks; github's MD viewer does not show all three of them, for some reason)
 
 5 spaces
+
 ```a   b```
 
 here
