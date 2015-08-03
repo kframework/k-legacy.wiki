@@ -19,7 +19,7 @@ The backtick delimiters surrounding a K code region may include spaces--one afte
 * ``` `` ` `` ``` represents K code containaing a single character symbol, a backtick
 * ``` `` `foo` `` ``` represents K code `` `foo` `` inside K code
 * `` `  ` `` represents empty K code (the two white spaces are part of the delimiters)
-* `` `   ` `` represents one-space K code (there are three spaces between the backticks)
+* `` `   ` `` represents one-space K code (there are three spaces between the backticks; github's MD viewer does not show all three of them, for some reason)
 
 For example, if a user defines a language which contains a keyword `rule`, which happens to be the same as K's, one needs a way to tell K how to differentiate between K's `rule` and the user's `rule`.
 To demonstrate the strength of grouping with a small example, consider the following purposely artificial syntax
