@@ -1,8 +1,15 @@
 **Note for @radumereuta (by Grigore)**: Radu, please revise the sort/operation inference and sort annotations sections.  The principle underlying sort/operation inference is *very simple*:
 
-* Variable sorts and operation overloading are inferred in a way that maximizes the sort of any involved term.
+* Sort/operation inference attempts to maximize the sort of any involved term.
 
-Of course, in the process, all user-provided sort constraints must be respected.  Warning/Error messages should be reported if there is no way to achieve the above.
+Specifically, suppose that a K code region of interest `F` admits `n` possible K ASTs `{T1, T2, ..., Tn}`, where each `Ti` corresponds to some particular consistent choice of sorts assigned to the variables occurring in `F` and of productions that make `Ti` a possible K AST of `F`.
+Since in KAST we have KLabels instead of productions and since there could be multiple productions sharing the same KLabel, it could very well be the case that `n` is strictly smaller than the number of ambiguous parses of `F`.
+In fact, recall that by default K does not report ambiguous parses which result in identical K ASTs.
+Of course, we assume that all `n` K ASTs `{T1, T2, ..., Tn}` respect all user-provided (sort, priority, etc.) constraints.
+The `n` terms must have the same shape modulo AC, that is, they can be transformed modulo AC of their KLabels into terms having KLabels of same root at the same positions (where the root of `_+_:Exp*Exp->Exp` is `_+_`); otherwise an ambiguous parsing should be reported.
+The goal of sort/operation inference is to pick one term `Ti` from this set with the property that each of its subterms has a sort larger than or equal to the sort of the same subterm occurring in other K AST in the set.
+In case some KLabels correspond to several productions, the sort of a (sub)term is calculated picking the production that yields the smallest result sort.
+Warning/Error messages should be reported if there is no way to achieve this.
 
 With the above in mind, I think this text in the Sort annotations section is obsolete (and confusing):
 ```
@@ -14,7 +21,7 @@ to overloaded lists where we have `Exps ::= List{Exp,","}` and
 following input: `(A, B)<:Exps`, both productions will be considered, but we
 can annotate the expression with the desired sort to choose the desired production.
 ```
-The operation `<:Sort` should only require its argument to be parse-able to sort `Sort`, which includes to any subsorts of `Sort`.  If one just writes `(A, B)<:Exps` then one gets the expected parsing, because `A` and `B` and `(A,B)` will be inferred their maximal sorts to obey the given constraints, which means `Exps` for all; if you want `A` and `B` to have sort `Exp` then you have to say it so explicitly, `(A:Exp, B:Exp)<:Exps`, or have other constraints from the outside.  Either way, there is no ambiguity here.  If one means `(A, B)` to parse to Ids `Ids`, then one just writes `(A, B)<:Ids`; this will also enforce that `A` and `B` are inferred the sort `Ids`.**
+The operation `<:Sort` should only require its argument to be parse-able to sort `Sort`, which includes any subsorts of `Sort`.
 
 The principle underlying sort annotations is also very simple, and I believe the above maximal-sort conventions correctly implement it:
 
