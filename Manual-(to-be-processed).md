@@ -1,4 +1,5 @@
-__Note for @radumereuta (by Grigore): Radu, please revise the sort/operation inference and sort annotations sections.  The principle underlying sort/operation inference is *very simple*:
+__
+Note for @radumereuta (by Grigore): Radu, please revise the sort/operation inference and sort annotations sections.  The principle underlying sort/operation inference is *very simple*:
 
 * Variable sorts and operation overloading are inferred in a way that maximizes the sort of any involved term.
 
