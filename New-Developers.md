@@ -12,6 +12,24 @@ Go to http://lists.cs.uiuc.edu/mailman/listinfo and request to be added to the k
 
 If you want to be able to trigger and cancel builds on Jenkins, for example if two builds of the same pull request are in the queue at once, please email @dwightguth and he will provide you with an account on the Jenkins machine.
 
+# Wiki search (optional)
+
+The github web interface doesn't provide a way to search the project wiki (as of Aug 2015). One option is to download a local copy of the wiki, and use an interface that allows search. The wiki content is stored in git, and github released a standalone copy of their wiki software which does include search, [gollum](https://github.com/gollum/gollum).
+
+    # Install gollum (requires ruby)
+    gem install gollum
+
+    # Check out the wiki
+    git clone git://github.com/k-framework/k.wiki.git wiki
+
+    # Start Gollum.
+    cd path/to/wiki
+    gollum
+
+Then open a browser to http://localhost:4567/ and you should find a searchable copy of the K wiki.
+
+(instructions based on http://bdunagan.com/2011/10/19/searching-github-wikis-with-gollum/)
+
 # Download the code and set up your environment
 
 Follow the instructions [here](Git Faq) to set up git on your machine. Then follow the instructions [here](../blob/master/README.md) to set up K on your machine.
