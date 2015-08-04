@@ -351,21 +351,25 @@ so `krun` will still receive one large, flat configuration holding references to
 
 ### Cell fragments
 
-Cell fragments sorts are implemented as a modified copy of the cell which makes each child optional.
+Cell fragments sorts are implemented as a modified copy of the cell which makes each child optional,
+which is used in rules to mark when the cell fragment variable appeared in a context that already matched
+that sort of neighboring sort. It is not necessary to introduce an optional version of multiplicity * cells, because no context can be sure to match every instance of a multiplicity * cell.
+Attributes indicate the relationship between the new and the original sorts.
 
 ```
-syntax ControlCellFragment ::= FStackOpt XStackOpt ReturnOpt CrntObjOpt [onlylabel,klabel(control_cell_fragment)]
-syntax FStackOpt ::= "noFStack" | FStack
-syntax XStackOpt ::= "noXStack" | XStack
-syntax ReturnOpt ::= "noReturn" | Return
-syntax CrntObjObt ::= "noCrntObj" | CrntObj
+syntax ControlCellFragment ::= "<control>-fragment" FStackOpt XStackOpt ReturnOpt CrntObjOpt "</control>-fragment" [cellFragment(ControlCell),klabel(<control>-fragment)]
+syntax FStackOpt[cellOpt(FStack)]
+syntax FStackOpt ::= "noFStack"[cellOptAbsent] | FStack
+syntax XStackOpt[cellOpt(XStack)]
+syntax XStackOpt ::= "noXStack"[cellOptAbsent] | XStack
+syntax ReturnOpt[cellOpt(Return)]
+syntax ReturnOpt ::= "noReturn"[cellOptAbsent] | Return
+syntax CrntObjOpt[cellOpt(CrntObj)]
+syntax CrntObjOpt ::= "noCrntObj"[cellOptAbsent] | CrntObj
 ```
 
-The compiler uses this to implement rules matching cell fragments by expanding cell fragment
-variables appearing under a parent cell into separate variables in the appropriate arguments
-of the parent cell label, and occurances of the cell fragment variable outside any variable
-will exapnd into uses of the label of the cell fragment sort.
-
+The compiler uses this extra syntax to implement rules matching cell fragments by expanding cell fragment
+variables which appear under a parent cell into a series of variables which are placed in the appropriate arguments, and occurances of the cell fragment variable outside any cell become an application of the cell fragment label to the same series of variables, with the cellOptAbsent labels filling the other arguments.
 ```
 rule <control><xstack>(. => C)...</xstack>C</control>
 ````
@@ -373,7 +377,7 @@ rule <control><xstack>(. => C)...</xstack>C</control>
 would expand into
 
 ```
-rule <control>C1::FStack <xstack>`.List => control_cell_fragment(C1,noXStack,C2,C3)`...</xstack>
+rule <control>C1::FStack <xstack>`.List => `<control>-fragment`(C1,noXStack,C2,C3)`...</xstack>
               C2::Resturn C3::CrntObj</control>
 ```
 
