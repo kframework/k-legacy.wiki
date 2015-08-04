@@ -14,10 +14,10 @@ If you want to be able to trigger and cancel builds on Jenkins, for example if t
 
 # Wiki search (optional)
 
-The github web interface doesn't provide a way to search the project wiki (as of Aug 2015). One option is to download a local copy of the wiki, and use an interface that allows search. The wiki content is stored in git, and github released a standalone copy of their wiki software which does include search, [gollum](https://github.com/gollum/gollum).
+The github web interface doesn't provide a way to search the project wiki (as of Aug 2015). One option is to download a local copy of the wiki, and use an interface that allows search. The wiki content is stored in git, and github released a standalone copy of their wiki software which does include search, [gollum](https://github.com/gollum/gollum). This requires ruby, and can be used as follows:
 
-    # Install gollum (requires ruby)
-    gem install gollum
+    # Install gollum
+    gem install gollum 
 
     # Check out the wiki
     git clone git://github.com/k-framework/k.wiki.git wiki
@@ -27,6 +27,8 @@ The github web interface doesn't provide a way to search the project wiki (as of
     gollum
 
 Then open a browser to http://localhost:4567/ and you should find a searchable copy of the K wiki.
+I haven't tried editing through that interface or pushing commits, but being able to search the wiki
+is nice.
 
 (instructions based on http://bdunagan.com/2011/10/19/searching-github-wikis-with-gollum/)
 
