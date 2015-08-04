@@ -1,3 +1,23 @@
+__Note for @radumereuta (by Grigore): Radu, please revise the sort/operation inference and sort annotations sections.  The principle underlying sort/operation inference is *very simple*:
+
+* Variable sorts and operation overloading are inferred in a way that maximizes the sort of any involved term.
+
+Of course, in the process, all user-provided sort constraints must be respected.  Warning/Error messages should be reported if there is no way to achieve the above.
+
+With the above in mind, I think this text in the Sort annotations section is obsolete (and confusing):
+```
+The dual is `<:Sort` and forces the inner production to have **exactly** the type specified (no subsorts). This can be useful sometimes when ambiguous productions have related sorts. For example, a common ambiguity in K is related to overloaded lists where we have `Exps ::= List{Exp,","}` and `Ids ::= List{Id,","}`. Also we have the subsort `Ids < Exps`. For the following input: `(A, B)<:Exps`, both productions will be considered, but we can annotate the expression with the desired sort to choose the desired production.
+```
+The operation `<:Sort` should only require its argument to be parse-able to sort `Sort`, which includes to any subsorts of `Sort`.  If one just writes `(A, B)<:Exps` then one gets the expected parsing, because `A` and `B` and `(A,B)` will be inferred their maximal sorts to obey the given constraints, which means `Exps` for all; if you want `A` and `B` to have sort `Exp` then you have to say it so explicitly, `(A:Exp, B:Exp)<:Exps`, or have other constraints from the outside.  Either way, there is no ambiguity here.  If one means `(A, B)` to parse to Ids `Ids`, then one just writes `(A, B)<:Ids`; this will also enforce that `A` and `B` are inferred the sort `Ids`.
+
+The principle underlying sort annotations is the also simple, and I believe the above conventions correctly implement it:
+
+* Sort annotations should allow users to syntactically coerce the parser to choose any operations they want in any context, without a need to use abstract syntax (i.e., the labelled notation).
+
+Radu, as you revise the sort/operation inference and sort annotations sections, please find a nice way to also include the two underlying principles above.
+I actually believe that the best way to do this is to merge the two sections into only one.
+__
+
 The text in this file will eventually be incorporated within the K
 reference manual.
 
