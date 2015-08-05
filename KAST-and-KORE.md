@@ -358,14 +358,10 @@ Attributes indicate the relationship between the new and the original sorts.
 
 ```
 syntax ControlCellFragment ::= "<control>-fragment" FStackOpt XStackOpt ReturnOpt CrntObjOpt "</control>-fragment" [cellFragment(ControlCell),klabel(<control>-fragment)]
-syntax FStackOpt[cellOpt(FStack)]
-syntax FStackOpt ::= "noFStack"[cellOptAbsent] | FStack
-syntax XStackOpt[cellOpt(XStack)]
-syntax XStackOpt ::= "noXStack"[cellOptAbsent] | XStack
-syntax ReturnOpt[cellOpt(Return)]
-syntax ReturnOpt ::= "noReturn"[cellOptAbsent] | Return
-syntax CrntObjOpt[cellOpt(CrntObj)]
-syntax CrntObjOpt ::= "noCrntObj"[cellOptAbsent] | CrntObj
+syntax FStackOpt ::= "noFStack"[cellOptAbsent(FStack)] | FStack
+syntax XStackOpt ::= "noXStack"[cellOptAbsent(XStack)] | XStack
+syntax ReturnOpt ::= "noReturn"[cellOptAbsent(Return)] | Return
+syntax CrntObjOpt ::= "noCrntObj"[cellOptAbsent(CrntObj)] | CrntObj
 ```
 
 The compiler uses this extra syntax to implement rules matching cell fragments by expanding cell fragment
