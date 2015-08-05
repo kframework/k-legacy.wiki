@@ -355,13 +355,14 @@ Cell fragments sorts are implemented as a modified copy of the cell which makes 
 which is used in rules to mark when the cell fragment variable appeared in a context that already matched
 that sort of neighboring sort. It is not necessary to introduce an optional version of multiplicity * cells, because no context can be sure to match every instance of a multiplicity * cell.
 Attributes indicate the relationship between the new and the original sorts.
+These are the productions generated to support fragments of the control cell.
 
 ```
 syntax ControlCellFragment ::= "<control>-fragment" FStackOpt XStackOpt ReturnOpt CrntObjOpt "</control>-fragment" [cellFragment(ControlCell),klabel(<control>-fragment)]
-syntax FStackOpt ::= "noFStack"[cellOptAbsent(FStack)] | FStack
-syntax XStackOpt ::= "noXStack"[cellOptAbsent(XStack)] | XStack
-syntax ReturnOpt ::= "noReturn"[cellOptAbsent(Return)] | Return
-syntax CrntObjOpt ::= "noCrntObj"[cellOptAbsent(CrntObj)] | CrntObj
+syntax FStackCellOpt ::= "noFStack"[cellOptAbsent(FStackCell)] | FStack
+syntax XStackCellOpt ::= "noXStack"[cellOptAbsent(XStackCell)] | XStack
+syntax ReturnCellOpt ::= "noReturn"[cellOptAbsent(ReturnCell)] | Return
+syntax CrntObjCellOpt ::= "noCrntObj"[cellOptAbsent(CrntObjCell)] | CrntObj
 ```
 
 The compiler uses this extra syntax to implement rules matching cell fragments by expanding cell fragment
