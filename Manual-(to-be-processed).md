@@ -875,6 +875,44 @@ rule A + B => A +Int B
 ```
 Commonly found in definitions, is the semantics of addition. In the left hand side, A and B can have sort `Exp`, but on the right hand side can only be `Int`. The final sorts inferred by default will be `Int`. The default inferred sorts for variables, can be seen by running `kompile` with the `-w all` option.
 
+### Sort inference tricky example
+
+This may not be the greatest for the manual, because it came from a bug.
+Can we just explain how it's supposed to work without explaining the problem instead?
+Supplementing this with an example where a possible parse is correctly rejected because there
+are no variable assignments at all might be good (maybe more closely connected to a discussion of
+parsing ambiguity?).
+
+Here is a particularly tricky example of sort inference, demonstrating one interaction between
+parsing ambiguity and sort ambiguities:
+
+    require "domains.k"
+    module TEST-SYNTAX
+    syntax T ::= "wrap" M [klabel(wrapM)] | "wrap" X [klabel(wrapX)]
+    syntax A
+    syntax B
+    syntax M ::= A | B
+    syntax N ::= A | B | X // make A and B both maximal in the intersection of N and M
+    syntax X
+    syntax KItem ::= label(N,T)
+    endmodule
+    module TEST
+    imports MAP
+    imports TEST-SYNTAX
+    configuration <k>$PGM:K</k>
+    rule X => label(X,wrap X:A)
+    rule X => label(X,wrap X:B)
+    rule X => label(X,wrap X:X)
+    rule X => label(X,wrap X)
+    endmodule
+
+Sort inference fails for the last rule, saying `X` could have any of the three sorts `A`, `B`, and `X`. The previous three lines demonstrate that each of those choices are legal. This requires considering parsing and sorting together because `X` can have sorts `A` or `B` if the text `wrap` is parsed to the label `wrapM` by the first production, and the sort `X` if the text `wrap` is parsed to the label `wrapX` by the second production.
+
+This example came from a bug where we tried to separately infer variable types in each possible parse.
+In the `wrapX` parse, the constraint `X:X` from `wrapX` is tighter than the constraint `X:N` from the first argument of local, leaving `X:X` as the most general sort assignment.
+In the `wrapM` parse, the constraint `X:M` from `wrapM` intersects with `X:N` to leave `X:A` and `X:B` as the two highest legal sorts, with neither more general than the other.
+After dropping that parse for ambiguity, the choice `X:X` was selected as an inferred sort, even though we see both `A` and `B` are legal and neither is generalized by `X:X`.
+
 ## Kompile: Automatic keyword rejection
 
 To make defining languages easier and small for simple definitions, the terminals in productions are automatically rejected from being any lexical production.
