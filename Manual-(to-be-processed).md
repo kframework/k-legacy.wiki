@@ -1430,3 +1430,7 @@ No, this is not doomed to be slow!
 It will be slow only if implemented naively.
 There is no reason to not "parse" primitive values in an input stream using the fastest POSIX or whatever specialized library functions are available on the current platform, and similarly for writing things to cells.
 If one wants to read an expression of sort `Exp` or a program of sort `Pgm`, well, that's a different story, and things can be slower in that case (it depends of the complexity of the grammar; see, for example, our paper on monitoring CFG specifications: http://fsl.cs.illinois.edu/index.php/Efficient_Monitoring_of_Parametric_Context-Free_Patterns).
+
+## Strict Compilation
+
+By default, sort checks are inferred for all variables regardless of whether they are typed with `::` or `:`. This behavior is called "strict compilation", which assists debugging by ensuring that a term which does not type correctly will fail fast. This behavior can be changed with the `--non-strict` option however. When this option is enabled, sort checks occur only for those terms explicitly typed with `:`. This improves the performance in many cases by reducing the number of terms that need to compute their sort information.
