@@ -1476,3 +1476,7 @@ Rules may not match on the contents of an output cell. Anything added to an outp
 ## Strict Compilation
 
 By default, sort checks are inferred for all variables regardless of whether they are typed with `::` or `:`. This behavior is called "strict compilation", which assists debugging by ensuring that a term which does not type correctly will fail fast. This behavior can be changed with the `--non-strict` option however. When this option is enabled, sort checks occur only for those terms explicitly typed with `:`. This improves the performance in many cases by reducing the number of terms that need to compute their sort information.
+
+## --exit-code ##
+
+This flag sets the exit code on the command line to the value matched by the single integer variable in the pattern specified. Exit codes 111, 112, and 113 serve dual purpose and can also refer to errors returned by K.
