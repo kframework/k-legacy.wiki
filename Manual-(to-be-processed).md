@@ -715,6 +715,10 @@ Since there was also someone else confused by this, I think it's a good idea to 
 
 # Kast/Kompile/Krun
 
+## Environment Variables
+
+JVM options for running kast/kompile/krun/etc can be provided by setting the `K_OPTS` environment variable. These options will always be passed after a set of default options. The HotSpot VM allows later options to override earlier options, so this shouldn't be a problem. (If you use another JVM even our default options not be supported. In that you may need to modify `lib/k` or `lib/k.bat`, which set the default options and read the environment variable). 
+
 ## File read/write
 
 If you want to write something to a file at once,  you can go with
