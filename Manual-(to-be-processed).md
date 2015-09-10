@@ -36,6 +36,13 @@ Do you disagree?
 
 **End of note**
 
+**Note from @bmmoore:** Let me propose a design principle that when we are explaining how
+subsorting relationships work out (and in particular what relationships are implicitly added
+between sorts which are lists of related sorts, or pure unions of overlapping subsorts),
+we should at least consider how a straightforward recursive definition of `isSort` predicates
+would apply on terms made of otherwise-unsorted labels. E.g, if `Exps` and `Ints` are lists of the same separator, a simple recursive `isInts` predicate would return true on a list of expressions which
+all happen to be integers, so we should have `Ints < Exps` without requiring any explicit declaration.
+
 ---
 
 The text in this file will eventually be incorporated within the K
