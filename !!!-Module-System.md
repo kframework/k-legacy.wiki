@@ -1,4 +1,4 @@
-This page will eventually explain the K module system.
+This page will eventually explain the K module system and will go into the K manual, so please read carefully and provide feedback.
 The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
 
 * [Abstract Semantics for K Module Composition](http://dx.doi.org/10.1016/j.entcs.2014.05.007)
