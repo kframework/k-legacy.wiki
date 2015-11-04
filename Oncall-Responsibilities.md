@@ -34,4 +34,4 @@ Below are the K developers who rotate the oncall responsibilities.
 
 Each developer above oncall for one week, starting with Saturday and ending with Friday.  When one is done with his or her week, they should modify the line below to list the next developer:
 
-_Currently Oncall (2015/10/31 - 2015/11/6):_ Dwight
+*Currently Oncall (2015/10/31 - 2015/11/6):* Dwight
