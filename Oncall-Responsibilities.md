@@ -17,3 +17,21 @@ Tasks 4 and 5 should probably not be attempted at this point. We may instead cho
 Issues tagged with "question" are questions from our users, and thus require special handling. You should always make sure that unless everything is ready for active work on the task, that you have asked any questions necessary and are waiting for a response. If you need more information before you can resolve the issue, but they have not responded in over a week, feel free to close the issue with a message telling them to reopen it if they can provide the information you need. If they have responded to all the questions you need to ask, then you should work on the task according to its priority. When it is resolved, you should close the issue and ask them to reopen it if there is still some issue.
 
 Issues not tagged with "question" are ones we created ourselves and thus require only to resolve the task as stated in the issue. That said, based on what the issue is about, you may not be immediately familiar with the part of the codebase in question. If this is the case, talk to Dwight about how he thinks you should proceed. The issue is still your responsibility (it's an opportunity to learn more of the codebase), but you are free to get help in understanding the code and what is needed to be done. Note that some issues, ones dealing with the specific parts of the code which are being modified by the KORE refactoring, may not be worth fixing in the old KIL pipeline, unless they are trivial to fix or deal with a part of the code that is not affected by the refactoring. However, such issues should remain open until it can be verified that they are no longer an issue in the new pipeline, and, depending on whether or not the pipeline is ready to be modified for the relevant section, may be your responsibility to fix in the new pipeline.
+
+# Oncall Developer
+
+Below are the K developers who rotate the oncall responsibilities.
+
+1. Dwight Guth (RV)
+2. Brandon Moore (UIUC)
+3. Daejun Park (UIUC)
+4. Edgar Pek (UIUC)
+5. Lucas Pena (UIUC)
+6. Cosmin Radoi (UIUC)
+7. Manasvi Saxena (RV)
+8. Andrei Stefanescu (UIUC)
+9. Shijiao Yuwen (UIUC)
+
+Each developer above oncall for one week, starting with Saturday and ending with Friday.  When one is done with his or her week, they should modify the line below to list the next developer:
+
+_Currently Oncall (2015/10/31 - 2015/11/6):_ Dwight
