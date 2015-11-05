@@ -1,5 +1,5 @@
-** NOTE: This page modifies and extends the [!!! OLD Module System](https://github.com/kframework/k/wiki/!!!-OLD---Module-System) page.
-We plan to delete the old one as soon as we are all in agreement with this new page. **
+**NOTE: This page modifies and extends the [!!! OLD Module System](https://github.com/kframework/k/wiki/!!!-OLD---Module-System) page.
+We plan to delete the old one as soon as we are all in agreement with this new page.**
 
 This page will eventually explain the K module system and will go into the K manual, so please read carefully and provide feedback.
 The theoretical foundations are based on categorical pushouts and colimits, and are explained to some extent in these two papers:
