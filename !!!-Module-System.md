@@ -110,15 +110,15 @@ The module expression `X + Y` can also be used when building the module `P` on t
 The semantics of `P` above is then the *pushout* of the inclusions `Z -> X` and `Z -> Y`.
 Without going into category theory, this pushout can be constructed algorithmically as follows:
 
-* Each symbol (Sort or KLabel) `z` in `Z` will be referred to as `z@Z` (we have not fully agreed on using the `@` notation for this, so this is still open) everywhere in `Z`, `X`, `Y`, and `P`
+* Each symbol (Sort or KLabel) `z` in `Z` will be referred to as `z@Z` everywhere in `Z`, `X`, `Y`, and `P`
 * Each symbol `x` in `X` but not in `Z` will be referred to as `x@X` in both `X` and `P`
 * Each symbol `y` in `Y` but not in `Z` will be referred to as `y@Y` in both `Y` and `P`
 
 As a consequence of the rules above, in case the same symbol `s` happens to be in both `X` and `Y` but not in `Z`, then in `P` we refer to the two as `s@X` and `s@Y`, respectively.
-In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols.
+In other words, all symbols are fully qualified with their defining modules, meaning that symbols introduced in distinct modules will be distinct symbols regardless of whether they have the same name or not.
 Note that K provides no special syntax for "introducing" a symbol in a module.
 One simply uses the symbol in the module and, if the same symbol has not been used in any of the imported modules then the symbol is considered "introduced" by the module.
-This applies to both sorts and operations (or KLabels).
+This applies to both sorts and operations (since each operation is associated a KLabel and each KLabel is a (constant) operation, we take the freedom to identify operations with KLabels).
 Therefore, by design, it is impossible to redefine a symbol `Sym` in a module `M2` that imports a module `M1` which already defines `Sym`; i.e., in this case it is impossible to have both `Sym@M1` and `Sym@M2`.
 Of course, this does not preclude `M2` from defining new productions that refer to sorts or that have KLabels declared in `M1`.
 For example:
