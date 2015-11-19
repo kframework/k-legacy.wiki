@@ -2,18 +2,29 @@ Since we have a new implementation now, based on completely different data struc
 
 This page tries to reference in a structured way all the issues and wiki pages currently on GitHub related to parsing and modularity:
 
-1. Unique labels: [#1839](http://github.com/kframework/k/issues/1839)
+1. Unique labels:  
+[#1839](http://github.com/kframework/k/issues/1839)
 Unrelated productions which had the same klabel, collided in the priority/associativity filter. We decided that we want to specify priorities external of blocks of syntax, by specifying tags or klabels: `syntax priority '_*_ > '_+_`. This ended up simplifying the KORE implementation but leaving out this small detail of having unique labels triggered some recurring bugs.
 
-2. Overloaded productions:
+2. Overloaded productions:  
 [#1827](http://github.com/kframework/k/issues/1827) (examples of issues in Simple)
-[#1772](http://github.com/kframework/k/issues/1772) (.K .Map .List)
-
-[#1705](http://github.com/kframework/k/issues/1705) (calculating automatic list subsorts)
-[#1707](http://github.com/kframework/k/issues/1707) (List overloading, modules - again)
-[#1733](http://github.com/kframework/k/issues/1733) (proposed fix for semantic overloaded operators)
-
+Currently we're stuck porting examples because we haven't figured out a correct way to automatically subsort overloaded lists.  
+[#1772](http://github.com/kframework/k/issues/1772) (.K .Map .List) From #1733, I get that overloaded productions must have the same label, but all the dots in this issue have different klabels.  
+[#1705](http://github.com/kframework/k/issues/1705) (calculating automatic list subsorts) Currently done only for the parsing step. Still the issue persists when getting to the back-end.  
+[#1707](http://github.com/kframework/k/issues/1707) (List overloading, modules - again)   Issue. Close when fixed.  
+[#1733](http://github.com/kframework/k/issues/1733) (proposed fix for semantic overloaded operators) Discussing possible solutions.  
+Problem: we have two lists declarations  
+```
+Exp  ::= Int
+Ints ::= List{Int,","}
+Exps ::= List{Exp,","}
+Exps ::= Ints // needs to be added automatically
+rule isExps(K) => true requires isInts(K) => true // alternative
+```
+and we want to automatically subsort the `Ints` list to `Exps` (second to last line). This is a _lemma_, or a _theorem_, that can be proved from the existing grammar. The problem is that if we add this production in place, the program parser will become ambiguous. The alternative solution would be to generate the predicate instead of the production which will get to the back-end without interfering with the parser. The subsort relation is still needed for sort inference in the rule parser, but that can be generated only for the rule parser.  
+Also, this can be extended to the more general case: `G+G'` where `G'` is a copy of `G` where each nonterminal `Sort` of `G` is replaced by a non-terminal `Sort'` (assume all productions have precisely the same corresponding KLabels). _I'm not very clear on this but it's in the issue._  
+[#1713](http://github.com/kframework/k/issues/1713) Close pull request and add a new/better fix.  
 
 3. Revise sort inference: [#1587](http://github.com/kframework/k/issues/1587) (TODO)
 4. Disambiguation and modularity: [#1647](http://github.com/kframework/k/issues/1647) (TODO)
-5. Module system and module annotations: [!!!-Module-System](https://github.com/kframework/k/wiki/!!!-Module-System)
+5. Module system and module annotations: [!!!-Module-System](https://github.com/kframework/k/wiki/!!!-Module-System) (TODO with Cosmin)
