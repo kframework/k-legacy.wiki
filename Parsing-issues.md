@@ -33,5 +33,6 @@ P1 < P2 iff S <= S' /\ NT <= NT' /\ T == T' /\ kl == kl'
 During disambiguation, the parser may offer the following choice: `amb(t1, t2)` where `t1` parsed with `P1` and `t2` with `P2`. Since I am trying to maximize the inferred sorts and terms all the time, I would eliminate `t1` from the ambiguity since all the results will be included in `t2`. I always had the check `kl == kl'` for good measure, since we don't want to have interference between unrelated productions, but that always conflicted with the dots (`.` from .K, .Map, .List...) since they have different klabels.  
 
 3. Revise sort inference: [#1587](http://github.com/kframework/k/issues/1587) (TODO)
+`<:Sort` needs to specify exactly the sort of the inner term, otherwise we can't disambiguate productions like `.`.
 4. Disambiguation and modularity: [#1647](http://github.com/kframework/k/issues/1647) (TODO)
 5. Module system and module annotations: [!!!-Module-System](https://github.com/kframework/k/wiki/!!!-Module-System) (TODO with Cosmin)
