@@ -32,6 +32,8 @@ P1 < P2 iff S <= S' /\ NT <= NT' /\ T == T' /\ kl == kl'
 ```
 During disambiguation, the parser may offer the following choice: `amb(t1, t2)` where `t1` parsed with `P1` and `t2` with `P2`. Since I am trying to maximize the inferred sorts and terms all the time, I would eliminate `t1` from the ambiguity since all the results will be included in `t2`. I always had the check `kl == kl'` for good measure, since we don't want to have interference between unrelated productions, but that always conflicted with the dots (`.` from .K, .Map, .List...) since they have different klabels.  
 
+Conclusion. After discussing with @dlucanu, we kind of tend to agree that we have to add automatically the inferred production `Exps ::= Ints` directly to the module, but annotate it with something, and exclude it when generating the program parser. We don't want it in the program parser, because it produces unwanted ambiguities, but we want it in the rest of the parsers and in the backend, because it helps with the sort inference.
+
 3. Revise sort inference: [#1587](http://github.com/kframework/k/issues/1587) (TODO)
 `<:Sort` needs to specify exactly the sort of the inner term, otherwise we can't disambiguate productions like `.`.
 4. Disambiguation and modularity: [#1647](http://github.com/kframework/k/issues/1647) (TODO)
