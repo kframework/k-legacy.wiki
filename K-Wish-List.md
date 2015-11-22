@@ -32,4 +32,7 @@ https://github.com/kframework/k/issues/1399
 
 There are many people who prefer to define languages purely syntactically, that is, where each term that appears at any moment during the application of their rules parse correctly according to their defined grammar. For such people, allowing a term of a certain sort on a position where a different sort is expected during rewriting indicates a serious problem, one that they would like to be aware of. 
 
-* Grigore: I therefore propose a strict kompilation mode, where all the inferred sorts for all the variables that appear in all rules are checked at runtime. We may go even further with this, and have a kompiler step which adds these runtime checks to any K definition, based entirely on the declared sorts in the productions corresponding to KLabels.
+* Grigore: I therefore propose a strict kompilation mode, where all the inferred sorts for all the variables that appear in all rules are checked at runtime. We may go even further with this, and have a kompiler step which adds these runtime checks to any K definition, based entirely on the declared sorts in the productions corresponding to 
+
+###Add versioning to kserver #1867
+When kserver is called from kompile or krun, version info should be exchanged as part of the protocol to ensure no inconsistencies between the two. This is useful for devs with multiple versions of K, users who are upgrading between versions of RV-Match, etc. The current latest commit hash can be used as in the version message.
