@@ -1,0 +1,1 @@
+The parsing algorithm used by the new parser is described in [parsing-algorithm.pdf](https://github.com/kframework/k/wiki/parsing-algorithm.pdf)
