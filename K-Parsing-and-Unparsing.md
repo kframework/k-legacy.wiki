@@ -2,9 +2,9 @@
 
 Parsers and unparsers translate between concrete and abstract syntax. The concrete syntax used to represent expressions is usually ambiguous; ambiguities are resolved using operator precedence and parentheses. Internal representations are unambiguous but not suitable as concrete syntax.
 
-The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x +􏰑 y with z, we cannot simply walk the tree and emit the concrete representation x +􏰑 y 􏰃* z; we must emit (􏰌x +􏰑 y􏰂) *􏰃 z instead.
+The parsing problem is to translate from concrete syntax to internal representation. The unparsing problem is to take an internal representation and to produce a concrete syntax that, when parsed, reproduces the original internal representation. That is, an unparser is correct only if it is a right inverse of its parser (parse (unparse e) = e). For example, if our internal representation is a tree representing the product of x + y with z, we cannot simply walk the tree and emit the concrete representation x + y * z; we must emit (x + y) * z instead.
 
-The unparsing problem does not have a unique solution; in general, there are many possible concrete syntaxes that, when parsed, reproduce the original internal representation. For example, we could choose a concrete syntax that parenthesizes every expression, as in 􏰌􏰌􏰌one version of our pretty printer. But this is unidiomatic and unreadable, we want to produce results without extra parentheses. Of course, it is very challenging to get a perfect unparser that omits every unnecessary parentheses, instead we can come up with a product that comes with tolerable amount of extra parentheses.
+The unparsing problem does not have a unique solution; in general, there are many possible concrete syntaxes that, when parsed, reproduce the original internal representation. For example, we could choose a concrete syntax that parenthesizes every expression, as in one version of our pretty printer. But this is unidiomatic and unreadable, we want to produce results without extra parentheses. Of course, it is very challenging to get a perfect unparser that omits every unnecessary parentheses, instead we can come up with a product that comes with tolerable amount of extra parentheses.
 ***
 
 # Computational Complexity (by Brandon)
@@ -143,14 +143,14 @@ The unparsing method uses information about precedence, associativity, and “fi
 We do not want parentheses when: either the inner operator has higher precedence than the outer, or they have the same precedence and associativity and the associativity is to the left (right) if the inner is a left (right) child of the outer. 
 ### Second Version: General, including prefix and postfix operators, as well as non-associative infix operators of arbitrary arity
 
-􏰊If the inner operator has higher precedence, parentheses are not needed.
+If the inner operator has higher precedence, parentheses are not needed.
 
-􏰊If a postfix operator appears to the left of an infix operator, it always applies to the preceding expression, and parentheses are not needed. Similarly when a prefix operator appears to the right
+If a postfix operator appears to the left of an infix operator, it always applies to the preceding expression, and parentheses are not needed. Similarly when a prefix operator appears to the right
 of an infix operator.
 
-􏰊In case of left child, if 􏰆left child has lower precedence than predecessor􏰆, then parentheses are needed, but if the two have the same precedence, then parentheses can be avoided, provided both are left-associative.A similar argument applies to the case of right child when both operators are right-associative.
+In case of left child, if left child has lower precedence than predecessor, then parentheses are needed, but if the two have the same precedence, then parentheses can be avoided, provided both are left-associative.A similar argument applies to the case of right child when both operators are right-associative.
 
-􏰊Finally, in case of only child of a unary prefix or postfix operator, if the precedence of 􏰆child􏰚 is not greater than the precedence of predecessor􏰆, then parentheses can be avoided if and only if both operators have the same fixity, i.e., both are prefix operators or both are postfix operators. 
+Finally, in case of only child of a unary prefix or postfix operator, if the precedence of child is not greater than the precedence of predecessor, then parentheses can be avoided if and only if both operators have the same fixity, i.e., both are prefix operators or both are postfix operators. 
 
 ***
 # Usage of Unparser
