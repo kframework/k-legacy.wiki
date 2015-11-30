@@ -4,7 +4,7 @@
 2. If you know the right person to review your pull request, ask them directly by "@" mentioning them. There should be one main reviewer (who will be responsible for merging the pull request) but you can ask for an opinion from multiple people.
 3. Add the [ready-for-review](https://github.com/kframework/k/labels/ready-for-review) tag. 
 4. Wait for the review. If the person doesn't make a complete review (marked by the [reviewed](https://github.com/kframework/k/labels/reviewed) tag) within two days, feel free to ask someone else.
-5. Once you have addressed, either through code or comments, the raised issues, re-add the [ready-for-review](https://github.com/kframework/k/labels/ready-for-review) tag (go to step.
+5. Once you have addressed, either through code or comments, the raised issues, re-add the [ready-for-review](https://github.com/kframework/k/labels/ready-for-review) tag (go to step 3).
 6. Do not merge the pull request yourself. The reviewer will do it for you when they are content with the changes.
 
 ## Reviewing
