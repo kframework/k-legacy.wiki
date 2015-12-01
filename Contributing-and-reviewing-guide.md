@@ -1,6 +1,6 @@
 ## Contributing
 
-1. Create a new branch containing the changes you want to merge. If you do have commit rights to the main K repository, please use it instead of your own fork. This allows others to help with fixes to your code instead of merely pointing them out.
+1. Create a new branch containing the changes you want to merge. If you do have commit rights to the main K repository, you may use it instead of your own fork. This allows others to help with fixes to your code instead of merely pointing them out.
 2. If you know the right person to review your pull request, assign them to the PR. There should be one main reviewer (who will be responsible for merging the pull request) but you can ask for an opinion from multiple people.
 3. Add the [ready-for-review](https://github.com/kframework/k/labels/ready-for-review) tag. 
 4. Wait for the review. If the person doesn't make a complete review (marked by the [reviewed](https://github.com/kframework/k/labels/reviewed) tag) within two days, feel free to ask someone else.
