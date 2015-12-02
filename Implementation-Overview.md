@@ -1,1 +1,1 @@
-This page will eventually describe, at a high level, the structure of the K framework implementation. For now, [this is a high-level figure, with a particular focus on the front-end](https://github.com/kframework/k/wiki/files/implementation-overview.pdf).
+This page will eventually describe, at a high level, the structure of the K framework implementation. For now, [this is a high-level diagram, with a particular focus on the front-end](https://github.com/kframework/k/wiki/files/implementation-overview.pdf).
