@@ -1,6 +1,4 @@
 
-# Contributing and Reviewing Steps
-
 ## Contributing
 
 1. Create a new branch containing the changes you want to merge. If you do have commit rights to the main K repository, you may use it instead of your own fork. This allows others to help with fixes to your code instead of merely pointing them out.
