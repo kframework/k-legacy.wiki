@@ -16,9 +16,7 @@ Below are the K developers who rotate the oncall responsibilities:
 
 Each developer above is oncall for one week, starting with Saturday and ending with Friday.  When one is done with his or her week, they should modify the line below to list the next developer:
 
-**Currently Oncall (2015/12/5 - 2015/12/11):** Daejun (on behalf of Cosmin)
-
-**Next Oncall (2015/12/12 - 2015/12/18):** Manasvi
+**Currently Oncall (2015/12/12 - 2015/12/18):** Manasvi
 
 # Responsibilities
 
