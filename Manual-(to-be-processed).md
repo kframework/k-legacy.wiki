@@ -54,6 +54,8 @@ reference manual.
 
 <math> \Sigma </math>
 
+<math>\Pi_2^0</math>
+
 # KTest
 
 The text in this file will eventually be incorporated within the K
