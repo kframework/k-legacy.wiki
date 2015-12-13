@@ -50,6 +50,10 @@ reference manual.
 
 ----
 
+# Rewriting Modulo Structure
+
+<math> \Sigma </math>
+
 # KTest
 
 The text in this file will eventually be incorporated within the K
