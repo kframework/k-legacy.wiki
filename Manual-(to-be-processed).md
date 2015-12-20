@@ -56,6 +56,17 @@ reference manual.
 
 <math>\Pi_2^0</math>
 
+# Functional Notation in Productions
+
+Inspired from the SDF, the following notation is allowed in K:
+
+    syntax Sort ::= name(Sort1,Sort2,...,Sortn)  [attributes]
+
+Here we assume that `attributes` does not include any `klabel` attribute.
+The above notation, which we refer to as *functional notation*, is completely equivalent to the following:
+
+    syntax Sort ::= "name" "(" Sort1 "," Sort2 "," ... "," Sortn ")"   [attributes, klabel(name)]
+
 # KTest
 
 The text in this file will eventually be incorporated within the K
