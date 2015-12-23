@@ -67,6 +67,18 @@ The above notation, which we refer to as *functional notation*, is completely eq
 
     syntax Sort ::= "name" "(" Sort1 "," Sort2 "," ... "," Sortn ")"   [attributes, klabel(name)]
 
+# Module Naming Conventions
+
+See issue #1933 (https://github.com/kframework/k/issues/1933) for the new module conventions.
+Basically, each user-defined module M will have an automatically generated M-PARSING module
+which will be used for parsing ground terms over the syntax of M.
+Then users can manually add their stuff to M-PARSING, which will therefore be added to the
+syntax used for parsing.
+For example, M can be the syntax of a PL, except for the actual identifier tokens.0
+Then the user can add the identifier tokens to M-PARSING manually.
+This way, those tokens will be used when parsing programs, but they will not be included
+in the semantics, this way avoiding conflicts between them and K variables.
+
 # KTest
 
 The text in this file will eventually be incorporated within the K
