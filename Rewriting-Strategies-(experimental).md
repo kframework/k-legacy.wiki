@@ -1,4 +1,5 @@
 
+NOTE: this guide is outdated
 
 ### Introduction
 
