@@ -1,6 +1,12 @@
 ## literature review
 
 ### Compiler Testing
+
+[An Automatic Generator for Compiler Testing](http://dl.acm.org/citation.cfm?id=1313649)
+Bazzichi, F. & Spadafora, I. (1982), 'An Automatic Generator for Compiler Testing', Institute of Electrical and Electronics Engineers. Transactions on Software Engineering SE--8 (4) , 343--353 .
+
+Tests generator automatically generate compatible programs to test compilers, the generator is driven by a tabular description of the source language.
+
 [Testing syntax and semantic coverage of Java language compilers](http://www.isc.ku.edu.kw/drjehad/testing%20compilers.pdf)
 Boujarwah, A. S.; Saleh, K. & Al-Dallal, J. (1999), 'Testing Syntax and Semantic Coverage of Java Language Compilers.', Information & Software Technology 41 (1) , 15-28 .
 
