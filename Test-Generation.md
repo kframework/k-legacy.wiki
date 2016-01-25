@@ -20,6 +20,13 @@ Algorithm and tool to automate the generation of test cases to check the languag
 Palka, M. H.; Claessen, K.; Russo, A. & Hughes, J. (2011), Testing an optimising compiler by generating random lambda terms., in Antonia Bertolino; Howard Foster & J. Jenny Li, ed., 'AST' , ACM, , pp. 91-97 .
 
 This paper considers random testing of a compiler, using randomly generated programs as inputs, and comparing their behaviour with and without optimisation. 
+
+[Compiler Validation via Equivalence Modulo Inputs](http://vuminhle.com/pdf/pldi14-emi.pdf)
+Le, V.; Afshari, M. & Su, Z. (2014), Compiler validation via equivalence modulo inputs., in Michael F. P. O'Boyle & Keshav Pingali, ed., 'PLDI' , ACM, , pp. 25 .
+
+Exploit the close interplay between (1) dynamically
+executing a program on some test inputs and (2) statically compiling
+the program to work on all possible inputs
 ### Program Synthesis
 [Dimensions in program synthesis](http://research.microsoft.com/en-us/um/people/sumitg/pubs/ppdp10-synthesis.pdf)
 Gulwani, S. (2010), Dimensions in program synthesis., in Temur Kutsia; Wolfgang Schreiner & Maribel Fernández, ed., 'PPDP' , ACM, , pp. 13-24 .
@@ -27,8 +34,9 @@ Gulwani, S. (2010), Dimensions in program synthesis., in Temur Kutsia; Wolfgang 
 Three key dimensions in program synthesis:
 expression of user intent, space of programs over which to search,
 and the search technique.
-### Other
-[Compositional Dynamic Test Generation](http://research.microsoft.com/en-us/um/people/pg/public_psfiles/popl2007.pdf)
-Godefroid, P. (2007), Compositional Dynamic Test Generation, in '#POPL07#' . 
 
-Apply the summary technique from interprocedural static analysis to make DART scale.
+### Other
+[Reducing the Cost of Grammar-Based Testing Using Pattern Coverage](http://homepages.cwi.nl/~jurgenv/papers/ICTSS2015.pdf)
+Hentz, C.; Vinju, J. J. & Moreira, A. M. (2015), Reducing the Cost of Grammar-Based Testing Using Pattern Coverage., in Khaled El-Fakih; Gerassimos D. Barlas & Nina Yevtushenko, ed., 'ICTSS' , Springer, , pp. 71-85 .
+
+Extract information from the patterns in the code of meta programs to guide the sentence generation process.
