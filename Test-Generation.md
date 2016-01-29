@@ -1,6 +1,11 @@
 ## literature review
 
 ### Compiler Testing
+[The automated generation of test cases for compilers](http://onlinelibrary.wiley.com/doi/10.1002/stvr.4370040204/pdf)
+Burgess, C.J., 1994. The automated generation of test cases for compilers. Software Testing, Verification and Reliability Softw. Test. Verif. Reliab., 4(2), 81–99.
+
+Survey automatic test case generation for compilers, may want to read this first.
+
 [Compiler test case generation methods: a survey and assessment](http://www.sciencedirect.com/science/article/pii/S0950584997000177)
 Boujarwah, A. S. & Saleh, K. (1997), 'Compiler test case generation methods: a survey and assessment.', Information & Software Technology 39 (9) , 617-625 .
 
