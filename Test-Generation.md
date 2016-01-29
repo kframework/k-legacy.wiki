@@ -37,6 +37,10 @@ Le, V.; Afshari, M. & Su, Z. (2014), Compiler validation via equivalence modulo 
 Exploit the close interplay between (1) dynamically
 executing a program on some test inputs and (2) statically compiling
 the program to work on all possible inputs
+### Narrowing 
+
+[Maude manual on Narrowing](http://maude.cs.uiuc.edu/maude2-manual/html/maude-manualch16.html)
+
 ### Program Synthesis
 [Dimensions in program synthesis](http://research.microsoft.com/en-us/um/people/sumitg/pubs/ppdp10-synthesis.pdf)
 Gulwani, S. (2010), Dimensions in program synthesis., in Temur Kutsia; Wolfgang Schreiner & Maribel Fernández, ed., 'PPDP' , ACM, , pp. 13-24 .
