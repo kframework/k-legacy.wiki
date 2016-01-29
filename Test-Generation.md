@@ -2,7 +2,7 @@
 
 ### Compiler Testing
 [The automated generation of test cases for compilers](http://onlinelibrary.wiley.com/doi/10.1002/stvr.4370040204/pdf)
-Burgess, C.J., 1994. The automated generation of test cases for compilers. Software Testing, Verification and Reliability Softw. Test. Verif. Reliab., 4(2), 81–99.
+Burgess, C. J. (1994), 'The Automated Generation of Test Cases for Compilers.', Softw. Test., Verif. Reliab. 4 (2) , 81-99 .
 
 Survey automatic test case generation for compilers, may want to read this first.
 
@@ -10,6 +10,11 @@ Survey automatic test case generation for compilers, may want to read this first
 Boujarwah, A. S. & Saleh, K. (1997), 'Compiler test case generation methods: a survey and assessment.', Information & Software Technology 39 (9) , 617-625 .
 
 Survey to assess and compare various compiler testing techniques, may want to read this first.
+
+[Automatic generation of test cases](http://dl.acm.org/citation.cfm?id=1663480)
+Hanford, K. V. (1970), 'Automatic Generation of Test Cases.', IBM Systems Journal 9 (4) , 242-257 .
+
+"syntax machine": a program for automatically generating syntactically correct programs (test cases) for checking compiler front ends.
 
 [An Automatic Generator for Compiler Testing](http://dl.acm.org/citation.cfm?id=1313649)
 Bazzichi, F. & Spadafora, I. (1982), 'An Automatic Generator for Compiler Testing', Institute of Electrical and Electronics Engineers. Transactions on Software Engineering SE--8 (4) , 343--353 .
