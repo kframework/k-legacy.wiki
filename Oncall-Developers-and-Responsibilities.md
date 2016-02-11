@@ -16,7 +16,7 @@ Below are the K developers who rotate the oncall responsibilities:
 
 Each developer above is oncall for one week, starting with Saturday and ending with Friday.  When one is done with his or her week, they should modify the line below to list the next developer, and should also send a message to the k-list stating who is the next oncall person, together with a link to this wiki page, as a reminder for the responsibilities:
 
-**Currently Oncall (2016/1/23 - 2016/1/29):** Edgar Pek
+**Currently Oncall (2016/2/6 - 2016/2/12):** Cosmin Radoi
 
 # Responsibilities
 
