@@ -9,7 +9,7 @@ Below are the K developers who rotate the oncall responsibilities:
 3. Daejun Park (UIUC)
 4. Edgar Pek (UIUC)
 5. Lucas Pena (UIUC)
-6. Cosmin Radoi (UIUC; lead student developer)
+6. Cosmin Radoi (UIUC)
 7. Manasvi Saxena (RV)
 8. Andrei Stefanescu (UIUC)
 9. Shijiao Yuwen (UIUC)
