@@ -1,11 +1,8 @@
 # Current Status
-K currently has a textual debugger which works with the Java backend. The debugger also works with the maude backend. However, currently development focuses on the Java backend. 
+K currently has a textual debugger which works with all backends that implement the K Rewriter Interface. 
 
 ## Using the Debugger
-
-The debugger is intended to be used as a tool for analyzing your program's behavior, and finding faults within the semantics. 
-
-### Starting the debugger. 
+The debugger is intended to be used as a tool for analyzing your program's behavior.
 
 The debugger works with krun. To use it call KRun with the --debugger flag. 
 
@@ -25,78 +22,38 @@ Take one or more steps, i.e., continue the execution for a pre specified number 
 
 Example
 ```
-step -s 10
+step 10
 ```
 Continues the execution for 10 steps. 
 
-You can also just type step, which corresponds to `step -s 1`.
+You can also just type step, which corresponds to `step 1`.
+
+#### Back Step
+
+To step back in the execution, use `back-step` or simply `b`. 
 
 #### Resume 
 
-To Continue the execution from the current state, use `resume`.
+To Continue the execution from the current state, use `resume` or `r`.
 
-#### show-graph
+#### Peek
+To view the current confiugation, use `peek` or `p`.  
 
-Allows for viewing the state of the current graph. The nodes are represented by their ids, and the transitions are represented as edges between those nodes. A sample invocation will result in something like:
+#### Show 
+To match a pattern on the current configuration, use the `show <pattern>` command. If the match is successful, the set of substitutions is displayed. 
 
-```
-Command > show-graph
+#### Watches
+A watch in the K debugger is a pattern that is matched on the current configuration every time an action is performed. In order to specify a watch, use `watch [pattern]`. If the `pattern` argument is not specified, the debugger displays a list of all active watches. 
 
-The search graph is:
+#### Remwatch
+In order to remove a watch, use the `xwatch <Watch-Id>` or `remwatch <Watch-Id>` command. 
 
-Vertices:
-
-Node 0:
-// Details of State
-Node 2:
-// Details of State
-Node 3:
-// Details of State
-Edges:
- [Node 0 Rule at File: <Location of rule in file>, Node 2]
- [Node 2 Rule at File: <Location of rule in file>, Node 3] 
-```
-#### show-state
-
-View a node in the execution graph. 
-
-Sample invocation:
-```
-show-state -s <node_id>
-```
-#### show-transition
-
-Explore a particular transition in the execution graph. 
-
-Sample invocation:
-```
-show-transtion -s <Node_id> <Node_id>
-```
-will result in something like:
-
-```
-Unparsed Node
-=>
-Unparsed Node
-
-Rule at Source File: <Rule location in File>
-
-Unparsed Rule
-```
-Both show-state and show-transition work best when used with show-graph. Both commands allow for greater analysis of a particular state or transition. 
-
-#### select
-
-Select a state from all available states. 
-
-Sample invocation:
-```
-select -s <node_id>
-```
+#### Setting Checkpoint Intervals
+In order to change the interval at which the debugger records checkpoint-configurations, use the `ch <interval>` command, where interval is the desired checkpoint interval. For programs with large configurations, changing the checkpoint interval can have a significant impact on performance.
 
 
 
-## KORE Based Debugger, and future improvements.
+### Roadmap used in the development of the KORE based debugger
 
 The debugger is expected to be more than a concrete configuration stepper, and will eventually be an interactive program verifier. (Prof. Rosu's [slides](files/debugger/2015-01-01-K-Debugging.pptx) describing the debugger's intended functionality)
 
