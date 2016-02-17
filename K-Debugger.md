@@ -63,11 +63,11 @@ The design of the debugger infrastructure is based on the concept of having well
 
 ### Rewrite Engine API
 
-This is the API by which the K framework tools make use of the rewrite engine provided by a backend.  We want this API to be minimal *and* efficient.  For example, an interface providing only a one-step rewrite relation is minimal but not efficient.
+This is the API by which the K framework tools make use of the rewrite engine provided by a backend.  We want this API to be minimal *and* efficient.  For example, an interface providing only a one-step rewrite relation is minimal but not efficient. K now has a relatively stable and efficient rewriter interface.
 
 ### Debugger API
 
-This is the API by which various debugger instances can access the state of the debugger.
+This is the API by which various debugger instances can access the state of the debugger. The API also allows other tools to communicate with the debugger. The KORE based debugger now has a stable API. 
 
 #### Intended Functionality
 
@@ -83,7 +83,7 @@ This is the API by which various debugger instances can access the state of the 
 
 * Taking multiple steps, and a different branch of the execution tree will be supported. For example, in the graphical executor, a double array can be used to indicate multiple steps. Options can include clicking (in the graphical frontend) the double array to view previous states, rules e.t.c.
 
-* KORE date strucutures will be used to store backend specific date as "blackboxes", for efficiency purposes.
+* KORE date strucutures will be used to store backend specific data as "blackboxes", for efficiency purposes.
 
 * Incrementally transforming the backend data (blackbox) into KAST, node by node. In a given configuration, instead of Converting the entire configuration, the conversion should be done one element at a time, depending on the user input. Currently, the entire configuration is processed at the same time, but we ultimately want only relevant parts to be processed.
 
