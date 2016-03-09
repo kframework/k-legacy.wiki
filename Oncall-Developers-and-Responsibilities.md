@@ -3,8 +3,8 @@ To ensure user issues are addressed in a timely manner, K's main developers offe
 At any time, one of the main K developers is on call. The responsibility of the on-call developer is to monitor the K's various user interaction channels and respond quickly to any and all user questions and issues. 
 
 When a user sends a message on one of the channels, when you are the on-call developer, make sure to:
- 1. React quickly. If you already know how to respond to the question or fix the issue quickly, simply do that. Otherwise, let the user know that we have acknowledged the problem and that we are looking into it. Ideally, you should reply in some way to any issue within an hour or two - worst case, within 12 hours.
- 2. Follow through. If the problem is more involved, and after you notify the user that we are looking into it, either solve the problem or talk to someone in the team who knows more. If the problem cannot be resolved on the spot, add an issue (if one is not already there) tagged "question" to the github repository.  Regardless of the outcome, keep the user informed of our progress and decisions (including, if necessary, by letting them know that we cannot fix the problem at this time but we have added the github issue to track it).
+ 1. *React quickly.* If you already know how to respond to the question or fix the issue quickly, simply do that. Otherwise, let the user know that we have acknowledged the problem and that we are looking into it. Ideally, you should reply in some way to any issue within an hour or two - worst case, within 12 hours.
+ 2. *Follow through.* If the problem is more involved, and after you notify the user that we are looking into it, either solve the problem or talk to someone in the team who knows more. If the problem cannot be resolved on the spot, add an issue (if one is not already there) tagged "question" to the github repository.  Regardless of the outcome, keep the user informed of our progress and decisions (including, if necessary, by letting them know that we cannot fix the problem at this time but we have added the github issue to track it).
 
 The current user interaction channels are:
  - k-user mailing list (you could also monitor k-list)
@@ -56,7 +56,9 @@ Below are the K developers who rotate the on-call responsibilities:
  - Daejun Park
  - Cosmin Radoi
  - Andrei Stefanescu
- 
+
+Even if you are not in the list above, you are still very welcome to contribute to K by doing on-call service. Pick an empty slot in the schedule, and let us know.
+
 ### Resolving Issues
 
 Issues tagged with "question" are questions from our users, and thus require special handling. You should always make sure that unless everything is ready for active work on the task, that you have asked any questions necessary and are waiting for a response. If you need more information before you can resolve the issue, but they have not responded in over a week, feel free to close the issue with a message telling them to reopen it if they can provide the information you need. If they have responded to all the questions you need to ask, then you should work on the task according to its priority. When it is resolved, you should close the issue and ask them to reopen it if there is still some issue.
