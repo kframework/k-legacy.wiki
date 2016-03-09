@@ -9,7 +9,7 @@ When a user sends a message on one of the channels, when you are the on-call dev
 The current user interaction channels are:
  - k-user mailing list (you could also monitor k-list)
  - github repository (both issues and pull requests) -- make sure you activate all notifications for the weeks you are on call
- - gitter chat (https://gitter.im/kframework/k) -- make sure to activate notifications; gitter also has mobile apps
+ - gitter chat (https://gitter.im/kframework/k) -- be online as much as possible (gitter also has mobile apps) and make sure to activate notifications
 
 At the end of your on-call period, please email the next person on-call to remind them that they are next, and inform them of any pending issues or user interactions.
 
@@ -61,6 +61,6 @@ Even if you are not in the list above, you are still very welcome to contribute 
 
 ### Resolving Issues
 
-Issues tagged with "question" are questions from our users, and thus require special handling. You should always make sure that unless everything is ready for active work on the task, that you have asked any questions necessary and are waiting for a response. If you need more information before you can resolve the issue, but they have not responded in over a week, feel free to close the issue with a message telling them to reopen it if they can provide the information you need. If they have responded to all the questions you need to ask, then you should work on the task according to its priority. When it is resolved, you should close the issue and ask them to reopen it if there is still some issue.
+Issues tagged with "question" are questions from our users, and thus require special handling. You should always make sure that unless everything is ready for active work on the task, that you have asked any questions necessary and are waiting for a response. If you need more information before you can resolve the issue, but they have not responded in over a week, feel free to close the issue with a message telling them to reopen it if they can provide the information you need. If they have responded to all the questions you need to ask, then you should work on the task according to its priority. When it is resolved, you should close the issue and ask them to reopen it if there is still some issue. 
 
-Issues not tagged with "question" are ones we created ourselves and thus require only to resolve the task as stated in the issue. That said, based on what the issue is about, you may not be immediately familiar with the part of the codebase in question. If this is the case, talk to someone else in the team (e.g., Cosmin) about how they think you should proceed. The issue is still your responsibility (it's an opportunity to learn more of the codebase), but you are free to get help in understanding the code and what is needed to be done. 
+Based on what the issue is about, you may not be immediately familiar with the part of the codebase in question. If this is the case, talk to someone else in the team (e.g., Cosmin) about how they think you should proceed. The issue is still your responsibility (it's an opportunity to learn more of the codebase), but you are free to get help in understanding the code and what is needed to be done. 
