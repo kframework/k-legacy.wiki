@@ -7,9 +7,9 @@ When a user sends a message on one of the channels, when you are the on-call dev
  2. **Follow through.** If the problem is more involved, and after you notify the user that we are looking into it, either solve the problem or talk to someone in the team who knows more. If the problem cannot be resolved on the spot, add an issue (if one is not already there) tagged "question" to the github repository.  Regardless of the outcome, keep the user informed of our progress and decisions (including, if necessary, by letting them know that we cannot fix the problem at this time but we have added the github issue to track it).
 
 The current user interaction channels are:
- - k-user mailing list (you could also monitor k-list)
- - github repository (both issues and pull requests) -- make sure you activate all notifications for the weeks you are on call
- - gitter chat (https://gitter.im/kframework/k) -- be online as much as possible (gitter also has mobile apps) and make sure to activate notifications
+ - **k-user** mailing list (you could also monitor k-list)
+ - **github** repository (both issues and pull requests) -- make sure you activate all notifications for the weeks you are on call
+ - **gitter** chat (https://gitter.im/kframework/k) -- be online as much as possible (gitter also has mobile apps) and make sure to activate notifications
 
 At the end of your on-call period, please email the next person on-call to remind them that they are next, and inform them of any pending issues or user interactions.
 
