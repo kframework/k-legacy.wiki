@@ -2,7 +2,7 @@ To ensure user issues are addressed in a timely manner, K's main developers offe
 
 At any time, one of the main K developers is on call. The responsibility of the on-call developer is to monitor the K's various user interaction channels and respond quickly to any and all user questions and issues. 
 
-When a user sends a message on one of the channels, when you are the on-call developer, make sure to:
+When a user sends a message on one of the channels, if you are the on-call developer, make sure to:
  1. **React quickly.** If you already know how to respond to the question or fix the issue quickly, simply do that. Otherwise, let the user know that we have acknowledged the problem and that we are looking into it. Ideally, you should reply in some way to any issue within an hour or two - worst case, within 12 hours.
  2. **Follow through.** If the problem is more involved, and after you notify the user that we are looking into it, either solve the problem or talk to someone in the team who knows more. If the problem cannot be resolved on the spot, add an issue (if one is not already there) tagged "question" to the github repository.  Regardless of the outcome, keep the user informed of our progress and decisions (including, if necessary, by letting them know that we cannot fix the problem at this time but we have added the github issue to track it).
 
