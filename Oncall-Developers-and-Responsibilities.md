@@ -17,35 +17,35 @@ At the end of your on-call period, please email the next person on-call to remin
 
 Each of us can pick the weeks we are on call. We need to make sure all weeks are covered.
 
-| week           | on call         |
-|----------------|-----------------|
-| March 7        | Daejun Park     |
-| March 14       | Cosmin Radoi    |
-| March 21       | Shijiao Yuwen   |
-| March 28       |                 |
-| April 4        |                 |
-| April 11       |                 |
-| April 18       |                 |
-| April 25       |                 |
-| May 2          |                 |
-| May 9          |                 |
-| May 16         |                 |
-| May 23         |                 |
-| May 10         |                 |
-| June 6         |                 |
-| June 13        |                 |
-| June 13        |                 |
-| June 20        |                 |
-| June 27        |                 |
-| July 4         |                 |
-| July 11        |                 |
-| July 18        |                 |
-| July 25        |                 |
-| August 1       |                 |
-| August 8       |                 |
-| August 15      |                 |
-| August 22      |                 |
-| August 29      |                 |
+| week           | on call           |
+|----------------|-------------------|
+| March 7        | Daejun Park       |
+| March 14       | Cosmin Radoi      |
+| March 21       | Shijiao Yuwen     |
+| March 28       | Andrei Stefanescu |
+| April 4        |                   |
+| April 11       |                   |
+| April 18       |                   |
+| April 25       |                   |
+| May 2          |                   |
+| May 9          |                   |
+| May 16         |                   |
+| May 23         |                   |
+| May 10         |                   |
+| June 6         |                   |
+| June 13        |                   |
+| June 13        |                   |
+| June 20        |                   |
+| June 27        |                   |
+| July 4         |                   |
+| July 11        |                   |
+| July 18        |                   |
+| July 25        |                   |
+| August 1       |                   |
+| August 8       |                   |
+| August 15      |                   |
+| August 22      |                   |
+| August 29      |                   |
 
 ### Oncall Developers
 
