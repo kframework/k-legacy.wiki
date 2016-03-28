@@ -23,8 +23,8 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | March 14       | Cosmin Radoi      |
 | March 21       | Shijiao Yuwen     |
 | March 28       | Cosmin Radoi      |
-| April 4        | Andrei Stefanescu |
-| April 11       |                   |
+| April 4        |                   |
+| April 11       | Andrei Stefanescu |
 | April 18       |                   |
 | April 25       |                   |
 | May 2          |                   |
