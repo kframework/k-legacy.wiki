@@ -1,6 +1,6 @@
 ## literature review
 
-### Compiler Testing
+### Compiler Testing (syntax based)
 [The automated generation of test cases for compilers](http://onlinelibrary.wiley.com/doi/10.1002/stvr.4370040204/pdf)
 Burgess, C. J. (1994), 'The Automated Generation of Test Cases for Compilers.', Softw. Test., Verif. Reliab. 4 (2) , 81-99 .
 
@@ -37,9 +37,22 @@ Le, V.; Afshari, M. & Su, Z. (2014), Compiler validation via equivalence modulo 
 Exploit the close interplay between (1) dynamically
 executing a program on some test inputs and (2) statically compiling
 the program to work on all possible inputs
-### Narrowing 
+### Narrowing based test case generation
 
 [Maude manual on Narrowing](http://maude.cs.uiuc.edu/maude2-manual/html/maude-manualch16.html)
+
+needed narrowing http://dl.acm.org/citation.cfm?id=347484&CFID=765624448&CFTOKEN=91239942
+
+Haskell http://dl.acm.org/citation.cfm?id=2001465&CFID=765624448&CFTOKEN=91239942
+
+Maude http://maude.sip.ucm.es/testing/wrla12.pdf http://maude.sip.ucm.es/~adrian/files/testICTAC12.pdf
+
+Glass-box http://www-ps.informatik.uni-kiel.de/~sebf/data/pub/ppdp07.pdf
+
+Learning-based http://kth.diva-portal.org/smash/get/diva2:442577/FULLTEXT01.pdf
+
+Isabelle (comparison, not using narrowing) http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.229.1307&rep=rep1&type=pdf 
+
 
 ### Program Synthesis
 [Dimensions in program synthesis](http://research.microsoft.com/en-us/um/people/sumitg/pubs/ppdp10-synthesis.pdf)
