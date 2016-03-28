@@ -41,18 +41,27 @@ the program to work on all possible inputs
 
 [Maude manual on Narrowing](http://maude.cs.uiuc.edu/maude2-manual/html/maude-manualch16.html)
 
+Maude http://maude.sip.ucm.es/testing/wrla12.pdf http://maude.sip.ucm.es/~adrian/files/testICTAC12.pdf
+Generate test cases for programs written in programming languages specified in Maude.
+The test cases can be generated in two ways: computing a set of test
+cases using all the instructions required by a given coverage criterion or trying to
+disprove a property over the program
+
 needed narrowing http://dl.acm.org/citation.cfm?id=347484&CFID=765624448&CFTOKEN=91239942
+Due to the inefficiency of simple narrowing, many refined narrowing strategies have been proposed in the last decade. This paper presents a new narrowing strategy that extends the Huet and Lévy notion of a needed reduction step. 
 
 Haskell http://dl.acm.org/citation.cfm?id=2001465&CFID=765624448&CFTOKEN=91239942
-
-Maude http://maude.sip.ucm.es/testing/wrla12.pdf http://maude.sip.ucm.es/~adrian/files/testICTAC12.pdf
+four main features to increase test coverage: (1) automatically inferring the constructors and functions needed to generate test data; (2) using needed narrowing to take advantage of Haskell's lazy evaluation semantics; (3) inspecting elements inside returned data structures through the use of case statements, and (4) efficiently handling polymorphism by lazily instantiating all possible instances.
 
 Glass-box http://www-ps.informatik.uni-kiel.de/~sebf/data/pub/ppdp07.pdf
+employ the narrowing-based execution mechanism of the functional logic programming language Curry in order to automatically generate a system of test cases for glass-box testing of Curry programs
 
 Learning-based http://kth.diva-portal.org/smash/get/diva2:442577/FULLTEXT01.pdf
+Combining CGE learning         with         a        narrowing
+model            checker            we            obtain            a            new            and            general            architecture            for            learning-based          testing          of          reactive          systems.      
 
-Isabelle (comparison, not using narrowing) http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.229.1307&rep=rep1&type=pdf 
-
+Isabelle (read comparison, not using narrowing) http://link.springer.com/chapter/10.1007%2F978-3-642-28717-6_14
+The smart generators are constructed by a compiler that reformulates the preconditions as logic programs and analyzes them with an enriched mode inference. 
 
 ### Program Synthesis
 [Dimensions in program synthesis](http://research.microsoft.com/en-us/um/people/sumitg/pubs/ppdp10-synthesis.pdf)
