@@ -26,7 +26,7 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | April 4        | Daejun Park       |
 | April 11       | Andrei Stefanescu |
 | April 18       |                   |
-| April 25       |                   |
+| April 25       | Daejun Park       |
 | May 2          | Cosmin Radoi      |
 | May 9          |                   |
 | May 16         |                   |
