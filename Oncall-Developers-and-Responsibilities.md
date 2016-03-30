@@ -31,20 +31,19 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | May 9          |                   |
 | May 16         |                   |
 | May 23         |                   |
-| May 10         |                   |
+| May 30         | Daejun Park       |
 | June 6         |                   |
 | June 13        |                   |
-| June 13        |                   |
 | June 20        |                   |
-| June 27        |                   |
+| June 27        | Daejun Park       |
 | July 4         |                   |
 | July 11        |                   |
 | July 18        |                   |
-| July 25        |                   |
+| July 25        | Daejun Park       |
 | August 1       |                   |
 | August 8       |                   |
 | August 15      |                   |
-| August 22      |                   |
+| August 22      | Daejun Park       |
 | August 29      |                   |
 
 ### Oncall Developers
