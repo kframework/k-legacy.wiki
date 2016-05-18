@@ -29,7 +29,7 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | April 25       | Daejun Park       |
 | May 2          | Shijiao Yuwen     |
 | May 9          | Cosmin Radoi      |
-| May 16         |                   |
+| May 16         | Cosmin Radoi      |
 | May 23         |                   |
 | May 30         | Daejun Park       |
 | June 6         |                   |
