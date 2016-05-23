@@ -30,7 +30,7 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | May 2          | Shijiao Yuwen     |
 | May 9          | Cosmin Radoi      |
 | May 16         | Cosmin Radoi      |
-| May 23         |                   |
+| May 23         | Cosmin Radoi      |
 | May 30         | Daejun Park       |
 | June 6         |                   |
 | June 13        |                   |
