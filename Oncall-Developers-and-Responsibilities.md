@@ -36,8 +36,8 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | June 13        | Daejun Park       |
 | June 20        | Cosmin Radoi      |
 | June 27        | Daejun Park       |
-| July 4         |                   |
-| July 11        |                   |
+| July 4         | Andrei Stefanescu |
+| July 11        | Cosmin Radoi      |
 | July 18        |                   |
 | July 25        | Daejun Park       |
 | August 1       |                   |
