@@ -38,13 +38,30 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 | June 27        | Daejun Park       |
 | July 4         | Andrei Stefanescu |
 | July 11        | Cosmin Radoi      |
-| July 18        |                   |
-| July 25        | Daejun Park       |
-| August 1       |                   |
-| August 8       |                   |
-| August 15      |                   |
+| July 18        | Daejun Park       |
+| July 25        | Andrei Stefanescu |
+| August 1       | Cosmin Radoi      |
+| August 8       | Daejun Park       |
+| August 15      | Daejun Park       |
 | August 22      | Daejun Park       |
-| August 29      |                   |
+| August 29      | Daejun Park       |
+| September 5    | Andrei Stefanescu |
+| September 12   | Cosmin Radoi      |
+| September 19   | |
+| September 26   | |
+| October 3      | |
+| October 10     | |
+| October 17     | |
+| October 24     | |
+| October 31     | |
+| November 7     | |
+| November 14    | |
+| November 21    | |
+| November 28    | |
+| December 5     | |
+| December 12    | |
+| December 19    | |
+| December 26    | |
 
 ### Oncall Developers
 
