@@ -71,9 +71,9 @@ _NOTE:
   Running all of the experiments will take several hours in VM. For
   example, the above command took ~3 hours in the given VirtualBox VM
   on the top of a machine with Intel Xeon CPU 3.40GHz and DDR3 RAM 8GB
-  1600MHz. In general, we recommend to install our verification
-  framework in a native machine to enjoy the full benefit, but it is
-  beyond the scope of the artifact evaluation._
+  1600MHz. We recommend to install our verification
+  framework in a native machine to enjoy the full benefit._
+
 
 
 Let's break down the above command.
