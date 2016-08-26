@@ -67,13 +67,13 @@ The expected output is available at:
 
     ~/oopsla16/run-all.sh.out
 
-NOTE:
+_NOTE:
   Running all of the experiments will take several hours in VM. For
   example, the above command took ~3 hours in the given VirtualBox VM
   on the top of a machine with Intel Xeon CPU 3.40GHz and DDR3 RAM 8GB
   1600MHz. In general, we recommend to install our verification
   framework in a native machine to enjoy the full benefit, but it is
-  beyond the scope of the artifact evaluation.
+  beyond the scope of the artifact evaluation._
 
 
 Let's break down the above command.
