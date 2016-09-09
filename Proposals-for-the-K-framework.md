@@ -1,30 +1,4 @@
 
-## Plan
-
-Andrei:
-10(cleanup) - 1d !5
-
-Andrei and Cosmin:
-12(quick test suite) - 0.5 !3
-
-Daejun and Cosmin:
-2(remove injections) - 3d !2
-4(ktest) - 3d !5
-
-Shijiao and Cosmin:
-5(cloud-testing) - 1d !4
-
-Radu and Cosmin:
-3(separate parser) - 1d - !5
-
-Cosmin:
-11(API) - 3d !1
-6(Maven Central) - 0.5d !5
-7(KSequence) - 1d - !5
-
-
-
-
 ### 1. Clean crip distinction between the meta levels
 
 Disallow, at least at the KORE data structures level, KVariables which are KLabels. I.e., the following will not be KORE anymore:
