@@ -4,19 +4,19 @@ This page will be soon populated with links to relevant [reported K bugs](https:
 
 ## Easier
 
-https://github.com/kframework/k/issues/2213 -- just fixing the error message, not the underlying problem
-https://github.com/kframework/k/issues/2097
-https://github.com/kframework/k/issues/2064
-https://github.com/kframework/k/issues/2063
-https://github.com/kframework/k/issues/1948
-https://github.com/kframework/k/issues/1942
+ - https://github.com/kframework/k/issues/2213 -- just fixing the error message, not the underlying problem
+ - https://github.com/kframework/k/issues/2097
+ - https://github.com/kframework/k/issues/2064
+ - https://github.com/kframework/k/issues/2063
+ - https://github.com/kframework/k/issues/1948
+ - https://github.com/kframework/k/issues/1942
 
 ## Harder
 
-https://github.com/kframework/k/issues/2219
-https://github.com/kframework/k/issues/2212
-https://github.com/kframework/k/issues/2215
-https://github.com/kframework/k/issues/2095
-https://github.com/kframework/k/issues/2057
-https://github.com/kframework/k/issues/1959
-https://github.com/kframework/k/issues/1916
+ - https://github.com/kframework/k/issues/2219
+ - https://github.com/kframework/k/issues/2212
+ - https://github.com/kframework/k/issues/2215
+ - https://github.com/kframework/k/issues/2095
+ - https://github.com/kframework/k/issues/2057
+ - https://github.com/kframework/k/issues/1959
+ - https://github.com/kframework/k/issues/1916
