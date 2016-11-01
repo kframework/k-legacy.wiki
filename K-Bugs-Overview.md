@@ -10,6 +10,7 @@ This page will be soon populated with links to relevant [reported K bugs](https:
  - https://github.com/kframework/k/issues/2063
  - https://github.com/kframework/k/issues/1948
  - https://github.com/kframework/k/issues/1942
+ - https://github.com/kframework/k/issues/2167
 
 ## Harder
 
