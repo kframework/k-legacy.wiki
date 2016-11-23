@@ -3,7 +3,7 @@ The syntax specification for the new parser has evolved from the current SDF for
 The syntax is formally specified in [e-kore.k](https://github.com/kframework/k/blob/master/k-distribution/include/builtin/e-kore.k).
 
 Before starting the full description, here are the main differences between K with SDF and the new parser:
-- Tokens have been reworked. Now any production can create a constant/token, by adding the `token` attribute. This allows for context free tokens, instead of just regular ones.
+- Tokens have been reworked. Now any production can create a constant/token, by adding the `token` attribute. This allows for context-free tokens, instead of just regular ones.
 - `noAutoReject` has been replaced with `autoReject`, and the default behavior reversed. If `autoReject` is specified, then all terminals from all productions (taking modularity into account) will be matched against the currently matched constant. If it matches, the parse fails. This is an easy way to implement keyword rejection.
 - `reject` has been reworked, now it is an attribute on a token production, instead of a sort. It takes a regular expression, and it can extend `autoReject`.
 - `Token{<sdf lex>}` has been replaced with `r"<regex>"`
@@ -17,7 +17,7 @@ The new parser takes as input only productions, which are a sequence of terminal
 
 **Terminals** are delimited by double quotes and the parser will match exactly the sequence of characters enclosed. <br/>
 **RegexTerminals** prefixed by `r` and delimited by double quotes, they match strings described the the regular expression enclosed. <br/>
-**NonTerminals** will match on any production of the specified sort.
+**NonTerminals** will match any production of the specified sort.
 
 ### AST modifiers (token, klabel, bracket, subsort)
 Taking into consideration only productions, the parser will create _parse trees_, but they are quite verbose, and hard to handle in a semantic environment (reminder: `1 + 2` produces the parse tree: `(("1")," ", "+", " ", ("2"))`, and the AST: `_+_(1, 2)`).
@@ -56,13 +56,42 @@ syntax Stmt ::= "if" Exp "then" Stmt             [klabel(if)]
 ```
 The following input `if A then if B then C else D` would produce the ambiguous tree:<br/> `amb(if(A, ife(B, C, D)), ife(A, if(B, C), D))`. The `avoid` attribute will tell the parser to eliminate the second branch, and the correct one, where _else_ is associated with the innermost _if_, remains.
 
-There are two ways to specify priorities and associativity: one is inline, between productions, and the second is as a separate sentence, where the klabel or tags used on productions can be used as references.
+There are two ways to specify priorities and associativity: one is inline, between productions, and the second is a separate sentence, where the klabel or tags used on productions can be used as references.
+
+### Sort annotations
+Because we can use concrete syntax in rules, we have to break apart contexts from the user defined language. This means that sometimes K can reach ambiguities that can not be solved automatically:
+```
+Int ::= Int "+" Int [klabel(PlusInt)]
+String ::= String "+" String [klabel(PlusString)]
+```
+So for the `rule A + B => .K` we get an ambiguity between `PlusInt` and `PlusString`.
+The sort annotations are supposed to allow the users to reintroduce the context and avoid parsing ambiguities.
+These are the four annotation types:
+```
+Srt    ::= Srt ":Srt" 
+Srt    ::= Srt "::Srt" // equivalent to "<:>"
+Srt    ::= K   ":>Srt"
+KBott  ::= Srt "<:Srt"
+```
+The first one is special since it adds a runtime check on any annotated variable.
+For the example above, saying:  
+`rule A:String + B:String => .K` would remove the ambiguity warning.
+
+The second one is exactly like the first, but it doesn't add the runtime check.
+
+The third can be used as a wrapper for any type of term, and be forcefully inserted in a place where a `Srt` is expected.  
+`rule 1:>String + "abc" => .K`
+
+The fourth one is the opposite. Can take a term of sort `Srt`, and forcefully insert it anywhere.  
+`rule 1<:Int + "abc" => .K`
+
+The arrow points to where the type checker is going to be strict. Using the last two is not recommended, but can be useful sometimes.
 
 ### Future work/questions
 ***Whitespace***<br/>
-Currently whitespace/layout is added by default, and reproduce the C-style comments: `//...` and `/*...*/`.
+Currently, whitespace/layout is added by default, and reproduce the C-style comments: `//...` and `/*...*/`.
 Possible ways to specify custom regular expressions could be something like this:
-`syntax #Whitespace ::= r"<regex>"`, in which case, the non-terminal #Whitespace would be used instead of the default regular expression. There might also be languages where whitespaces plays an important role in the parsing process, like Python or JavaScript, in which case the user might want more granularity when specifying where and which kind of whitespaces can be parsed. One possibility would be to write: <br/>
+`syntax #Whitespace ::= r"<regex>"`, in which case, the non-terminal #Whitespace would be used instead of the default regular expression. There might also be languages where whitespaces play an important role in the parsing process, like Python or JavaScript, in which case the user might want more granularity when specifying where and which kind of whitespaces can be parsed. One possibility would be to write: <br/>
 `syntax Exp ::= "if" [#Whitespaces1] Exp "then" [#Whitespace2] Stmt [noDefaultWhitespace]` <br/>
 Specifying a non-terminal between square brackets would tell the parser to eliminate from the AST whatever was matched, and the `noDefaultWhitespace` attribute would tell the parser generator to not include the default whitespace.
 
