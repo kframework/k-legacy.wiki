@@ -6,7 +6,7 @@ principle:
   * optimized implementation: robust and scalable, may not support full features, may have different implementations for different purposes
 
 components:
-- kore definition
+- [kore definition](https://github.com/kframework/k/wiki/Kore-Text-Representation)
   * syntax for text representation as universal interface; should be easy to parse
 - ml prover
   * check satisfiability for kore term (like z3)
