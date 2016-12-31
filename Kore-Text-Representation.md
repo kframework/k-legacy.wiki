@@ -7,10 +7,10 @@ Sentence = syntax Id ::= Id(Id,*) Attr?
     | imports Id Attr?
 Attr = [ Pattern,* ]
 
-Pattern = Var | String
+Pattern = Var | String | true | false
     | Id(Pattern,*)
     | Pattern /\ Pattern | Pattern \/ Pattern | \neg Pattern
-    | Pattern -> Pattern | Pattern => Pattern
+    | Pattern -> Pattern | Pattern => Pattern | Pattern = Pattern
     | \exists Var . Pattern | \forall Var . Pattern
     | \next Pattern
     | ( Pattern )
