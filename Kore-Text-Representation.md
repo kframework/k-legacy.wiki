@@ -8,7 +8,7 @@ Sentence = imports Id Attributes
     | axiom Pattern Attributes
 Attributes = [ Pattern,* ]
 
-Pattern = Var
+Pattern = Variable
     | Id(Pattern,*)
     | Id(String)
     | \true
@@ -17,10 +17,10 @@ Pattern = Var
     | \or(Pattern,Pattern)
     | \not(Pattern)
     | \implies(Pattern,Pattern)
-    | \exists(Var,Pattern)
-    | \forall(Var,Pattern)
+    | \exists(Variable,Pattern)
+    | \forall(Variable,Pattern)
     | \next(Pattern)
     | \rewrite(Pattern,Pattern)
     | \equal(Pattern,Pattern)
-Var = Id:Id
+Variable = Id:Id
 ```
