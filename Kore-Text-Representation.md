@@ -1,18 +1,18 @@
 ```
 Definition = Module*
-Module = module Id Sentence* endmodule Attr?
-Sentence = syntax Id ::= Id(Id,*) Attr?
-    | rule Pattern Attr?
-    | axiom Pattern Attr?
-    | imports Id Attr?
+Module = module Id Sentence* endmodule Attr
+Sentence = syntax Id Attr
+    | syntax Id ::= Id(Id,*) Attr
+    | rule Pattern Attr
+    | axiom Pattern Attr
+    | imports Id Attr
 Attr = [ Pattern,* ]
 
-Pattern = Var | String | true | false
+Pattern = Var | String | \true | \false
     | Id(Pattern,*)
-    | Pattern /\ Pattern | Pattern \/ Pattern | \neg Pattern
-    | Pattern -> Pattern | Pattern => Pattern | Pattern = Pattern
-    | \exists Var . Pattern | \forall Var . Pattern
-    | \next Pattern
-    | ( Pattern )
-Var = Id | Id:Id
+    | \and(Pattern,Pattern) | \or(Pattern,Pattern) | \not(Pattern)
+    | \implies(Pattern,Pattern) | \rewrite(Pattern,Pattern) | \equal(Pattern,Pattern)
+    | \exists(Var,Pattern) | \forall(Var,Pattern)
+    | \next(Pattern)
+Var = Id:Id
 ```
