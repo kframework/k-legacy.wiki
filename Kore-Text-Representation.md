@@ -1,15 +1,16 @@
 ```
-Definition = Module*
-Module = module Id Sentence* endmodule Attr
-Sentence = imports Id Attr
-    | syntax Id Attr
-    | syntax Id ::= Id(Id,*) Attr
-    | rule Pattern Attr
-    | axiom Pattern Attr
-Attr = [ Pattern,* ]
+Definition = Attributes Module*
+Module = module Id Sentence* endmodule Attributes
+Sentence = imports Id Attributes
+    | syntax Id Attributes
+    | syntax Id ::= Id(Id,*) Attributes
+    | rule Pattern Attributes
+    | axiom Pattern Attributes
+Attributes = [ Pattern,* ]
 
-Pattern = Var | String
+Pattern = Var
     | Id(Pattern,*)
+    | Id(String)
     | \true
     | \false
     | \and(Pattern,Pattern)
