@@ -1,18 +1,21 @@
 ```
 Definition = Attributes Module*
-Module = module Id Sentence* endmodule Attributes
-Sentence = imports Id Attributes
-    | syntax Id Attributes               // SortDeclaration
-    | syntax Id ::= Id(Id,*) Attributes  // SymbolDeclaration
+Module = module ModuleName Sentence* endmodule Attributes
+Sentence = imports ModuleName Attributes
+    | syntax Sort Attributes               // SortDeclaration
+    | syntax Sort ::= Symbol(Sort,*) Attributes  // SymbolDeclaration
     | rule Pattern Attributes
     | axiom Pattern Attributes
 Attributes = [ Pattern,* ]
+ModuleName = Id
+Sort = Id
+Symbol = Id
 
 Pattern = Variable
-    | Id(Pattern,*)  // Application
-    | Id(String)     // DomainValue
-    | \true
-    | \false
+    | Symbol(Pattern,*)  // Application
+    | Symbol(String)     // DomainValue
+    | \true()
+    | \false()
     | \and(Pattern,Pattern)
     | \or(Pattern,Pattern)
     | \not(Pattern)
