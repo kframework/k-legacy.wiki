@@ -27,3 +27,5 @@ Pattern = Variable
     | \equal(Pattern,Pattern)
 Variable = Id:Id
 ```
+
+In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by comma(`,`).
