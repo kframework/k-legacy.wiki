@@ -2,7 +2,7 @@
 Definition = Attributes Module*
 Module = module ModuleName Sentence* endmodule Attributes
 Sentence = imports ModuleName Attributes
-    | syntax Sort Attributes               // SortDeclaration
+    | syntax Sort Attributes                     // SortDeclaration
     | syntax Sort ::= Symbol(Sort,*) Attributes  // SymbolDeclaration
     | rule Pattern Attributes
     | axiom Pattern Attributes
