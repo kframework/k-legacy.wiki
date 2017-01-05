@@ -25,7 +25,7 @@ Pattern = Variable
     | \next(Pattern)
     | \rewrite(Pattern,Pattern)
     | \equal(Pattern,Pattern)
-Variable = Id:Id
+Variable = Id:Sort
 ```
 
 In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by comma(`,`).
