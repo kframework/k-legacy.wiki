@@ -7,9 +7,9 @@ Sentence = imports ModuleName Attributes
     | rule Pattern Attributes
     | axiom Pattern Attributes
 Attributes = [ Pattern,* ]
-ModuleName = IdUpper
-Sort = IdUpper
-Symbol = IdLower
+ModuleName = [A-Z][A-Z-]*
+Sort = Id
+Symbol = [a-z#$@%^_][a-zA-Z0-9_]*
 
 Pattern = Variable
     | Symbol(Pattern,*)  // Application
@@ -25,10 +25,9 @@ Pattern = Variable
     | \next(Pattern)
     | \rewrite(Pattern,Pattern)
     | \equal(Pattern,Pattern)
-Variable = IdUpper:Sort
+Variable = Id:Sort
 
-IdUpper = [A-Z][.]*     // start with upper-case letters
-IdLower = [^A-Z#\\][.]* // start with lower-case letters or special symbols ('$', '@', ...) except '#' and '\'
+Id = [A-Z][a-zA-Z]*
 ```
 
 In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by comma(`,`).
