@@ -10,6 +10,7 @@ Attributes = [ Pattern,* ]
 ModuleName = [A-Z][A-Z-]*
 Sort = Id
 Symbol = [a-z#$@%^_][a-zA-Z0-9_]*
+Id = [A-Z][a-zA-Z]*
 
 Pattern = Variable
     | Symbol(Pattern,*)  // Application
@@ -26,8 +27,6 @@ Pattern = Variable
     | \rewrite(Pattern,Pattern)
     | \equal(Pattern,Pattern)
 Variable = Id:Sort
-
-Id = [A-Z][a-zA-Z]*
 ```
 
 In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by comma(`,`).
