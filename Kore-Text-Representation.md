@@ -9,7 +9,7 @@ Sentence = imports ModuleName Attributes
 Attributes = [ Pattern,* ]
 ModuleName = [A-Z][A-Z-]*
 Sort = Name
-Symbol = [a-z#$@%^_][a-zA-Z0-9_]*
+Symbol = [a-z#$@%^_][a-zA-Z0-9_]* | ` [^`]* `
 Name = [A-Z][a-zA-Z]*
 
 Pattern = Variable
