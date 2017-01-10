@@ -9,7 +9,7 @@ Sentence = imports ModuleName Attributes
 Attributes = [ Pattern,* ]
 ModuleName = [A-Z][A-Z-]*
 Sort = Name
-Symbol = [a-z#$@%^_][a-zA-Z0-9#$@%^_]* | ` [^`]* `
+Symbol = [a-z@#$%^_][a-zA-Z0-9@#$%^_]* | ` [^`]* `
 Name = [A-Z][a-zA-Z@-]* | ` [^`]* `
 
 Pattern = Variable
@@ -33,5 +33,5 @@ In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by c
 
 Alternatives:
 ```
-Sort = Name = Symbol = [a-zA-Z0-9@#$%^_-]* | ` [^`]* `
+Sort = Name = Symbol = [a-zA-Z0-9@#$%^_-]+ | ` [^`]* `
 ```
