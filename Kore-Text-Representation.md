@@ -30,3 +30,8 @@ Variable = Name:Sort
 ```
 
 In the above grammar, `X,*` means a (possibly empty) list of `X`s separated by comma(`,`).
+
+Alternatives:
+```
+Sort = Name = Symbol = [a-zA-Z0-9@#$%^_-]* | ` [^`]* `
+```
