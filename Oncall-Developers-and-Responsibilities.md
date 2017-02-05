@@ -13,55 +13,6 @@ The current user interaction channels are:
 
 At the end of your on-call period, please email the next person on-call to remind them that they are next, and inform them of any pending issues or user interactions.
 
-### Schedule
-
-Each of us can pick the weeks we are on call. We need to make sure all weeks are covered.
-
-| week           | on call           |
-|----------------|-------------------|
-| March 7        | Daejun Park       |
-| March 14       | Cosmin Radoi      |
-| March 21       | Shijiao Yuwen     |
-| March 28       | Cosmin Radoi      |
-| April 4        | Daejun Park       |
-| April 11       | Andrei Stefanescu |
-| April 18       | Cosmin Radoi      |
-| April 25       | Daejun Park       |
-| May 2          | Shijiao Yuwen     |
-| May 9          | Cosmin Radoi      |
-| May 16         | Cosmin Radoi      |
-| May 23         | Cosmin Radoi      |
-| May 30         | Daejun Park       |
-| June 6         | Daejun Park       |
-| June 13        | Daejun Park       |
-| June 20        | Cosmin Radoi      |
-| June 27        | Daejun Park       |
-| July 4         | Andrei Stefanescu |
-| July 11        | Cosmin Radoi      |
-| July 18        | Daejun Park       |
-| July 25        | Andrei Stefanescu |
-| August 1       | Cosmin Radoi      |
-| August 8       | Daejun Park       |
-| August 15      | Daejun Park       |
-| August 22      | Daejun Park       |
-| August 29      | Daejun Park       |
-| September 5    | Andrei Stefanescu |
-| September 12   | Cosmin Radoi      |
-| September 19   | |
-| September 26   | |
-| October 3      | |
-| October 10     | |
-| October 17     | |
-| October 24     | |
-| October 31     | |
-| November 7     | |
-| November 14    | |
-| November 21    | |
-| November 28    | |
-| December 5     | |
-| December 12    | |
-| December 19    | |
-| December 26    | |
 
 ### Oncall Developers
 
