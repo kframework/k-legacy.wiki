@@ -67,11 +67,12 @@ Each of us can pick the weeks we are on call. We need to make sure all weeks are
 
 Below are the K developers who rotate the on-call responsibilities:
 
- - Lucas Pena 
- - Shijiao Yuwen
+ - Xiaohong Chen
+ - Everett Hildenbrandt
  - Daejun Park
- - Cosmin Radoi
- - Andrei Stefanescu
+ - Lucas Pena 
+ - Manasvi Saxena
+ - Yi Zhang
 
 Even if you are not in the list above, you are still very welcome to contribute to K by doing on-call service. Pick an empty slot in the schedule, and let us know.
 
