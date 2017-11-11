@@ -27,7 +27,7 @@ step of generating parsers for the user-defined syntax combined with the generic
 
 KORE is a minimal fragment of K, powerful enough to represent any K definition without
 any loss.
-KORE essentially does two thinks:
+KORE essentially does two things:
 (1) it uses KAST for user-defined syntax; and
 (2) it desugars K's derived syntax; e.g., in KORE we write
 
