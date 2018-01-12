@@ -20,8 +20,8 @@ Let's assume our start rewrite system has the following rules:
 ```
 rule heat1: A + B => A ~> [] + B when !isResult(A)
 rule heat2: A + B => B -> A + [] when !isResult(B)
-rule cool1: A ~> [] + B ~> A + B when isResult(A)
-rule cool1: B ~> A + [] ~> A + B when isResult(B)
+rule cool1: A ~> [] + B => A + B when isResult(A)
+rule cool1: B ~> A + [] => A + B when isResult(B)
 rule eval: A + B => A +Int B when isResult(A) /\ isResult(B)
 ```
 
